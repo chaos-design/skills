@@ -29,9 +29,9 @@ updated: 2026-11-26 23:03:28
 - 包含：待补充
 - 不包含：待补充
 
-- [ ] 探测目标仓库是否已有 plans/README.md，缺失时按 plan-flow 契约生成最小文件
-- [ ] 生成后用 plan_flow.py new 验证计划可创建
-- [ ] 补一条 CI 用例覆盖缺失契约的本地兜底
+- [x] 探测目标仓库是否已有 plans/README.md，缺失时按 plan-flow 契约生成最小文件
+- [x] 生成后用 plan_flow.py new 验证计划可创建
+- [x] 补一条 CI 用例覆盖缺失契约的本地兜底
 
 - 风险与回滚：待补充
 
@@ -52,6 +52,7 @@ updated: 2026-11-26 23:03:28
 - 2026-11-26 23:01:43 publish: linked 3 child issue(s) to #18
 - 2026-11-26 23:02:21 publish: linked 3 child issue(s) to #18
 - 2026-11-26 23:03:28 publish: linked 3 child issue(s) to #18
+- 2026-11-29 14:36:51 完成并关闭 #19 / #20 / #21：ensure_plans_contract 覆盖缺失契约生成，CI 已用 plan_flow.py new 验证可用并加入兜底用例；关闭 RFC #18
 
 
 
