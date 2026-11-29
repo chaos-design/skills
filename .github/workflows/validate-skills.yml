@@ -382,7 +382,7 @@ jobs:
       - name: Publish creates issues and binds real numbers
         run: |
           python3 - <<'PY'
-          import importlib.util, pathlib, tempfile
+          import importlib.util, json, pathlib, tempfile
           spec = importlib.util.spec_from_file_location("ci", "skills/change-intake/scripts/change_intake.py")
           m = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(m)
@@ -471,6 +471,34 @@ jobs:
           updated = m.resolve(root / "changes", "001")
           risk_body = m.main_body(updated, m.breakdown_tasks(updated), ["12"])
           assert "回滚到上一个 commit" in risk_body, risk_body
+          # an interrupted run recovers numbers from the remote instead of
+          # creating duplicate issues when the write-back never happened
+          m.cmd_new(type("A", (), {
+              "root": str(root), "cwd": None, "mode": "github", "repo": "a/b",
+              "kind": "fix", "title": "Recover", "goal": "no duplicates",
+              "task": ["only task"], "slug": "recover",
+          })())
+          remote = [
+              {"number": 41, "title": "Task Pool: Recover",
+               "body": "Task Pool generated from `changes/003-recover.md`."},
+              {"number": 42, "title": "only task",
+               "body": "- 主 issue：#41\n- 任务：only task"},
+          ]
+          found_calls = []
+          def interrupted_gh(args):
+              found_calls.append(list(args))
+              if args[:2] == ["label", "list"]:
+                  return "rfc,task-pool,change-intake,fix"
+              if args[:2] == ["issue", "list"]:
+                  return json.dumps(remote)
+              if args[:2] == ["api", "graphql"]:
+                  return "41"
+              if args[0] == "api" and "--jq" in args:
+                  return "NODE_1"
+              return ""
+          found = m.publish_record(m.resolve(root / "changes", "003"), gh=interrupted_gh)
+          assert found["main"] == "41" and found["children"] == ["42"], found
+          assert not [a for a in found_calls if a[:2] == ["issue", "create"]], found_calls
           print("publish flow: ok")
           PY
 

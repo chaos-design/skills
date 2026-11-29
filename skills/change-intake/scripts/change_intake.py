@@ -410,6 +410,29 @@ def tasks_fingerprint(tasks: list[str]) -> str:
     return hashlib.sha256("\n".join(tasks).encode("utf-8")).hexdigest()[:12]
 
 
+def find_remote_issue(gh, repo: str, title: str, marker: str = "") -> str:
+    """Recover an issue whose number was not saved before an interruption.
+
+    The marker (source record for a main issue, parent reference for a child)
+    prevents adopting an unrelated issue that happens to share the title.
+    """
+    raw = gh(
+        ["issue", "list", "--repo", repo, "--state", "all", "--limit", "100",
+         "--json", "number,title,body"]
+    )
+    try:
+        issues = json.loads(raw) if raw else []
+    except ValueError:
+        return ""
+    for issue in issues:
+        if issue.get("title") != title:
+            continue
+        if marker and marker not in (issue.get("body") or ""):
+            continue
+        return str(issue["number"])
+    return ""
+
+
 def main_body(record: Record, tasks: list[str], children: list[str]) -> str:
     label = "RFC" if record.meta().get("kind") == "feature" else "Task Pool"
     lines = [
@@ -537,21 +560,34 @@ def publish_record(
             gh(["label", "create", name, "--color", color, "--description", description])
 
     if not main:
-        url = gh(
-            [
-                "issue", "create",
-                "--title", f"{label}: {working.meta().get('title', '')}",
-                "--label", labels,
-                "--body", main_body(working, tasks, []),
-            ]
+        recovered = find_remote_issue(
+            gh, repo, f"{label}: {working.meta().get('title', '')}",
+            f"changes/{record.path.name}",
         )
-        main = issue_number(url)
-        working.set_meta("main", main)
-        working.replace_section("## 远端映射", mapping_lines(main, children, label))
-        working.log(f"publish: created {label} #{main}")
-        if not dry_run:
-            working.save()
-        print(f"created {label} #{main}")
+        if recovered:
+            main = recovered
+            working.set_meta("main", main)
+            working.replace_section("## 远端映射", mapping_lines(main, children, label))
+            working.log(f"publish: recovered {label} #{main} from remote")
+            if not dry_run:
+                working.save()
+            print(f"recovered {label} #{main} from remote")
+        else:
+            url = gh(
+                [
+                    "issue", "create",
+                    "--title", f"{label}: {working.meta().get('title', '')}",
+                    "--label", labels,
+                    "--body", main_body(working, tasks, []),
+                ]
+            )
+            main = issue_number(url)
+            working.set_meta("main", main)
+            working.replace_section("## 远端映射", mapping_lines(main, children, label))
+            working.log(f"publish: created {label} #{main}")
+            if not dry_run:
+                working.save()
+            print(f"created {label} #{main}")
     else:
         print(f"reusing {label} #{main}")
 
@@ -559,25 +595,30 @@ def publish_record(
     for index in range(len(children), len(tasks)):
         task = tasks[index]
         body = f"- 主 issue：#{main}\n- 任务：{task}\n- 验收：完成本条任务后关闭该 issue。"
-        child_url = gh(
-            [
-                "issue", "create",
-                "--title", task,
-                "--label", "change-intake,fix",
-                "--body", body,
-            ]
-        )
-        child = issue_number(child_url)
-        if not link_subissue(gh, repo, main, child):
-            print(f"warning: native sub-issue link failed for #{child}; checklist kept")
+        child = find_remote_issue(gh, repo, task, f"#{main}") if main else ""
+        if child:
+            action = "recovered"
+        else:
+            child_url = gh(
+                [
+                    "issue", "create",
+                    "--title", task,
+                    "--label", "change-intake,fix",
+                    "--body", body,
+                ]
+            )
+            child = issue_number(child_url)
+            if not link_subissue(gh, repo, main, child):
+                print(f"warning: native sub-issue link failed for #{child}; checklist kept")
+            created_children += 1
+            action = "created"
         children.append(child)
         working.set_meta("children", ", ".join(children))
         working.replace_section("## 远端映射", mapping_lines(main, children, label))
-        working.log(f"publish: created child #{child} — {task}")
+        working.log(f"publish: {action} child #{child} — {task}")
         if not dry_run:
             working.save()
-        created_children += 1
-        print(f"  created child #{child}: {task}")
+        print(f"  {action} child #{child}: {task}")
 
     # Only rewrite the remote body when children actually changed, so a plain
     # re-run does not wipe checkbox ticks or notes a human added to the issue.
