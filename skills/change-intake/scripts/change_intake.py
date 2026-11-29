@@ -378,6 +378,19 @@ def section_text(record: Record, heading: str) -> str:
     return "\n".join(line for line in record.lines[start + 1 : end] if line.strip()).strip()
 
 
+def risk_text(record: Record) -> str:
+    """Risk lives in a dedicated section, or in the generated `## 拆解` line."""
+    section = section_text(record, "## 风险与回滚")
+    if section:
+        return section
+    for line in record.lines:
+        if line.strip().startswith("- 风险与回滚："):
+            value = line.split("：", 1)[1].strip()
+            if value and value != "待补充":
+                return value
+    return "待补充"
+
+
 def issue_number(output: str) -> str:
     match = re.search(r"/issues/(\d+)", output)
     if not match:
@@ -412,7 +425,7 @@ def main_body(record: Record, tasks: list[str], children: list[str]) -> str:
     for index, task in enumerate(tasks):
         ref = f"#{children[index]}" if index < len(children) else "待创建"
         lines.append(f"- [ ] {ref} — {task}")
-    lines += ["", "## 风险与回滚", "", section_text(record, "## 风险与回滚") or "待补充", ""]
+    lines += ["", "## 风险与回滚", "", risk_text(record), ""]
     return "\n".join(lines)
 
 

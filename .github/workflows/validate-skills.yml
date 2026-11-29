@@ -462,6 +462,15 @@ jobs:
           assert linked["children"] == ["31"], linked
           posts = [a for a in rest_calls if "-X" in a]
           assert len(posts) == 1 and "sub_issue_id=555" in posts[0], posts
+          # risk filled into the generated `## 拆解` line reaches the issue body
+          risk_rec = m.resolve(root / "changes", "001")
+          for i, line in enumerate(risk_rec.lines):
+              if line.strip() == "- 风险与回滚：待补充":
+                  risk_rec.lines[i] = "- 风险与回滚：回滚到上一个 commit"
+          risk_rec.save()
+          updated = m.resolve(root / "changes", "001")
+          risk_body = m.main_body(updated, m.breakdown_tasks(updated), ["12"])
+          assert "回滚到上一个 commit" in risk_body, risk_body
           print("publish flow: ok")
           PY
 
