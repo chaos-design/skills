@@ -185,7 +185,7 @@ repo: owner/name|-
 main: ""          # main issue number, bound by `bind`
 children: ""      # comma-separated child issue numbers
 plan: ""          # plan-flow NN in local mode
-tasks_sha: ""     # fingerprint of the breakdown; guards resume after publish
+tasks_sha: ""     # fingerprint of title/kind/breakdown; guards resume after publish
 created: <YYYY-MM-DD HH:mm:ss>
 updated: <YYYY-MM-DD HH:mm:ss>
 ---

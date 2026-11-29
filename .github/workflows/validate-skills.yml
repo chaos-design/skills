@@ -499,6 +499,35 @@ jobs:
           found = m.publish_record(m.resolve(root / "changes", "003"), gh=interrupted_gh)
           assert found["main"] == "41" and found["children"] == ["42"], found
           assert not [a for a in found_calls if a[:2] == ["issue", "create"]], found_calls
+          # a title/kind change after publish is refused as well: otherwise the
+          # remote lookup misses and a duplicate main issue gets created
+          m.cmd_new(type("A", (), {
+              "root": str(root), "cwd": None, "mode": "github", "repo": "a/b",
+              "kind": "fix", "title": "Stable title", "goal": "g",
+              "task": ["one"], "slug": "stable-title",
+          })())
+          m.publish_record(m.resolve(root / "changes", "004"), gh=fake)
+          renamed = m.resolve(root / "changes", "004")
+          renamed.set_meta("title", "Renamed after publish")
+          renamed.save()
+          try:
+              m.publish_record(m.resolve(root / "changes", "004"), gh=fake)
+          except m.IntakeError:
+              pass
+          else:
+              raise AssertionError("renamed title re-published")
+          # a pre-v2 bare task hash migrates even on a no-op re-run
+          m.cmd_new(type("A", (), {
+              "root": str(root), "cwd": None, "mode": "github", "repo": "a/b",
+              "kind": "fix", "title": "Migrate", "goal": "g",
+              "task": ["a"], "slug": "migrate",
+          })())
+          m.publish_record(m.resolve(root / "changes", "005"), gh=fake)
+          legacy = m.resolve(root / "changes", "005")
+          legacy.set_meta("tasks_sha", m.tasks_fingerprint(m.breakdown_tasks(legacy)))
+          legacy.save()
+          m.publish_record(m.resolve(root / "changes", "005"), gh=fake)
+          assert m.resolve(root / "changes", "005").meta()["tasks_sha"].startswith("v2:")
           print("publish flow: ok")
           PY
 

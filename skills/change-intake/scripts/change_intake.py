@@ -406,8 +406,14 @@ def issue_number_arg(value: str) -> str:
 
 
 def tasks_fingerprint(tasks: list[str]) -> str:
-    """Identity of the breakdown, so a resume cannot reuse the wrong children."""
+    """Legacy identity of the breakdown, kept so old records can migrate."""
     return hashlib.sha256("\n".join(tasks).encode("utf-8")).hexdigest()[:12]
+
+
+def identity_fingerprint(title: str, kind: str, tasks: list[str]) -> str:
+    """Identity of the published issues: title, kind and breakdown."""
+    payload = "\n".join([title, kind, *tasks])
+    return "v2:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 
 def find_remote_issue(gh, repo: str, title: str, marker: str = "") -> str:
@@ -538,19 +544,24 @@ def publish_record(
     tasks = breakdown_tasks(working)
     if not tasks:
         raise IntakeError(f"{record.path.name} has no tasks to publish")
-    fingerprint = tasks_fingerprint(tasks)
+    title = working.meta().get("title", "")
+    kind = working.meta().get("kind", "")
+    fingerprint = identity_fingerprint(title, kind, tasks)
     recorded = working.meta().get("tasks_sha", "")
-    if recorded and recorded != fingerprint:
+    # Records from before v2 stored a bare hash of tasks; migrate them once.
+    if recorded and recorded != fingerprint and recorded != tasks_fingerprint(tasks):
         raise IntakeError(
-            f"{record.path.name}: task breakdown changed since publish "
+            f"{record.path.name}: title, kind or breakdown changed since publish "
             f"(recorded {recorded}, now {fingerprint}); reconcile issue numbers "
             "by hand instead of re-running publish"
         )
-    if not recorded:
+    if recorded != fingerprint:
         working.set_meta("tasks_sha", fingerprint)
+        # Persist the upgrade even when this run creates nothing new.
+        if not dry_run:
+            working.save()
     main = working.meta().get("main", "")
     children = [c.strip() for c in working.meta().get("children", "").split(",") if c.strip()]
-    kind = working.meta().get("kind", "")
     label = "RFC" if kind == "feature" else "Task Pool"
     labels = "rfc,change-intake" if kind == "feature" else "task-pool,change-intake"
 
