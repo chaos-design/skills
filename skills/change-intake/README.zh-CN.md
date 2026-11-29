@@ -67,8 +67,10 @@ python3 $S check --strict
 | `check` | 报告不一致的绑定；`--strict` 出错时非零退出 |
 
 根目录解析顺序：`--root`（包含 `changes/` 的仓库根目录）、
-`CHANGE_INTAKE_ROOT`、当前目录向上最近的 `changes/README.md`。`new` 的
-`--mode` 和 `--repo` 仅供离线演练/测试覆盖。
+`CHANGE_INTAKE_ROOT`、当前目录向上最近的 `changes/README.md`。`publish`
+用同一仓库作为 `gh` 的工作目录，可用 `--cwd` 显式覆盖。`new` 的 `--mode`
+和 `--repo` 仅供离线演练/测试覆盖（`--repo` 在 local 模式下被忽略）。首次
+publish 后若修改了任务拆解，再次 publish 会被拒绝，避免按位置错配 issue。
 
 ## GitHub 细节
 

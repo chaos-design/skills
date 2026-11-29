@@ -13,6 +13,8 @@ Standard library only. All timestamps are UTC+8 (`YYYY-MM-DD HH:mm:ss`).
 from __future__ import annotations
 
 import argparse
+import functools
+import hashlib
 import json
 import os
 import re
@@ -330,13 +332,18 @@ SUBISSUE_MUTATION = (
 )
 
 
-def real_gh(args: list[str]) -> str:
+def real_gh(args: list[str], cwd: Path | None = None) -> str:
     """Run one gh command; fail loudly so no issue number is ever fabricated."""
     if not shutil.which("gh"):
         raise IntakeError("gh CLI is not installed")
     try:
         result = subprocess.run(
-            ["gh", *args], capture_output=True, text=True, check=False, timeout=60
+            ["gh", *args],
+            cwd=str(cwd) if cwd else None,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=60,
         )
     except (OSError, subprocess.SubprocessError) as exc:
         raise IntakeError(f"gh {' '.join(args[:3])} failed: {exc}") from exc
@@ -378,6 +385,18 @@ def issue_number(output: str) -> str:
     return match.group(1)
 
 
+def issue_number_arg(value: str) -> str:
+    """Validate a user-supplied issue number before writing it to a record."""
+    if not value.isdigit():
+        raise IntakeError(f"invalid issue number: {value}")
+    return str(int(value))
+
+
+def tasks_fingerprint(tasks: list[str]) -> str:
+    """Identity of the breakdown, so a resume cannot reuse the wrong children."""
+    return hashlib.sha256("\n".join(tasks).encode("utf-8")).hexdigest()[:12]
+
+
 def main_body(record: Record, tasks: list[str], children: list[str]) -> str:
     label = "RFC" if record.meta().get("kind") == "feature" else "Task Pool"
     lines = [
@@ -393,7 +412,7 @@ def main_body(record: Record, tasks: list[str], children: list[str]) -> str:
     for index, task in enumerate(tasks):
         ref = f"#{children[index]}" if index < len(children) else "待创建"
         lines.append(f"- [ ] {ref} — {task}")
-    lines += ["", "## 风险与回滚", "", "待补充", ""]
+    lines += ["", "## 风险与回滚", "", section_text(record, "## 风险与回滚") or "待补充", ""]
     return "\n".join(lines)
 
 
@@ -438,22 +457,31 @@ def link_subissue(gh, repo: str, main: str, child: str) -> bool:
                 return True
         except IntakeError:
             pass
+    # REST wants the numeric issue id, not the issue number used by GraphQL's
+    # node_id lookup above. Fetching it only on fallback keeps the happy path
+    # to two API calls.
     try:
+        child_id = gh(["api", f"repos/{repo}/issues/{child}", "--jq", ".id"])
+        if not child_id.strip().isdigit():
+            return False
         gh(
             ["api", "-X", "POST", f"repos/{repo}/issues/{main}/sub_issues",
-             "-F", f"sub_issue_id={child}"]
+             "-F", f"sub_issue_id={child_id}"]
         )
         return True
     except IntakeError:
         return False
 
 
-def publish_record(record: Record, gh=real_gh, dry_run: bool = False) -> dict:
+def publish_record(
+    record: Record, gh=None, dry_run: bool = False, cwd: Path | None = None
+) -> dict:
     """Create or resume the issues for one routed change; bind real numbers.
 
-    Re-running is safe: an existing main issue is reused and only missing
-    children are created. Each creation is saved immediately, so an interrupted
-    run can resume without duplicating anything.
+    Re-running is safe while the breakdown is unchanged: an existing main issue
+    is reused and only missing children are created. Each creation is saved
+    immediately. A changed breakdown is refused instead of being mapped by list
+    position, which would duplicate issues and scramble the checklist.
     """
     meta = record.meta()
     if meta.get("mode") != "github":
@@ -468,10 +496,22 @@ def publish_record(record: Record, gh=real_gh, dry_run: bool = False) -> dict:
         working = Record.__new__(Record)
         working.path = record.path
         working.lines = list(record.lines)
+    elif gh is None:
+        gh = functools.partial(real_gh, cwd=cwd)
 
     tasks = breakdown_tasks(working)
     if not tasks:
         raise IntakeError(f"{record.path.name} has no tasks to publish")
+    fingerprint = tasks_fingerprint(tasks)
+    recorded = working.meta().get("tasks_sha", "")
+    if recorded and recorded != fingerprint:
+        raise IntakeError(
+            f"{record.path.name}: task breakdown changed since publish "
+            f"(recorded {recorded}, now {fingerprint}); reconcile issue numbers "
+            "by hand instead of re-running publish"
+        )
+    if not recorded:
+        working.set_meta("tasks_sha", fingerprint)
     main = working.meta().get("main", "")
     children = [c.strip() for c in working.meta().get("children", "").split(",") if c.strip()]
     kind = working.meta().get("kind", "")
@@ -502,6 +542,7 @@ def publish_record(record: Record, gh=real_gh, dry_run: bool = False) -> dict:
     else:
         print(f"reusing {label} #{main}")
 
+    created_children = 0
     for index in range(len(children), len(tasks)):
         task = tasks[index]
         body = f"- 主 issue：#{main}\n- 任务：{task}\n- 验收：完成本条任务后关闭该 issue。"
@@ -522,13 +563,17 @@ def publish_record(record: Record, gh=real_gh, dry_run: bool = False) -> dict:
         working.log(f"publish: created child #{child} — {task}")
         if not dry_run:
             working.save()
+        created_children += 1
         print(f"  created child #{child}: {task}")
 
-    if not dry_run:
+    # Only rewrite the remote body when children actually changed, so a plain
+    # re-run does not wipe checkbox ticks or notes a human added to the issue.
+    if created_children:
         gh(["issue", "edit", main, "--body", main_body(working, tasks, children)])
-        working.log(f"publish: linked {len(children)} child issue(s) to #{main}")
-        working.save()
-    return {"main": main, "children": children, "created": len(children)}
+        if not dry_run:
+            working.log(f"publish: linked {len(children)} child issue(s) to #{main}")
+            working.save()
+    return {"main": main, "children": children, "created": created_children}
 
 
 # --------------------------------------------------------------------------- #
@@ -572,7 +617,7 @@ def cmd_new(args: argparse.Namespace) -> None:
     mode = args.mode or result["mode"]
     if mode not in MODES:
         raise IntakeError(f"invalid mode: {mode}")
-    repo = args.repo or (result["repo"] if mode == "github" else "")
+    repo = (args.repo or result["repo"]) if mode == "github" else ""
     if mode == "github" and not repo:
         raise IntakeError("--repo is required when routing to GitHub without a detected remote")
     if args.kind not in KINDS:
@@ -618,6 +663,7 @@ def cmd_new(args: argparse.Namespace) -> None:
         'main: ""',
         'children: ""',
         'plan: ""',
+        'tasks_sha: ""',
         f"created: {stamp}",
         f"updated: {stamp}",
         "---",
@@ -689,8 +735,12 @@ def cmd_bind(args: argparse.Namespace) -> None:
     else:
         if not args.main:
             raise IntakeError("--main is required for a github record")
-        children = [str(int(value)) for value in args.child]
-        record.set_meta("main", str(int(args.main)))
+        children = (
+            [issue_number_arg(value) for value in args.child]
+            if args.child
+            else [c.strip() for c in meta.get("children", "").split(",") if c.strip()]
+        )
+        record.set_meta("main", issue_number_arg(args.main))
         record.set_meta("children", ", ".join(children))
         kind = meta.get("kind", "")
         label = "RFC" if kind == "feature" else "Task Pool"
@@ -707,16 +757,19 @@ def cmd_bind(args: argparse.Namespace) -> None:
 
 def cmd_publish(args: argparse.Namespace) -> None:
     root = find_root(args.root)
+    # gh resolves the target repo from its working directory, so --cwd (or the
+    # repository root implied by --root) must drive both the probe and gh.
+    cwd = Path(args.cwd).expanduser().resolve() if args.cwd else root.parent
     record = resolve(root, args.ref)
-    detected = probe()
+    detected = probe(cwd)
     repo = record.meta().get("repo", "-")
-    # A real remote wins: never publish to a repository other than the one the
-    # current working directory actually points at.
-    if detected["mode"] == "github" and detected["repo"] != repo:
+    # Never publish to a repository other than the one gh will actually use.
+    if repo and detected["repo"] != repo:
         raise IntakeError(
-            f"record targets {repo} but cwd is {detected['repo']}; refusing to publish to the wrong repo"
+            f"record targets {repo} but cwd is {detected['repo'] or '-'}; "
+            "refusing to publish to the wrong repo"
         )
-    result = publish_record(record, dry_run=args.dry_run)
+    result = publish_record(record, dry_run=args.dry_run, cwd=cwd)
     print(
         f"{record.path.name}: main=#{result['main']} "
         f"children={len(result['children'])} (dry-run={args.dry_run})"
@@ -848,6 +901,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_publish = sub.add_parser("publish", help="create the GitHub issues and bind their numbers")
     p_publish.add_argument("ref")
     p_publish.add_argument("--dry-run", action="store_true", help="print gh commands without running them")
+    p_publish.add_argument("--cwd", help="repository gh should target (defaults to --root's parent)")
     p_publish.add_argument("--root")
     p_publish.set_defaults(func=cmd_publish)
 

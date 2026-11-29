@@ -39,7 +39,8 @@ All routing state goes through the script, so gates are enforced rather than
 remembered. Python 3.9+, standard library only. The root is found from
 `--root` (the repository root containing `changes/`), then
 `CHANGE_INTAKE_ROOT`, then the nearest `changes/README.md` above the working
-directory.
+directory. `publish` uses the same repository as `gh`'s working directory;
+`--cwd` overrides it explicitly.
 
 ```bash
 S=skills/change-intake/scripts/change_intake.py
@@ -60,14 +61,18 @@ python3 $S check --strict                         # gate: every record bound
 
 `publish` creates the main issue and its children through `gh`, attaches the
 children with the native sub-issues API, updates the main issue checklist and
-writes the real numbers back to the record. It is idempotent: an existing main
-issue is reused and only missing children are created; each creation is saved
-immediately so an interrupted run can resume. `--dry-run` prints every `gh`
-command without creating anything.
+writes the real numbers back to the record. It is idempotent while the task
+list is unchanged: an existing main issue is reused and only missing children
+are created; each creation is saved immediately so an interrupted run can
+resume. Editing the breakdown after publishing is refused rather than mapped by
+list position, which would duplicate issues and scramble the checklist. A plain
+re-run leaves the remote body untouched, preserving manual ticks and notes.
+`--dry-run` prints every `gh` command without creating anything.
 
 `--mode github|local` and `--repo owner/name` on `new` are rehearsal overrides;
-in normal use the mode comes from `probe`. `--cwd` on `probe`/`new` chooses the
-repository to probe. A record is addressed by its `NNN`
+in normal use the mode comes from `probe` (`--repo` is ignored in local mode).
+`--cwd` on `probe`/`new`/`publish` chooses the repository to probe and, for
+`publish`, the repository `gh` targets. A record is addressed by its `NNN`
 id, a slug fragment, or its file name. All timestamps are UTC+8,
 `YYYY-MM-DD HH:mm:ss`; the script writes them.
 
@@ -180,6 +185,7 @@ repo: owner/name|-
 main: ""          # main issue number, bound by `bind`
 children: ""      # comma-separated child issue numbers
 plan: ""          # plan-flow NN in local mode
+tasks_sha: ""     # fingerprint of the breakdown; guards resume after publish
 created: <YYYY-MM-DD HH:mm:ss>
 updated: <YYYY-MM-DD HH:mm:ss>
 ---

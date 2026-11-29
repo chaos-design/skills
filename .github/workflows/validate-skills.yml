@@ -246,14 +246,24 @@ jobs:
               pass
           else:
               raise AssertionError("newline in title accepted")
-          # dry-run must not write the record or call gh
+          # dry-run must not write the record or spawn a process, yet it must
+          # preview every gh command, including the final checklist update.
           new("Safe", ["t1", "t2"], slug="safe")
           rec = m.resolve(changes, "001")
           before = rec.path.read_text(encoding="utf-8")
-          def explode(args):
-              raise AssertionError("gh called during dry-run")
-          m.publish_record(rec, gh=explode, dry_run=True)
+          preview = io.StringIO()
+          def explode_run(*args, **kwargs):
+              raise AssertionError("subprocess called during dry-run")
+          original_run = m.subprocess.run
+          m.subprocess.run = explode_run
+          try:
+              with contextlib.redirect_stdout(preview):
+                  m.publish_record(rec, gh=m.real_gh, dry_run=True)
+          finally:
+              m.subprocess.run = original_run
           assert rec.path.read_text(encoding="utf-8") == before
+          for command in ("gh label list", "gh issue create", "gh issue edit"):
+              assert command in preview.getvalue(), command
           # an interrupted run resumes: one main, missing children only
           new("Resume", ["a", "b"], slug="resume")
           calls, counter = [], {"n": 10}
@@ -321,17 +331,51 @@ jobs:
           assert "006: local record has issue bindings" in report.getvalue()
           # publishing must never target a repo other than the current origin
           original_probe = m.probe
-          m.probe = lambda: {"mode": "github", "repo": "other/repo",
-                             "reason": "x", "checks": {}}
+          m.probe = lambda cwd=None: {"mode": "github", "repo": "other/repo",
+                                      "reason": "x", "checks": {}}
           try:
               m.cmd_publish(type("A", (), {"root": str(root), "ref": "002",
-                                           "dry_run": True})())
+                                           "cwd": None, "dry_run": True})())
           except m.IntakeError:
               pass
           else:
               raise AssertionError("publish to the wrong repo accepted")
           finally:
               m.probe = original_probe
+          # publish must probe and drive gh from the record's repo, not the
+          # process cwd (--root alone used to leave the guard blind)
+          captured = {}
+          old_probe, old_publish = m.probe, m.publish_record
+          m.probe = lambda cwd=None: captured.update(cwd=str(cwd) if cwd else None) or {
+              "mode": "github", "repo": "a/b", "reason": "x", "checks": {}}
+          m.publish_record = lambda rec, **kw: captured.update(
+              publish_cwd=str(kw.get("cwd"))) or {"main": "1", "children": [], "created": 0}
+          try:
+              m.cmd_publish(type("A", (), {"root": str(root), "ref": "002",
+                                           "cwd": None, "dry_run": True})())
+          finally:
+              m.probe, m.publish_record = old_probe, old_publish
+          assert captured["cwd"] == str(root.resolve()), captured
+          assert captured["publish_cwd"] == str(root.resolve()), captured
+          # bind rejects bad numbers and never clears children it was not given
+          bound = m.resolve(changes, "002")
+          bound.set_meta("children", "43, 44")
+          bound.save()
+          bind_args = {"root": str(root), "ref": "002", "main": "99",
+                       "child": [], "plan": None, "note": None}
+          try:
+              m.cmd_bind(type("A", (), {**bind_args, "child": ["12a"]})())
+          except m.IntakeError:
+              pass
+          else:
+              raise AssertionError("non-numeric issue number accepted")
+          m.cmd_bind(type("A", (), bind_args)())
+          assert m.resolve(changes, "002").meta().get("children") == "43, 44"
+          # --repo is ignored in local mode: a local record never carries a repo
+          m.cmd_new(type("A", (), {"root": str(root), "cwd": None, "mode": "local",
+                                   "repo": "evil/repo", "kind": "fix", "title": "Local repo",
+                                   "goal": "g", "task": ["t"], "slug": "local-repo"})())
+          assert m.resolve(changes, "local-repo").meta().get("repo") == "-"
           print("security gates and edge cases: ok")
           PY
 
@@ -377,8 +421,47 @@ jobs:
           bodies = [a[a.index("--body") + 1] for a in calls if a[:2] == ["issue", "edit"]]
           assert "- [ ] #12 " in bodies[-1] and "- [ ] #13 " in bodies[-1], bodies[-1]
           before = len([a for a in calls if a[:2] == ["issue", "create"]])
+          edits_before = len([a for a in calls if a[:2] == ["issue", "edit"]])
           m.publish_record(m.resolve(root / "changes", "001"), gh=fake)
           assert before == len([a for a in calls if a[:2] == ["issue", "create"]])
+          # a plain re-run must not rewrite the remote body (manual ticks survive)
+          assert len([a for a in calls if a[:2] == ["issue", "edit"]]) == edits_before
+          # editing the breakdown after publish is refused, not mapped by index
+          edited = m.resolve(root / "changes", "001")
+          marker = next(i for i, line in enumerate(edited.lines) if line.startswith("- [ ] "))
+          edited.lines.insert(marker, "- [ ] inserted after publish")
+          edited.save()
+          try:
+              m.publish_record(m.resolve(root / "changes", "001"), gh=fake)
+          except m.IntakeError:
+              pass
+          else:
+              raise AssertionError("edited breakdown re-published by position")
+          # REST fallback must send the numeric issue id, not the issue number
+          m.cmd_new(type("A", (), {
+              "root": str(root), "cwd": None, "mode": "github", "repo": "a/b",
+              "kind": "fix", "title": "REST fallback", "goal": "linked",
+              "task": ["one task"], "slug": "rest-fallback",
+          })())
+          rest_calls, rest_counter = [], {"n": 29}
+          def rest_fallback(args):
+              rest_calls.append(list(args))
+              if args[:2] == ["label", "list"]:
+                  return "rfc,task-pool,change-intake,fix"
+              if args[:2] == ["issue", "create"]:
+                  rest_counter["n"] += 1
+                  return f"https://github.com/a/b/issues/{rest_counter['n']}"
+              if args[:2] == ["api", "graphql"]:
+                  raise m.IntakeError("graphql unavailable")
+              if args[0] == "api" and "--jq" in args and args[-1] == ".id":
+                  return "555"
+              if args[0] == "api" and "--jq" in args:
+                  return "NODE_1"
+              return ""
+          linked = m.publish_record(m.resolve(root / "changes", "002"), gh=rest_fallback)
+          assert linked["children"] == ["31"], linked
+          posts = [a for a in rest_calls if "-X" in a]
+          assert len(posts) == 1 and "sub_issue_id=555" in posts[0], posts
           print("publish flow: ok")
           PY
 

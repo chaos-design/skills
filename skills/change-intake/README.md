@@ -71,8 +71,10 @@ python3 $S check --strict
 
 The root is resolved from `--root` (the repository root containing `changes/`),
 then `CHANGE_INTAKE_ROOT`, then the nearest `changes/README.md` above the
-working directory. `--mode` and `--repo` on
-`new` are rehearsal overrides for offline testing.
+working directory. `publish` targets that same repository with `gh`; `--cwd`
+overrides it explicitly. `--mode` and `--repo` on `new` are rehearsal overrides
+for offline testing (`--repo` is ignored in local mode). Re-running `publish`
+refuses to proceed if the task breakdown changed after the first publish.
 
 ## GitHub details
 
