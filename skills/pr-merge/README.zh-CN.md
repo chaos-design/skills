@@ -31,6 +31,7 @@ npx skills add https://github.com/chaos-design/skills --skill pr-merge
 - **只有关闭类关键词才关闭 issue。** 裸 `#N` 引用从不关闭；默认的 `safe` 模式下自动关闭 `Fixes`/`Closes`/`Resolves` 引用，拿不准的候选在 `ask` 模式下列出来让用户决定——技能从不凭印象关闭 issue。
 - **分支只在 PR 合并后才删除。** 删除尚未合并 PR 的分支会被当作数据丢失而拒绝。
 - **tag 是校验过的，不是拍脑袋。** 推送前会给出推导出的 tag 名与它指向的提交；与已有 tag 冲突时停下并询问。
+- **先决策后执行。** 辅助脚本 `scripts/pr_merge_guard.py` 在任何 `gh` 命令执行前，基于 PR 状态快照与你的变量算出所有门槛决策，使方案固定、可审计；技能不会把 guard 的 `stop` / `ask` / `none` 结果二次猜测成破坏性操作。
 
 ## 用法
 
@@ -51,8 +52,20 @@ npx skills add https://github.com/chaos-design/skills --skill pr-merge
 
 ## 依赖
 
-- `git` 与已认证的 `gh`（`gh auth status`）；对仓库有写权限，合并与推 tag 需要 token 具备 `repo` 权限。
+- `git`，以及已安装并认证的 `gh`（`command -v gh` 之后 `gh auth status`）——这是流水线的前置条件（§0）。只读门槛只需读权限；合并、删分支、推 tag 需要 token 具备 `repo` 权限与写权限。
 - 被删除的 head 分支必须是你自己拥有或管理的。
+- `scripts/pr_merge_guard.py` 仅依赖 Python 3.9+ 标准库。
+
+## 测试
+
+决策逻辑由一个确定性、无网络的门槛测试覆盖：
+
+```bash
+python3 -m py_compile skills/pr-merge/scripts/*.py
+python3 tests/pr-merge/test_guard.py
+```
+
+`tests/pr-merge/state-*.json` 是 PR 状态夹具；`test_guard.py` 对每种情况（clean、conflicting、pending-check、foreign-branch、draft、already-merged、opt-out）断言 guard 的精确决策。`.github/workflows/validate-skills.yml` 里的 CI `pr-merge` job 跑的是同样的两步。
 
 ## 非目标
 

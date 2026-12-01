@@ -1,0 +1,12 @@
+{
+  "pr": {
+    "number": 47,
+    "state": "merged",
+    "isDraft": false,
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "CLEAN",
+    "body": "Fixes #1"
+  },
+  "variables": {},
+  "tags": ["v1.4.0"]
+}

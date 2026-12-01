@@ -25,8 +25,81 @@ Conflicts, CI, linked issues, branch deletion, and tags each have an explicit
 check and a default; when a check is ambiguous, you stop and ask instead of
 proceeding.
 
-Reference: <https://cli.github.com/>. `gh auth status` must pass before any
-step.
+Reference: <https://cli.github.com/>.
+
+## 0. Precondition: `gh` must be installed and authenticated
+
+The whole pipeline runs through the GitHub CLI, so verify it exists and is
+logged in **before** touching any PR state. This gate is fail-fast: nothing in
+§1–§8 may start if it does not pass.
+
+```bash
+# 1. binary present?
+command -v gh || { echo "gh is not installed — install it (https://cli.github.com/), then re-run"; exit 1; }
+# 2. logged in to the right host?
+gh auth status || { echo "gh is not authenticated — run 'gh auth login', then re-run"; exit 1; }
+# 3. write scope for merges / branch deletes / tag pushes?
+#    the destructive steps need the 'repo' scope; report it if missing.
+scopes=$(gh auth status --json tokenScopes -q .tokenScopes | tr -d '[]"' | tr ',' ' ')
+case " $scopes " in
+  *" repo "*) : ;;
+  *) echo "active token lacks the 'repo' scope; destructive steps are blocked" ;;
+esac
+```
+
+- If `gh` is missing or unauthenticated, **stop here** and tell the user exactly
+  how to fix it (install / `gh auth login`). Do not attempt the pipeline.
+- A read-only token is enough for the read-only gates (§1–§4); the destructive
+  steps (§5–§8) need `repo` scope. If the active token lacks it, report that
+  the destructive steps are blocked and stop before performing them.
+- Run `gh auth status` again at §1 so a login that dropped mid-run is caught
+  before the first `gh pr view`.
+
+## Pipeline
+
+The complete flow, end to end. Every branch that leads to "STOP / ask" is a
+safety stop: the pipeline halts and the decision is left to the user rather
+than guessed.
+
+```mermaid
+flowchart TD
+  P0{gh installed?} -- No --> S0[Stop: install gh]
+  P0 -- Yes --> P1{gh authenticated?}
+  P1 -- No --> S1[Stop: gh auth login]
+  P1 -- Yes --> R[Resolve target PR: gh pr view]
+  R --> J{Judge: open, not draft, merge wanted?}
+  J -- Already merged/closed --> D1[Report state; tidy-up only if merge=skip]
+  J -- Draft --> S2[Stop: not ready]
+  J -- Proceed --> C{check_conflicts: mergeable?}
+  C -- CONFLICTING --> S3[Stop: resolve conflicts]
+  C -- UNKNOWN --> C2{Re-read once}
+  C2 -- still unknown --> S4[Stop: do not merge blind]
+  C -- MERGEABLE --> V{verify_mergeable: CI green, mergeStateStatus?}
+  V -- failing check --> S5[Stop: report failing check]
+  V -- pending check --> S6[Ask: wait or proceed]
+  V -- BEHIND --> B{merge_strategy in rebase/squash?}
+  B -- Yes --> B1[Rebase head onto base, resolve, push own branch]
+  B -- merge --> S7[Stop: bring PR up to date]
+  B1 --> C
+  V -- CLEAN --> M[gh pr merge]
+  M --> I{close_linked_issues?}
+  I -- safe --> I1[Auto-close only open issues with a closing keyword]
+  I -- ask --> I2[List candidates and ask which to close]
+  I -- none --> T
+  I1 --> T{delete_dev_branch?}
+  I2 --> T
+  T -- false --> K[Keep head branch]
+  T -- true --> T1{PR merged AND head branch owned?}
+  T1 -- No --> S8[Stop: do not delete unmerged/foreign branch]
+  T1 -- Yes --> T2[Delete head branch]
+  K --> G{push_tag?}
+  T2 --> G
+  G -- false --> D[Done]
+  G -- true --> G1{tag_name known or collision-free?}
+  G1 -- collision/uncertain --> S9[Stop and ask]
+  G1 -- Yes --> G2[State tag name + commit, then push tag]
+  G2 --> D
+```
 
 ## Variables
 
@@ -48,6 +121,38 @@ branch, no tag".
 
 State the resolved variables back to the user in one line before the first
 destructive step, so the run is auditable.
+
+## Guard script (decide first, then act)
+
+`scripts/pr_merge_guard.py` (Python 3.9+, standard library only) is the pure
+decision logic of this pipeline: it reads a small JSON snapshot of the PR
+state, your variables, and the existing tags, and prints the exact decision
+— proceed / stop, which gate stopped it, which issues to close, whether to
+delete the branch, and what tag to push. Run it **before** any `gh`
+destructive command so the plan is fixed and auditable, then execute the real
+`gh`/`git` commands for whatever it decided. It never touches GitHub itself.
+
+```bash
+G=skills/pr-merge/scripts/pr_merge_guard.py
+# state-<case>.json holds { pr, variables, tags }; see tests/pr-merge/ for examples.
+python3 $G --state state.json --pretty
+```
+
+The guard is deterministic and is what `tests/pr-merge/test_guard.py` and the
+CI `pr-merge` job exercise. Read its `judgement`, `merge_decision`,
+`issues`, `branch_delete`, and `tag` fields; each maps to a section below:
+
+| Guard field | Maps to | Meaning of a non-pass value |
+| --- | --- | --- |
+| `judgement` | §2 | `stop_draft` / `stop_merged` / `skip` — do not merge |
+| `conflict_gate` | §3 | `stop_conflict` / `stop_unknown` — do not merge |
+| `mergeability_gate` | §4 | `stop_failing_check`, `ask_pending`, `stop_behind_merge` |
+| `issues.close` | §6 | auto-close these (re-check each is open); `issues.ignore` never closes |
+| `branch_delete` | §7 | `delete` / `keep` / `stop_foreign` / `stop_unmerged` |
+| `tag` | §8 | `action: push` with derived `name`, or `ask` / `none` |
+
+When the guard says `ask`, `stop`, or `none`, do that — do not second-guess
+it into a destructive action.
 
 ## 1. Resolve the target PR
 
@@ -192,15 +297,46 @@ git push origin <tag_name>
 Do not move or delete an existing tag; if the derived name collides with an
 existing tag, stop and ask.
 
-## Safety rules
+## Safety & compliance
 
+These are the non-negotiable guardrails that keep the pipeline from doing
+something destructive or out of scope. They are **invariants**, not defaults:
+a variable override can never waive one of them.
+
+**Preconditions & authentication**
+- §0 must pass: `gh` installed and `gh auth status` green, and the token
+  carries `repo` scope before any destructive step. Missing scope → the
+  destructive steps are blocked and reported, not bypassed.
+
+**No guessing**
 - No step merges, closes, deletes, or tags without passing its own check.
-- Destructive steps (§6–§8) run only after a successful merge.
-- A branch is deleted only after its PR is merged.
-- An issue is closed only on an explicit closing reference (or when the user
-  confirms in `ask` mode); a bare `#N` is never a close.
-- Never force-push, rewrite tags, or delete a base/protected branch.
-- Every non-default choice of variable is stated to the user before it happens.
+- A check that is ambiguous (`UNKNOWN`, pending CI, uncertain tag) **stops the
+  pipeline and asks** — it never proceeds on a hunch.
+- An issue is closed **only** on an explicit closing reference (`Fixes` /
+  `Closes` / `Resolves`, or a confirmed `ask` candidate). A bare `#N`, "see
+  #N", or a cross-link is never a close. "有疑问让用户决定."
+- A tag is pushed only after its derived name and target commit are stated and
+  unambiguous; a collision with an existing tag stops and asks.
+
+**Ownership & data-loss protection**
+- Destructive steps (§5–§8) run **only after a successful merge**.
+- A development branch is deleted **only** when its PR is merged **and** the
+  head branch is one you own or manage (or a fork you manage). An unmerged PR,
+  or a branch on a foreign/cross-repo head, is never deleted.
+- Never delete or rewrite the **base/protected** branch. A cross-repo head
+  branch requires explicit confirmation before deletion.
+- Never force-push a branch you do not own, and never force-push to `main` /
+  a protected branch. Rebasing + pushing is allowed only on the head's own
+  branch.
+
+**Tag hygiene**
+- Never move or delete an existing tag. Tags are forward-only; a collision
+  halts the pipeline.
+
+**Auditability**
+- The resolved variable set is stated in one line **before** the first
+  destructive step, and again in the final report, so every run is
+  reconstructible. Every non-default choice is called out explicitly.
 
 ## One-shot example
 

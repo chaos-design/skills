@@ -48,6 +48,11 @@ pipeline.
 - **Tags are verified, not assumed.** The derived tag name and the commit it
   points at are stated before pushing; a collision with an existing tag stops
   and asks.
+- **Decide first, act second.** The `scripts/pr_merge_guard.py` helper
+  computes every gate decision from a JSON snapshot of the PR state + your
+  variables before any `gh` command runs, so the plan is fixed and auditable;
+  the skill never second-guesses the guard's `stop` / `ask` / `none`
+  decisions into destructive action.
 
 ## Usage
 
@@ -72,9 +77,26 @@ release tag**. Any of these can be overridden in the request.
 
 ## Requirements
 
-- `git` and an authenticated `gh` (`gh auth status`); write access to the
-  repository, plus the `repo` scope on the token for merges and tag pushes.
+- `git`, and the `gh` CLI installed and authenticated (`command -v gh` then
+  `gh auth status`) — the pipeline's precondition (§0). The read-only gates
+  need only read access; merges, branch deletes, and tag pushes need the
+  `repo` token scope and write access.
 - The head branch being deleted must be one you own or manage.
+- `scripts/pr_merge_guard.py` runs on Python 3.9+ standard library only.
+
+## Testing
+
+The decision logic is covered by a deterministic, network-free gate test:
+
+```bash
+python3 -m py_compile skills/pr-merge/scripts/*.py
+python3 tests/pr-merge/test_guard.py
+```
+
+`tests/pr-merge/state-*.json` are PR-state fixtures; `test_guard.py` asserts
+the guard's exact decision for each (clean, conflicting, pending-check,
+foreign-branch, draft, already-merged, opt-out). The CI `pr-merge` job in
+`.github/workflows/validate-skills.yml` runs the same two steps.
 
 ## Non-goals
 
