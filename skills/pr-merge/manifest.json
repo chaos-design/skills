@@ -1,0 +1,28 @@
+{
+  "name": "pr-merge",
+  "version": "0.0.1",
+  "category": "Workflow · PR → conflict/CI gate → merge → close issues → delete branch → tag",
+  "tags": [
+    "github-cli",
+    "pull-request",
+    "merge",
+    "release",
+    "git",
+    "workflow"
+  ],
+  "description": "Drive a GitHub pull request through a safe merge using the GitHub CLI: judge whether a merge is warranted, gate on no-conflicts and verifiably-mergeable (CI checks, branch up-to-date), merge with a chosen strategy, optionally close only explicitly-closing linked issues, delete the development branch, and verify + push a release tag. Every behavior is a configurable variable with a safe default (delete branch and push tag on by default); when any check is ambiguous the skill stops and asks instead of guessing.",
+  "homepage": "https://github.com/chaos-design/skills/tree/main/skills/pr-merge",
+  "install": {
+    "dependsOn": [],
+    "optionalDeps": ["pr-review"],
+    "runtime": ["git; gh authenticated for the full pipeline (gh auth status)"]
+  },
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

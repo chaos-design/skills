@@ -54,7 +54,10 @@ export function SkillRow({ skill, rank }: { skill: Skill; rank: number }) {
       <div className="flex min-w-0 flex-col gap-1 lg:col-span-10 lg:flex-row lg:items-center lg:gap-2">
         <h3 className="relative z-10 flex min-w-0 items-center gap-1.5 font-semibold text-foreground">
           {/* The one escape hatch from "click anywhere copies". */}
-          <Link href={`/${skill.name}/`} className="underline-offset-4 hover:underline break-words">
+          <Link
+            href={`/${skill.name}/`}
+            className="underline-offset-4 whitespace-nowrap hover:underline"
+          >
             {skill.name}
           </Link>
           <ChevronRight
@@ -62,7 +65,6 @@ export function SkillRow({ skill, rank }: { skill: Skill; rank: number }) {
             className="h-3.5 w-3.5 shrink-0 text-ds-gray-600 opacity-0 transition-opacity group-hover:opacity-100"
           />
         </h3>
-        <p className="truncate font-mono text-xs text-ds-gray-600 lg:text-sm">{skill.repo}</p>
         <Badge
           variant="secondary"
           className="w-fit border-transparent font-mono text-[10px] uppercase tracking-wider text-ds-gray-600"

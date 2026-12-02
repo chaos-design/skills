@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29 14:15:04",
+  "generatedAt": "2026-12-02 20:16:29",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
@@ -7,27 +7,27 @@
     {
       "id": "claude-ai",
       "name": "Claude",
-      "skills": 15
+      "skills": 16
     },
     {
       "id": "codex-cli",
       "name": "Codex CLI",
-      "skills": 15
+      "skills": 16
     },
     {
       "id": "cursor",
       "name": "Cursor",
-      "skills": 15
+      "skills": 16
     },
     {
       "id": "gemini-cli",
       "name": "Gemini CLI",
-      "skills": 15
+      "skills": 16
     },
     {
       "id": "opencode",
       "name": "OpenCode",
-      "skills": 15
+      "skills": 16
     }
   ],
   "skills": [
@@ -58,14 +58,14 @@
       ],
       "stats": {
         "totalCommits": 10,
-        "commits8w": 3,
+        "commits8w": 2,
         "commits7d": 0,
         "weekly": [
-          1,
           0,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -105,9 +105,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 0,
-        "commits8w": 0,
-        "commits7d": 0,
+        "totalCommits": 8,
+        "commits8w": 8,
+        "commits7d": 8,
         "weekly": [
           0,
           0,
@@ -116,11 +116,11 @@
           0,
           0,
           0,
-          0
+          8
         ],
-        "firstCommit": null,
-        "lastCommit": null,
-        "contributors": 0
+        "firstCommit": "2026-11-26",
+        "lastCommit": "2026-11-29",
+        "contributors": 1
       }
     },
     {
@@ -154,10 +154,10 @@
         "commits7d": 0,
         "weekly": [
           0,
-          0,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -199,16 +199,16 @@
       "stats": {
         "totalCommits": 17,
         "commits8w": 17,
-        "commits7d": 13,
+        "commits7d": 0,
         "weekly": [
-          0,
           0,
           0,
           0,
           4,
           0,
           0,
-          13
+          13,
+          0
         ],
         "firstCommit": "2026-10-27",
         "lastCommit": "2026-11-21",
@@ -240,14 +240,14 @@
       ],
       "stats": {
         "totalCommits": 5,
-        "commits8w": 3,
+        "commits8w": 2,
         "commits7d": 0,
         "weekly": [
-          1,
           0,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -282,14 +282,14 @@
       ],
       "stats": {
         "totalCommits": 5,
-        "commits8w": 3,
+        "commits8w": 2,
         "commits7d": 0,
         "weekly": [
-          1,
           0,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -331,11 +331,11 @@
         "commits8w": 8,
         "commits7d": 0,
         "weekly": [
-          0,
           6,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -375,11 +375,11 @@
         "commits8w": 5,
         "commits7d": 0,
         "weekly": [
-          0,
-          0,
-          4,
+          3,
+          1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -420,11 +420,11 @@
         "commits8w": 3,
         "commits7d": 0,
         "weekly": [
-          0,
           1,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -464,11 +464,11 @@
         "commits8w": 3,
         "commits7d": 0,
         "weekly": [
-          0,
           1,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -476,6 +476,56 @@
         "firstCommit": "2026-10-07",
         "lastCommit": "2026-10-28",
         "contributors": 1
+      }
+    },
+    {
+      "name": "pr-merge",
+      "version": "0.0.1",
+      "category": "Workflow",
+      "description": "Drive a GitHub pull request through a safe merge using the GitHub CLI: judge whether a merge is warranted, gate on no-conflicts and verifiably-mergeable (CI checks, branch up-to-date), merge with a chosen strategy, optionally close only explicitly-closing linked issues, delete the development branch, and verify + push a release tag. Every behavior is a configurable variable with a safe default (delete branch and push tag on by default); when any check is ambiguous the skill stops and asks instead of guessing.",
+      "tags": [
+        "github-cli",
+        "pull-request",
+        "merge",
+        "release",
+        "git",
+        "workflow"
+      ],
+      "repo": "chaos-design/skills",
+      "homepage": "https://github.com/chaos-design/skills/tree/main/skills/pr-merge",
+      "install": {
+        "dependsOn": [],
+        "optionalDeps": [
+          "pr-review"
+        ],
+        "runtime": [
+          "git; gh authenticated for the full pipeline (gh auth status)"
+        ]
+      },
+      "compat": [
+        "claude-ai",
+        "cursor",
+        "codex-cli",
+        "gemini-cli",
+        "opencode"
+      ],
+      "stats": {
+        "totalCommits": 0,
+        "commits8w": 0,
+        "commits7d": 0,
+        "weekly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCommit": null,
+        "lastCommit": null,
+        "contributors": 0
       }
     },
     {
@@ -508,16 +558,16 @@
       "stats": {
         "totalCommits": 1,
         "commits8w": 1,
-        "commits7d": 1,
+        "commits7d": 0,
         "weekly": [
           0,
           0,
           0,
           0,
           0,
+          1,
           0,
-          0,
-          1
+          0
         ],
         "firstCommit": "2026-11-14",
         "lastCommit": "2026-11-14",
@@ -556,11 +606,11 @@
         "commits8w": 4,
         "commits7d": 0,
         "weekly": [
-          0,
           2,
           1,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -601,10 +651,10 @@
         "commits7d": 0,
         "weekly": [
           0,
-          0,
           2,
           0,
           1,
+          0,
           0,
           0,
           0
@@ -649,12 +699,12 @@
         "commits7d": 0,
         "weekly": [
           0,
-          0,
           1,
           0,
           1,
           0,
           2,
+          0,
           0
         ],
         "firstCommit": "2026-06-19",
@@ -690,14 +740,14 @@
       ],
       "stats": {
         "totalCommits": 5,
-        "commits8w": 3,
+        "commits8w": 2,
         "commits7d": 0,
         "weekly": [
-          1,
           0,
           1,
           0,
           1,
+          0,
           0,
           0,
           0

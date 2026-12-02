@@ -1,0 +1,18 @@
+{
+  "pr": {
+    "number": 43,
+    "state": "open",
+    "isDraft": false,
+    "mergeable": "CONFLICTING",
+    "mergeStateStatus": "DIRTY",
+    "statusCheckRollup": [{"conclusion": "success"}],
+    "body": "Fixes #10"
+  },
+  "variables": {
+    "close_linked_issues": "safe",
+    "delete_dev_branch": true,
+    "push_tag": true,
+    "head_repo_owned": true
+  },
+  "tags": ["v1.4.0"]
+}

@@ -1,0 +1,21 @@
+{
+  "pr": {
+    "number": 44,
+    "state": "open",
+    "isDraft": false,
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "UNKNOWN",
+    "statusCheckRollup": [
+      {"conclusion": "success"},
+      {"conclusion": "in_progress"}
+    ],
+    "body": "Closes #8"
+  },
+  "variables": {
+    "close_linked_issues": "safe",
+    "delete_dev_branch": true,
+    "push_tag": true,
+    "head_repo_owned": true
+  },
+  "tags": ["v1.4.0"]
+}

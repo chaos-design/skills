@@ -1,0 +1,23 @@
+{
+  "pr": {
+    "number": 42,
+    "state": "open",
+    "isDraft": false,
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "CLEAN",
+    "statusCheckRollup": [
+      {"conclusion": "success"},
+      {"conclusion": "success"}
+    ],
+    "body": "Fixes #39\nCloses #7\nSee #12\nref https://github.com/chaos-design/skills/issues/54"
+  },
+  "variables": {
+    "close_linked_issues": "safe",
+    "delete_dev_branch": true,
+    "push_tag": true,
+    "merge_strategy": "squash",
+    "head_repo_owned": true,
+    "head_commit": "9abf573"
+  },
+  "tags": ["v1.4.0"]
+}
