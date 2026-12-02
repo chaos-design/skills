@@ -1,6 +1,6 @@
 {
   "name": "pr-merge",
-  "version": "0.2.0",
+  "version": "0.0.1",
   "category": "Workflow · PR → conflict/CI gate → merge → close issues → delete branch → tag",
   "tags": [
     "github-cli",

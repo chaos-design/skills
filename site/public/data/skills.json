@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02 20:10:22",
+  "generatedAt": "2026-12-02 20:16:29",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
@@ -480,7 +480,7 @@
     },
     {
       "name": "pr-merge",
-      "version": "0.2.0",
+      "version": "0.0.1",
       "category": "Workflow",
       "description": "Drive a GitHub pull request through a safe merge using the GitHub CLI: judge whether a merge is warranted, gate on no-conflicts and verifiably-mergeable (CI checks, branch up-to-date), merge with a chosen strategy, optionally close only explicitly-closing linked issues, delete the development branch, and verify + push a release tag. Every behavior is a configurable variable with a safe default (delete branch and push tag on by default); when any check is ambiguous the skill stops and asks instead of guessing.",
       "tags": [
