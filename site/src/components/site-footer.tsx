@@ -4,6 +4,10 @@ import { useSkills } from "@/components/skills-provider";
 import { useI18n } from "@/lib/i18n";
 import { repoMeta } from "@/lib/skills";
 
+// Set at build time from BASE_PATH (see next.config.ts): GitHub Pages serves
+// the site under /<repo>, so the public file URL has to carry the same prefix.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function SiteFooter() {
   const { t } = useI18n();
   // Comes from the live dataset, so it shows when the data was last synced —
@@ -33,6 +37,15 @@ export function SiteFooter() {
             className="transition-colors hover:text-foreground"
           >
             {t("footer.readme")}
+          </a>
+          <a
+            href={`${basePath}/llm.txt`}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-foreground"
+            title={t("footer.llmTitle")}
+          >
+            {t("footer.llm")}
           </a>
           <span className="text-ds-gray-700">{t("footer.synced", { date: data.generatedAt })}</span>
         </div>

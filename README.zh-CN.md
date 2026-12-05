@@ -52,13 +52,16 @@ manifest 元数据与 git 历史，布局参考 [skills.sh](https://www.skills.s
 ```bash
 cd site
 npm install
-npm run sync:skills   # 重新生成 src/data/skills.generated.json
+npm run sync:skills   # 重新生成 public/data/skills.json、README 副本与 llm.txt
 npm run build         # 静态导出到 site/out
 ```
 
 该站点是完全静态的 Next.js 导出：通过 `site` GitHub Actions 工作流部署到
 GitHub Pages（Settings → Pages → Source: GitHub Actions），也可以在 Vercel 中
 将项目根目录设置为 `site` 导入部署。详见 [`site/README.md`](./site/README.md)。
+
+同一次 sync 还会生成 [`llm.txt`](https://chaos-design.github.io/skills/llm.txt)，作为供大模型
+读取的纯 Markdown 索引，链接到每个 Skill 的原始 `SKILL.md` 与 README；站点底部提供了入口。
 
 ## 安装说明
 

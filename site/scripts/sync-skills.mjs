@@ -6,7 +6,8 @@
  *
  * Also republishes every skill README under public/data/skills/<name>/ as
  * README.en.md / README.zh.md, normalized so they render as standalone
- * pages (relative links retargeted to the repository's main branch).
+ * pages (relative links retargeted to the repository's main branch), and
+ * renders public/llm.txt, the plain-Markdown index for LLM crawlers.
  *
  * Run from the site directory:  node scripts/sync-skills.mjs
  *
@@ -38,10 +39,13 @@ const skillsRoot = path.join(repoRoot, "skills");
 const dataDir = path.resolve(here, "..", "public", "data");
 const screenshotsDir = path.resolve(here, "..", "public", "screenshots");
 const outFile = path.join(dataDir, "skills.json");
+const llmFile = path.resolve(here, "..", "public", "llm.txt");
 
 export const REPO = "chaos-design/skills";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const INSTALL_PREFIX = `npx skills add ${REPO_URL} --skill`;
+/** Public site URL: GitHub Pages serves the project site under /<repo>. */
+export const SITE_URL = `https://chaos-design.github.io/skills`;
 /** Where a published README's relative links are retargeted at. */
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 const BLOB_BASE = `${REPO_URL}/blob/main`;
@@ -455,6 +459,70 @@ function publishReadmes(names) {
   return count;
 }
 
+/**
+ * Render public/llm.txt following the llms.txt convention: one H1, a blockquote
+ * summary, then H2 sections of `- [name](url): notes` links. It is a pure
+ * function of the skill list — no timestamps — so an unchanged repository
+ * always produces the same bytes and CI can verify the committed copy.
+ *
+ * Links point at raw.githubusercontent.com so an LLM can fetch the canonical
+ * SKILL.md / README directly, without scraping GitHub's HTML chrome.
+ */
+export function renderLlmTxt(skills) {
+  const oneLine = (value) =>
+    String(value ?? "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const lines = [
+    "# Chaos Design Skills",
+    "",
+    "> A curated collection of production-oriented agent skills for content extraction, bilingual reading, slides, HTML briefs, geo flow maps and more. Each skill is a standalone folder under `skills/<name>` with agent instructions, documentation, support scripts and a license.",
+    "",
+    `Repository: ${REPO_URL}`,
+    `Website: ${SITE_URL}/`,
+    "License: Apache-2.0",
+    "",
+    "Install any skill with the skills CLI:",
+    "",
+    "```bash",
+    `${INSTALL_PREFIX} <skill-name>`,
+    "```",
+    "",
+    "Each skill's `SKILL.md` is its canonical instruction entry point; its README documents installation, usage, examples and validation.",
+    "",
+    "## Skills",
+    "",
+  ];
+  for (const skill of skills) {
+    const requires = skill.install?.dependsOn ?? [];
+    const notes = [
+      oneLine(skill.description),
+      `Category: ${oneLine(skill.category)}.`,
+      requires.length > 0 ? `Requires: ${requires.join(", ")}.` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    lines.push(`- [${skill.name}](${RAW_BASE}/skills/${skill.name}/SKILL.md): ${notes}`);
+  }
+  lines.push("", "## Skill documentation", "");
+  for (const skill of skills) {
+    lines.push(
+      `- [${skill.name} README](${RAW_BASE}/skills/${skill.name}/README.md): install, usage, examples and validation for the ${skill.name} skill.`,
+    );
+  }
+  lines.push(
+    "",
+    "## Documentation",
+    "",
+    `- [Repository README](${RAW_BASE}/README.md): install commands, dependency notes, the content pipeline and the contribution guide.`,
+    `- [中文 README](${RAW_BASE}/README.zh-CN.md): 仓库说明、安装命令与贡献指南的中文版本。`,
+    `- [Machine-readable dataset](${SITE_URL}/data/skills.json): generated skill metadata (versions, tags, install dependencies and commit activity) that powers the website.`,
+    `- [License](${RAW_BASE}/LICENSE): Apache License 2.0.`,
+    "",
+  );
+  return lines.join("\n");
+}
+
 async function main() {
   const now = new Date();
   const names = readdirSync(skillsRoot, { withFileTypes: true })
@@ -482,12 +550,13 @@ async function main() {
   };
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`);
+  writeFileSync(llmFile, renderLlmTxt(skills));
   const readmes = publishReadmes(names);
   console.log(
     `synced ${skills.length} skills and ${readmes} readme copies -> ${path.relative(
       repoRoot,
       dataDir,
-    )} (${payload.generatedAt} UTC+8)`,
+    )}; wrote ${path.relative(repoRoot, llmFile)} (${payload.generatedAt} UTC+8)`,
   );
 }
 
