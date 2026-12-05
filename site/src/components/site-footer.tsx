@@ -1,5 +1,6 @@
 "use client";
 
+import { BookOpen, Bot, Clock, Github } from "lucide-react";
 import { useSkills } from "@/components/skills-provider";
 import { useI18n } from "@/lib/i18n";
 import { repoMeta } from "@/lib/skills";
@@ -7,6 +8,8 @@ import { repoMeta } from "@/lib/skills";
 // Set at build time from BASE_PATH (see next.config.ts): GitHub Pages serves
 // the site under /<repo>, so the public file URL has to carry the same prefix.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const FOOTER_LINK_CLASS =
+  "inline-flex items-center gap-1.5 transition-colors hover:text-foreground";
 
 export function SiteFooter() {
   const { t } = useI18n();
@@ -22,32 +25,33 @@ export function SiteFooter() {
           <span>{t("footer.apache")}</span>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <a
-            href={repoMeta.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
+          <a href={repoMeta.repoUrl} target="_blank" rel="noreferrer" className={FOOTER_LINK_CLASS}>
+            <Github className="h-3.5 w-3.5" aria-hidden="true" />
             {t("footer.github")}
           </a>
           <a
             href={`${repoMeta.repoUrl}#readme`}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-foreground"
+            className={FOOTER_LINK_CLASS}
           >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             {t("footer.readme")}
           </a>
           <a
             href={`${basePath}/llms.txt`}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-foreground"
+            className={FOOTER_LINK_CLASS}
             title={t("footer.llmsTitle")}
           >
+            <Bot className="h-3.5 w-3.5" aria-hidden="true" />
             {t("footer.llms")}
           </a>
-          <span className="text-ds-gray-700">{t("footer.synced", { date: data.generatedAt })}</span>
+          <span className="inline-flex items-center gap-1.5 text-ds-gray-700">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            {t("footer.synced", { date: data.generatedAt })}
+          </span>
         </div>
       </div>
     </footer>
