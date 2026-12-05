@@ -9,7 +9,6 @@ import {
   formatTimestamp,
   installGuide,
   isoDate,
-  LLM_INDEX_FILES,
   normalizeReadme,
   parseFrontmatter,
   READMES,
@@ -273,10 +272,6 @@ describe("normalizeReadme", () => {
 });
 
 describe("renderLlmTxt", () => {
-  it("publishes the conventional llms.txt and the short llm.txt alias", () => {
-    expect(LLM_INDEX_FILES).toEqual(["llm.txt", "llms.txt"]);
-  });
-
   const skills = [
     {
       name: "alpha-skill",

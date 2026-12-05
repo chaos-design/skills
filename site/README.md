@@ -49,13 +49,12 @@ npm run build        # static export into out/
   paginated — so the numbers do not depend on how deep the local checkout is;
 - the agent strip is the union of the `compat` lists across manifests.
 
-The same sync also renders `public/llm.txt` and `public/llms.txt` (identical
-bytes) — a plain-Markdown index for LLM crawlers following the
-[llms.txt](https://llmstxt.org/) convention. `llms.txt` is the name crawlers
-probe; `llm.txt` is the short alias linked from the site footer. Both list every
-skill with a link to its raw `SKILL.md` and README, required co-install
-dependencies and the repository docs. The files carry no timestamps, so they are
-a pure function of repository state; CI verifies the committed copies.
+The same sync also renders `public/llms.txt` — a plain-Markdown index for LLM
+crawlers following the [llms.txt](https://llmstxt.org/) convention. It lists
+every skill with a link to its raw `SKILL.md` and README, required co-install
+dependencies and the repository docs. The file carries no timestamps, so it is a
+pure function of repository state; CI verifies the committed copy and the site
+footer links to `/llms.txt`.
 
 The sync needs network access. Anonymous calls are limited to 60 requests/hour
 (one per skill directory, so there is headroom); set `GITHUB_TOKEN` to raise
@@ -135,8 +134,7 @@ npx serve out        # or any static file server
 ```text
 site/
 |-- public/
-|   |-- llm.txt            # generated LLM index (site footer links here)
-|   |-- llms.txt           # identical index under the conventional name
+|   |-- llms.txt           # generated LLM index (site footer links here)
 |   `-- data/
 |       |-- skills.json    # generated dataset, re-fetched at runtime
 |       `-- skills/        # generated README copies per skill and language
@@ -144,7 +142,7 @@ site/
 |               |-- README.en.md
 |               `-- README.zh.md
 |-- scripts/
-|   |-- sync-skills.mjs        # repo -> skills.json + README copies + llm indexes
+|   |-- sync-skills.mjs        # repo -> skills.json + README copies + llms.txt
 |   `-- sync-skills.test.mjs   # parser + bucketing unit tests
 |-- src/
 |   |-- app/

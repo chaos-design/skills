@@ -54,7 +54,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp -R public/data /tmp/committed-data
-          cp public/llm.txt /tmp/committed-llm.txt
           cp public/llms.txt /tmp/committed-llms.txt
           npm run sync:skills
 
@@ -78,14 +77,12 @@ jobs:
             diff -r /tmp/committed-data/skills public/data/skills || true
             exit 1
           fi
-          # llm.txt / llms.txt 是仓库状态的纯函数（不含时间戳），也必须与提交版本一致。
-          for file in llm.txt llms.txt; do
-            if ! diff -q "/tmp/committed-$file" "public/$file" >/dev/null; then
-              echo "::error file=public/$file::stale $file — run 'npm run sync:skills' in site/ and commit the result"
-              diff "/tmp/committed-$file" "public/$file" || true
-              exit 1
-            fi
-          done
+          # llms.txt 是仓库状态的纯函数（不含时间戳），也必须与提交版本一致。
+          if ! diff -q /tmp/committed-llms.txt public/llms.txt >/dev/null; then
+            echo "::error file=public/llms.txt::stale llms.txt — run 'npm run sync:skills' in site/ and commit the result"
+            diff /tmp/committed-llms.txt public/llms.txt || true
+            exit 1
+          fi
           echo "skill data in sync"
 
       # GitHub Pages 项目页挂在 /<repo> 下；Vercel 从仓库直接构建，不带 basePath。

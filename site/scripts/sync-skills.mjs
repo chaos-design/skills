@@ -7,8 +7,7 @@
  * Also republishes every skill README under public/data/skills/<name>/ as
  * README.en.md / README.zh.md, normalized so they render as standalone
  * pages (relative links retargeted to the repository's main branch), and
- * renders public/llm.txt and public/llms.txt, the plain-Markdown index for
- * LLM crawlers (the conventional name plus the short alias the site links to).
+ * renders public/llms.txt, the plain-Markdown index for LLM crawlers.
  *
  * Run from the site directory:  node scripts/sync-skills.mjs
  *
@@ -40,18 +39,13 @@ const skillsRoot = path.join(repoRoot, "skills");
 const dataDir = path.resolve(here, "..", "public", "data");
 const screenshotsDir = path.resolve(here, "..", "public", "screenshots");
 const outFile = path.join(dataDir, "skills.json");
+const llmFile = path.resolve(here, "..", "public", "llms.txt");
 
 export const REPO = "chaos-design/skills";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const INSTALL_PREFIX = `npx skills add ${REPO_URL} --skill`;
 /** Public site URL: GitHub Pages serves the project site under /<repo>. */
 export const SITE_URL = `https://chaos-design.github.io/skills`;
-/**
- * The LLM index is published twice: llms.txt is the convention crawlers probe,
- * llm.txt is the short alias the site footer links to. Both carry the same
- * bytes and are generated together, so they can never drift apart.
- */
-export const LLM_INDEX_FILES = ["llm.txt", "llms.txt"];
 /** Where a published README's relative links are retargeted at. */
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 const BLOB_BASE = `${REPO_URL}/blob/main`;
@@ -466,7 +460,7 @@ function publishReadmes(names) {
 }
 
 /**
- * Render public/llm.txt following the llms.txt convention: one H1, a blockquote
+ * Render public/llms.txt following the llms.txt convention: one H1, a blockquote
  * summary, then H2 sections of `- [name](url): notes` links. It is a pure
  * function of the skill list — no timestamps — so an unchanged repository
  * always produces the same bytes and CI can verify the committed copy.
@@ -556,17 +550,13 @@ async function main() {
   };
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`);
-  const llmTxt = renderLlmTxt(skills);
-  const llmPaths = LLM_INDEX_FILES.map((name) => path.resolve(here, "..", "public", name));
-  for (const file of llmPaths) writeFileSync(file, llmTxt);
+  writeFileSync(llmFile, renderLlmTxt(skills));
   const readmes = publishReadmes(names);
   console.log(
     `synced ${skills.length} skills and ${readmes} readme copies -> ${path.relative(
       repoRoot,
       dataDir,
-    )}; wrote ${llmPaths.map((file) => path.relative(repoRoot, file)).join(", ")} (${
-      payload.generatedAt
-    } UTC+8)`,
+    )}; wrote ${path.relative(repoRoot, llmFile)} (${payload.generatedAt} UTC+8)`,
   );
 }
 

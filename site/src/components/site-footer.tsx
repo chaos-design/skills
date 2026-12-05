@@ -39,13 +39,13 @@ export function SiteFooter() {
             {t("footer.readme")}
           </a>
           <a
-            href={`${basePath}/llm.txt`}
+            href={`${basePath}/llms.txt`}
             target="_blank"
             rel="noreferrer"
             className="transition-colors hover:text-foreground"
-            title={t("footer.llmTitle")}
+            title={t("footer.llmsTitle")}
           >
-            {t("footer.llm")}
+            {t("footer.llms")}
           </a>
           <span className="text-ds-gray-700">{t("footer.synced", { date: data.generatedAt })}</span>
         </div>
