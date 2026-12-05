@@ -54,6 +54,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp -R public/data /tmp/committed-data
+          cp public/llms.txt /tmp/committed-llms.txt
           npm run sync:skills
 
       - run: npm test
@@ -74,6 +75,12 @@ jobs:
           if ! diff -r /tmp/committed-data/skills public/data/skills >/dev/null; then
             echo "::error file=public/data/skills::stale readme copies — run 'npm run sync:skills' in site/ and commit the result"
             diff -r /tmp/committed-data/skills public/data/skills || true
+            exit 1
+          fi
+          # llms.txt 是仓库状态的纯函数（不含时间戳），也必须与提交版本一致。
+          if ! diff -q /tmp/committed-llms.txt public/llms.txt >/dev/null; then
+            echo "::error file=public/llms.txt::stale llms.txt — run 'npm run sync:skills' in site/ and commit the result"
+            diff /tmp/committed-llms.txt public/llms.txt || true
             exit 1
           fi
           echo "skill data in sync"
