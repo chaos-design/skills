@@ -1,0 +1,23 @@
+{
+  "name": "karpathy-guidelines",
+  "version": "0.1.0",
+  "category": "Workflow · LLM coding behavioral guardrails (assumptions, simplicity, surgical edits, verifiable goals)",
+  "tags": [
+    "coding",
+    "guidelines",
+    "llm",
+    "code-review"
+  ],
+  "description": "A lightweight set of behavioral guidelines that reduce common LLM coding mistakes. It biases the model toward caution: surface assumptions and tradeoffs before coding, keep implementations minimal, touch only the code a change requires, and turn every task into a verifiable success criterion so the loop ends with real evidence rather than an unverified 'it works'.",
+  "homepage": "https://github.com/chaos-design/skills/tree/main/skills/karpathy-guidelines",
+  "install": {
+    "dependsOn": [],
+    "optionalDeps": [],
+    "runtime": []
+  },
+  "compat": [
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
