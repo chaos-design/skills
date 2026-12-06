@@ -43,6 +43,7 @@ and license file so that agents can install and use it independently.
 | `html-brief` | Renders a complex answer as one self-contained HTML brief: panel grid, flow and sequence diagrams, comparison tables, two themes and a light/dark switch. | [English](./skills/html-brief/README.md) / [中文](./skills/html-brief/README.zh-CN.md) |
 | `live-panel` | Turns a system description into an always-running architecture panel, rendered to an H.264 mp4 or a live page. | [English](./skills/live-panel/README.md) / [中文](./skills/live-panel/README.zh-CN.md) |
 | `plan-flow` | Turns a task into a plan file under `plans/`, tracks progress, and archives it only when every task and Definition-of-Done item is checked. | [English](./skills/plan-flow/README.md) / [中文](./skills/plan-flow/README.zh-CN.md) |
+| `pr-create` | Quickly opens a pull request on a configurable base branch (default main, overridable) via `gh`: a Conventional-Commit-style title, a normalized Summary / Changes / Testing body, and a Follow-ups checklist you can fill in the real feature on later — appending to the same PR instead of opening a second one. | [English](./skills/pr-create/README.md) / [中文](./skills/pr-create/README.zh-CN.md) |
 | `pr-merge` | Drives a pull request through a safe `gh` merge: judge, gate on no-conflicts and verifiably-mergeable, then merge, optionally close only explicitly-closing linked issues, delete the dev branch, and push a tag — every step a configurable variable with a safe default. | [English](./skills/pr-merge/README.md) / [中文](./skills/pr-merge/README.zh-CN.md) |
 | `pr-review` | Reviews a GitHub pull request — or an uncommitted diff, a commit, a branch — and returns severity-graded findings; posts the review as a PR comment when asked. | [English](./skills/pr-review/README.md) / [中文](./skills/pr-review/README.zh-CN.md) |
 | `task-inject` | Injects modification feedback and adjustment instructions into a task the agent is already executing; the running agent drains them at fixed checkpoints, by severity (halt / redirect / revise / note), with an audit log. | [English](./skills/task-inject/README.md) / [中文](./skills/task-inject/README.zh-CN.md) |
@@ -86,6 +87,7 @@ npx skills add https://github.com/chaos-design/skills --skill image-generation
 npx skills add https://github.com/chaos-design/skills --skill html-brief
 npx skills add https://github.com/chaos-design/skills --skill live-panel
 npx skills add https://github.com/chaos-design/skills --skill plan-flow
+npx skills add https://github.com/chaos-design/skills --skill pr-create
 npx skills add https://github.com/chaos-design/skills --skill pr-merge
 npx skills add https://github.com/chaos-design/skills --skill pr-review
 npx skills add https://github.com/chaos-design/skills --skill task-inject

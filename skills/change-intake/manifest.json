@@ -11,16 +11,15 @@
   "homepage": "https://github.com/chaos-design/skills/tree/main/skills/change-intake",
   "install": {
     "dependsOn": [],
-    "optionalDeps": ["plan-flow"],
+    "optionalDeps": [
+      "plan-flow"
+    ],
     "runtime": [
       "Python 3.9+ standard library only, no pip packages",
       "GitHub CLI (gh), authenticated with issue write permission, for the github mode"
     ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

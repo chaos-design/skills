@@ -12,13 +12,14 @@
   "homepage": "https://github.com/chaos-design/skills/tree/main/skills/docs-site",
   "install": {
     "dependsOn": [],
-    "optionalDeps": ["web-markdown"],
-    "runtime": ["Python 3 standard library only, no pip packages"]
+    "optionalDeps": [
+      "web-markdown"
+    ],
+    "runtime": [
+      "Python 3 standard library only, no pip packages"
+    ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

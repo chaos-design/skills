@@ -37,6 +37,7 @@ Chaos Design Skills 是一组面向真实工作流的 Agent Skills，项目地�
 | `html-brief` | 把复杂答案渲染成单文件 HTML 简报：面板栅格、流程图与时序图、对比表、双主题与明暗切换。 | [中文](./skills/html-brief/README.zh-CN.md) / [English](./skills/html-brief/README.md) |
 | `live-panel` | 把系统描述变成一直在运行的架构看板，渲染为 H.264 mp4 或活的网页。 | [中文](./skills/live-panel/README.zh-CN.md) / [English](./skills/live-panel/README.md) |
 | `plan-flow` | 把任务落成 `plans/` 下的计划文件，跟踪进度，仅在全部任务与完成标准勾选后归档。 | [中文](./skills/plan-flow/README.zh-CN.md) / [English](./skills/plan-flow/README.md) |
+| `pr-create` | 在可配置的基分支（默认 main，可覆盖）上用 `gh` 快速开一个 Pull Request：Conventional-Commit 风格标题、规范化的 Summary / Changes / Testing 正文，外加一份 Follow-ups 清单，之后把真正的功能补进**同一个** PR，而不是另开一个。 | [中文](./skills/pr-create/README.zh-CN.md) / [English](./skills/pr-create/README.md) |
 | `pr-merge` | 用 `gh` 把 Pull Request 走一遍受保护的合并流程：先判断、再以无冲突与确认可合并为门槛，随后合并，可选只关闭显式关闭类引用的关联 issue、删除开发分支、推送 tag——每一步都是带安全默认值的可配置变量。 | [中文](./skills/pr-merge/README.zh-CN.md) / [English](./skills/pr-merge/README.md) |
 | `pr-review` | 评审一个 GitHub Pull Request——或未提交 diff、某次提交、分支——输出按严重程度分级的结论；要求时把评审以评论发到 PR。 | [中文](./skills/pr-review/README.zh-CN.md) / [English](./skills/pr-review/README.md) |
 | `task-inject` | 向 Agent 正在执行的任务中动态注入修改意见与调整指令；运行中的 Agent 在固定检查点按严重级别（halt / redirect / revise / note）消化指令，并留审计日志。 | [中文](./skills/task-inject/README.zh-CN.md) / [English](./skills/task-inject/README.md) |
@@ -77,6 +78,7 @@ npx skills add https://github.com/chaos-design/skills --skill image-generation
 npx skills add https://github.com/chaos-design/skills --skill html-brief
 npx skills add https://github.com/chaos-design/skills --skill live-panel
 npx skills add https://github.com/chaos-design/skills --skill plan-flow
+npx skills add https://github.com/chaos-design/skills --skill pr-create
 npx skills add https://github.com/chaos-design/skills --skill pr-merge
 npx skills add https://github.com/chaos-design/skills --skill pr-review
 npx skills add https://github.com/chaos-design/skills --skill task-inject

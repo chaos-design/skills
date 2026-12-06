@@ -16,9 +16,6 @@
     ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

@@ -1,0 +1,9 @@
+{
+  "mode": "supplement",
+  "gh_authed": true,
+  "pr_number": 57,
+  "summary": "Docs for the new feature are in.",
+  "changes": ["add README section for the new feature"],
+  "testing": ["run the docs build"],
+  "followups": ["docs for new feature"]
+}

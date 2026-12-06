@@ -1,33 +1,23 @@
 {
-  "generatedAt": "2026-12-05 20:01:55",
+  "generatedAt": "2026-12-06 14:47:14",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
   "agents": [
     {
-      "id": "claude-ai",
-      "name": "Claude",
-      "skills": 16
-    },
-    {
       "id": "codex-cli",
       "name": "Codex CLI",
-      "skills": 16
-    },
-    {
-      "id": "cursor",
-      "name": "Cursor",
-      "skills": 16
+      "skills": 17
     },
     {
       "id": "gemini-cli",
       "name": "Gemini CLI",
-      "skills": 16
+      "skills": 17
     },
     {
       "id": "opencode",
       "name": "OpenCode",
-      "skills": 16
+      "skills": 17
     }
   ],
   "skills": [
@@ -50,8 +40,6 @@
         "runtime": []
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -98,8 +86,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -142,8 +128,6 @@
         "runtime": []
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -190,8 +174,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -232,8 +214,6 @@
         "runtime": []
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -274,8 +254,6 @@
         "runtime": []
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -320,8 +298,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -364,8 +340,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -409,8 +383,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -453,8 +425,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -476,6 +446,54 @@
         "firstCommit": "2026-10-07",
         "lastCommit": "2026-10-28",
         "contributors": 1
+      }
+    },
+    {
+      "name": "pr-create",
+      "version": "0.0.1",
+      "category": "Workflow",
+      "description": "Quickly open a GitHub pull request on a configurable base branch (default main, overridable to develop or any branch) via the GitHub CLI (gh), with a Conventional-Commit-style title and a normalized body (Summary / Changes / Testing) plus a Follow-ups checklist that is safe to fill in later. When the concrete feature is implemented, the skill supplements the same PR instead of opening a new one. The base branch is an explicit input variable, never a hardcoded assumption; a base that does not exist or a head that is not ahead stops and asks instead of guessing.",
+      "tags": [
+        "github-cli",
+        "pull-request",
+        "create",
+        "git",
+        "workflow"
+      ],
+      "repo": "chaos-design/skills",
+      "homepage": "https://github.com/chaos-design/skills/tree/main/skills/pr-create",
+      "install": {
+        "dependsOn": [],
+        "optionalDeps": [
+          "pr-merge",
+          "pr-review"
+        ],
+        "runtime": [
+          "git; gh authenticated with the repo scope to create PRs (gh auth status)"
+        ]
+      },
+      "compat": [
+        "codex-cli",
+        "gemini-cli",
+        "opencode"
+      ],
+      "stats": {
+        "totalCommits": 0,
+        "commits8w": 0,
+        "commits7d": 0,
+        "weekly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCommit": null,
+        "lastCommit": null,
+        "contributors": 0
       }
     },
     {
@@ -503,8 +521,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -549,8 +565,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -595,8 +609,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -639,8 +651,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -687,8 +697,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
@@ -732,8 +740,6 @@
         ]
       },
       "compat": [
-        "claude-ai",
-        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"

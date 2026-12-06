@@ -14,13 +14,14 @@
   "homepage": "https://github.com/chaos-design/skills/tree/main/skills/pr-merge",
   "install": {
     "dependsOn": [],
-    "optionalDeps": ["pr-review"],
-    "runtime": ["git; gh authenticated for the full pipeline (gh auth status)"]
+    "optionalDeps": [
+      "pr-review"
+    ],
+    "runtime": [
+      "git; gh authenticated for the full pipeline (gh auth status)"
+    ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"
