@@ -59,7 +59,7 @@ and git history, following the layout language of [skills.sh](https://www.skills
 ```bash
 cd site
 npm install
-npm run sync:skills   # regenerate src/data/skills.generated.json
+npm run sync:skills   # regenerate public/data/skills.json, README copies and llms.txt
 npm run build         # static export into site/out
 ```
 
@@ -67,6 +67,10 @@ The site is a fully static Next.js export. It deploys to GitHub Pages via the
 `site` GitHub Actions workflow (Settings → Pages → Source: GitHub Actions) and
 can be imported into Vercel with the root directory set to `site`. See
 [`site/README.md`](./site/README.md) for details.
+
+The same sync also generates [`llms.txt`](https://chaos-design.github.io/skills/llms.txt),
+a plain-Markdown index for LLM crawlers that links each skill's raw `SKILL.md`
+and README. The site footer links to it.
 
 ## Installation
 

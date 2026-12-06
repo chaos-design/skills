@@ -12,6 +12,7 @@ import {
   normalizeReadme,
   parseFrontmatter,
   READMES,
+  renderLlmTxt,
   resolveReadmePath,
   WEEKS,
   weeklyBuckets,
@@ -267,6 +268,57 @@ describe("normalizeReadme", () => {
   it("keeps absolute URLs as they are", () => {
     const out = normalizeReadme("[site](https://github.com/chaos-design/skills)", "s");
     expect(out).toBe("[site](https://github.com/chaos-design/skills)");
+  });
+});
+
+describe("renderLlmTxt", () => {
+  const skills = [
+    {
+      name: "alpha-skill",
+      description: "Extracts things.\nSecond line stays on the same bullet.",
+      category: "Extraction",
+      install: { dependsOn: [], optionalDeps: [], runtime: [] },
+    },
+    {
+      name: "beta-skill",
+      description: "Builds pages.",
+      category: "Presentation",
+      install: { dependsOn: ["alpha-skill"], optionalDeps: [], runtime: [] },
+    },
+  ];
+
+  it("renders an llms.txt document with one raw SKILL.md link per skill", () => {
+    const out = renderLlmTxt(skills);
+    expect(out).toContain("# Chaos Design Skills");
+    expect(out).toContain("> A curated collection");
+    expect(out).toContain(
+      "- [alpha-skill](https://raw.githubusercontent.com/chaos-design/skills/main/skills/alpha-skill/SKILL.md): Extracts things. Second line stays on the same bullet. Category: Extraction.",
+    );
+    expect(out).toContain(
+      "- [beta-skill](https://raw.githubusercontent.com/chaos-design/skills/main/skills/beta-skill/SKILL.md): Builds pages. Category: Presentation. Requires: alpha-skill.",
+    );
+  });
+
+  it("links each skill's README and the repository docs", () => {
+    const out = renderLlmTxt(skills);
+    expect(out).toContain(
+      "- [alpha-skill README](https://raw.githubusercontent.com/chaos-design/skills/main/skills/alpha-skill/README.md):",
+    );
+    expect(out).toContain("## Documentation");
+    expect(out).toContain(
+      "- [Repository README](https://raw.githubusercontent.com/chaos-design/skills/main/README.md):",
+    );
+    expect(out).toContain(
+      "- [Machine-readable dataset](https://chaos-design.github.io/skills/data/skills.json):",
+    );
+  });
+
+  it("is deterministic and free of sync timestamps", () => {
+    const out = renderLlmTxt(skills);
+    expect(renderLlmTxt(skills)).toBe(out);
+    expect(out).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    expect(out.endsWith("\n")).toBe(true);
+    expect(out.endsWith("\n\n")).toBe(false);
   });
 });
 
