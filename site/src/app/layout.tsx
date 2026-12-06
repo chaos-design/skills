@@ -81,8 +81,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const data = loadSkillsData();
+  // `dark` is the default palette, so it ships on <html> from first paint to
+  // avoid the light→dark flash; the before-interactive theme-init script
+  // corrects it to the stored choice (light/system) before hydration.
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="antialiased">
         <ThemeInit />
         <I18nProvider>
