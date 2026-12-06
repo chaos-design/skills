@@ -13,13 +13,15 @@
   "homepage": "https://github.com/chaos-design/skills/tree/main/skills/pr-create",
   "install": {
     "dependsOn": [],
-    "optionalDeps": ["pr-merge", "pr-review"],
-    "runtime": ["git; gh authenticated with the repo scope to create PRs (gh auth status)"]
+    "optionalDeps": [
+      "pr-merge",
+      "pr-review"
+    ],
+    "runtime": [
+      "git; gh authenticated with the repo scope to create PRs (gh auth status)"
+    ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

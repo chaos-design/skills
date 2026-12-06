@@ -10,7 +10,9 @@
   "homepage": "https://github.com/chaos-design/skills/tree/main/skills/web-markdown",
   "install": {
     "dependsOn": [],
-    "optionalDeps": ["x-tweet-fetcher"],
+    "optionalDeps": [
+      "x-tweet-fetcher"
+    ],
     "runtime": [
       "Python 3.9+",
       "pip install 'markitdown[all]'",
@@ -18,9 +20,6 @@
     ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

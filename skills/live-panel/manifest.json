@@ -11,12 +11,12 @@
   "install": {
     "dependsOn": [],
     "optionalDeps": [],
-    "runtime": ["Python 3.8+ standard library only, no pip packages", "Chrome or Chromium for mp4 export"]
+    "runtime": [
+      "Python 3.8+ standard library only, no pip packages",
+      "Chrome or Chromium for mp4 export"
+    ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

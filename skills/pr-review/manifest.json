@@ -13,12 +13,11 @@
   "install": {
     "dependsOn": [],
     "optionalDeps": [],
-    "runtime": ["git for diff modes; gh authenticated for PR mode"]
+    "runtime": [
+      "git for diff modes; gh authenticated for PR mode"
+    ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"
