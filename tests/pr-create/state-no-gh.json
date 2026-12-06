@@ -1,0 +1,9 @@
+{
+  "mode": "create",
+  "gh_authed": false,
+  "base": "main",
+  "head": "feat/anything",
+  "commit_ahead": 2,
+  "title": "no gh",
+  "followups": []
+}

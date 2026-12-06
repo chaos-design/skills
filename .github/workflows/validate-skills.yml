@@ -546,6 +546,21 @@ jobs:
       - name: Guard gates on real PR-state fixtures
         run: python3 tests/pr-merge/test_guard.py
 
+  pr-create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Compile scripts
+        run: python3 -m py_compile skills/pr-create/scripts/*.py
+
+      - name: Guard gates on real branch/PR-state fixtures
+        run: python3 tests/pr-create/test_guard.py
+
   static:
     runs-on: ubuntu-latest
     steps:
