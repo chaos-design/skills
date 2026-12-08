@@ -1,0 +1,16 @@
+{
+  "mode": "create",
+  "gh_authed": true,
+  "base": "develop",
+  "head": "feat/new-feature",
+  "commit_ahead": 3,
+  "title": "Add new feature",
+  "summary": "Adds the new feature end to end.",
+  "changes": ["add the new feature", "wire it into the router"],
+  "testing": [],
+  "draft": false,
+  "labels": ["skill"],
+  "reviewers": ["r1"],
+  "followups": ["docs for new feature"],
+  "pr_number": null
+}

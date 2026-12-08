@@ -11,12 +11,11 @@
   "install": {
     "dependsOn": [],
     "optionalDeps": [],
-    "runtime": ["Python 3.9+ standard library only, no pip packages"]
+    "runtime": [
+      "Python 3.9+ standard library only, no pip packages"
+    ]
   },
   "compat": [
-    "claude-code",
-    "claude-ai",
-    "cursor",
     "codex-cli",
     "gemini-cli",
     "opencode"

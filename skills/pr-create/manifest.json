@@ -1,0 +1,29 @@
+{
+  "name": "pr-create",
+  "version": "0.0.1",
+  "category": "Workflow · branch on configurable base (default main) → gh pr create → normalized body → supplement later",
+  "tags": [
+    "github-cli",
+    "pull-request",
+    "create",
+    "git",
+    "workflow"
+  ],
+  "description": "Quickly open a GitHub pull request on a configurable base branch (default main, overridable to develop or any branch) via the GitHub CLI (gh), with a Conventional-Commit-style title and a normalized body (Summary / Changes / Testing) plus a Follow-ups checklist that is safe to fill in later. When the concrete feature is implemented, the skill supplements the same PR instead of opening a new one. The base branch is an explicit input variable, never a hardcoded assumption; a base that does not exist or a head that is not ahead stops and asks instead of guessing.",
+  "homepage": "https://github.com/chaos-design/skills/tree/main/skills/pr-create",
+  "install": {
+    "dependsOn": [],
+    "optionalDeps": [
+      "pr-merge",
+      "pr-review"
+    ],
+    "runtime": [
+      "git; gh authenticated with the repo scope to create PRs (gh auth status)"
+    ]
+  },
+  "compat": [
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

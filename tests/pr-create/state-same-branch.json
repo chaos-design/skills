@@ -1,0 +1,9 @@
+{
+  "mode": "create",
+  "gh_authed": true,
+  "base": "main",
+  "head": "main",
+  "commit_ahead": 5,
+  "title": "should not open",
+  "followups": []
+}
