@@ -55,8 +55,9 @@ def normalize_title(title: str, head: str, commit_subject: str | None) -> str:
     fabricate a conventional-commit prefix when none is present.
     """
     candidate = (title or "").strip()
-    # collapse whitespace and take the first line only — a title is one line.
-    candidate = re.sub(r"\s+", " ", candidate).splitlines()[0] if candidate else ""
+    # collapse all whitespace (newlines included) to single spaces — a
+    # title is one line.
+    candidate = re.sub(r"\s+", " ", candidate) if candidate else ""
     if not candidate:
         candidate = (commit_subject or "").strip()
     if not candidate:
@@ -142,7 +143,12 @@ def build_command(mode: str, state: dict) -> str:
             bits.append(f'--reviewer {",".join(reviewers)}')
         bits.append("--title-file .pr-title --body-file .pr-body")
         return " ".join(bits)
-    # supplement: append the follow-ups to the existing PR body.
+    # supplement: `gh pr edit` REPLACES the whole body — it does not append.
+    # `.pr-body` must be the merge of the PR's current body (re-read via
+    # `gh pr view <n> --json body`, it may have been edited by reviewers)
+    # with the new Summary / Changes / Testing content and the now-done
+    # Follow-ups boxes ticked. The guard's supplement `body` is only the
+    # fresh template skeleton; it never contains the existing content.
     num = state.get("pr_number")
     return f"gh pr edit {num} --body-file .pr-body"
 

@@ -79,8 +79,8 @@ stated. They travel in the same sentence as the trigger.
 | `title` | derive | PR title. When omitted, derive it (§2) — never fabricate a feature you were not told. |
 | `body` | normalized | PR body. Always built from the §3 template; missing sections render placeholders, not guesses. |
 | `draft` | `false` | Open the PR as a draft. |
-| `labels` | none | Comma-separated labels to attach. |
-| `reviewers` | none | Comma-separated reviewers to request. |
+| `labels` | none | Comma-separated labels to attach. kebab-case, no spaces — the emitted `gh` command joins them unquoted. |
+| `reviewers` | none | Comma-separated reviewers to request. Logins only, no spaces — the emitted `gh` command joins them unquoted. |
 | `followups` | none | The not-yet-done work. Each becomes a `- [ ]` item under **Follow-ups** in the body. |
 | `mode` | `create` | `create` opens a new PR; `supplement` appends to an existing one by `pr_number`. |
 | `pr_number` | — | Required for `supplement`: the PR to append to. |
