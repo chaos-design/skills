@@ -70,6 +70,34 @@ For skills that generate Markdown, JSON, or other non-HTML artifacts, keep those
 artifacts directly under `tests/<skill-name>/` unless the test requires multiple
 named fixture groups.
 
+## Skill Change → Site Data Sync
+
+`site/public/data/` and `site/public/llms.txt` are **generated, never
+hand-edited**: the `site` workflow's `sync:skills` step derives each skill's
+listing from its manifest, commit statistics (GitHub API, default-branch
+history), and published README copies. On pull requests, CI regenerates the
+data and fails the `Skill data is in sync` check on any drift from the
+committed copy.
+
+Therefore every PR that adds, modifies, or removes anything under `skills/`
+must regenerate the data and commit the result **on the same branch, before
+the PR is left for review**:
+
+```bash
+cd site
+GITHUB_TOKEN="$(gh auth token)" npm run sync:skills
+git add public && git commit -m "chore(site): sync generated skill data"
+git push
+```
+
+- `GITHUB_TOKEN` is required: the per-skill commit-history pages for the
+  whole dataset exceed the anonymous 60-requests/hour GitHub API limit.
+- Commit statistics are read from the default branch, so regenerate at
+  commit time; if `main` advances while the PR is open, the PR's copy can
+  go stale again — re-run the same command and push a follow-up commit.
+- The check only runs on `pull_request` events; push/schedule runs rebuild
+  the data instead of failing on drift, so only PRs need this step.
+
 ## Validation Expectations
 
 Before considering a change complete:
@@ -81,6 +109,9 @@ Before considering a change complete:
 - For generated HTML, open or otherwise verify the generated page and any
   `tests/index.html` preview entry that was added.
 - Report any checks that could not be run, including the reason.
+- If the PR touches `skills/**`, regenerate and commit the site data first
+  (see "Skill Change → Site Data Sync") so the PR's "Build and test" check
+  passes on the first run, not after a CI-driven fix-up commit.
 
 ## Output Discipline
 
