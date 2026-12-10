@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08 13:40:52",
+  "generatedAt": "2026-12-10 16:52:20",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
@@ -18,6 +18,16 @@
       "id": "opencode",
       "name": "OpenCode",
       "skills": 18
+    },
+    {
+      "id": "claude-ai",
+      "name": "Claude",
+      "skills": 1
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "skills": 1
     }
   ],
   "skills": [
@@ -45,9 +55,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 10,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 11,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -56,10 +66,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-06-19",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -91,9 +101,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 8,
-        "commits8w": 8,
-        "commits7d": 0,
+        "totalCommits": 9,
+        "commits8w": 9,
+        "commits7d": 1,
         "weekly": [
           0,
           0,
@@ -102,10 +112,10 @@
           0,
           0,
           8,
-          0
+          1
         ],
         "firstCommit": "2026-11-26",
-        "lastCommit": "2026-11-29",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -133,9 +143,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 9,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 10,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -144,10 +154,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-06-19",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -179,9 +189,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 17,
-        "commits8w": 17,
-        "commits7d": 0,
+        "totalCommits": 18,
+        "commits8w": 18,
+        "commits7d": 1,
         "weekly": [
           0,
           0,
@@ -190,10 +200,10 @@
           0,
           13,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-27",
-        "lastCommit": "2026-11-21",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -219,9 +229,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 5,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 6,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -230,10 +240,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-06-19",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -259,9 +269,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 5,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 6,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -270,10 +280,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-06-19",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -303,9 +313,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 8,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 9,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -314,10 +324,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-04",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -345,9 +355,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 5,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 6,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -356,10 +366,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-11",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -430,9 +440,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 3,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 4,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -441,10 +451,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-05",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 2
       }
     },
@@ -472,9 +482,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 3,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 4,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -483,10 +493,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-07",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -520,9 +530,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 0,
-        "commits8w": 0,
-        "commits7d": 0,
+        "totalCommits": 1,
+        "commits8w": 1,
+        "commits7d": 1,
         "weekly": [
           0,
           0,
@@ -531,11 +541,11 @@
           0,
           0,
           0,
-          0
+          1
         ],
-        "firstCommit": null,
-        "lastCommit": null,
-        "contributors": 0
+        "firstCommit": "2026-12-08",
+        "lastCommit": "2026-12-08",
+        "contributors": 1
       }
     },
     {
@@ -568,9 +578,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 1,
-        "commits8w": 1,
-        "commits7d": 1,
+        "totalCommits": 2,
+        "commits8w": 2,
+        "commits7d": 2,
         "weekly": [
           0,
           0,
@@ -579,10 +589,10 @@
           0,
           0,
           0,
-          1
+          2
         ],
         "firstCommit": "2026-12-02",
-        "lastCommit": "2026-12-02",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -590,7 +600,7 @@
       "name": "pr-review",
       "version": "0.1.0",
       "category": "Workflow",
-      "description": "Review a GitHub pull request — or any other code change: an uncommitted working-tree diff, a commit, a branch — and return severity-graded actionable findings that name the exact scenario each issue needs. Reads full files and the PR's stated intent, not just diffs, and when the request says comment / 评论, posts the finished review to the PR as one plain comment via gh.",
+      "description": "Review a GitHub pull request — or any other code change: an uncommitted working-tree diff, a commit, a branch — and return severity-graded actionable findings that name the exact scenario each issue needs. Reads full files and the PR's stated intent, not just diffs. For a PR target the closed loop runs BY DEFAULT: the review is posted to the PR as one plain comment, then the P0/P1 findings are repaired on the head branch, verified, pushed, and a short follow-up comment lists what was fixed with commit SHAs. Phases are opt-out, not opt-in — an explicit 'just review' / '只评审', 'no comment' / '不评论', or 'don't fix' / '不修复' disables the affected phase, and a stated flag always beats the default.",
       "tags": [
         "code-review",
         "pull-request",
@@ -603,18 +613,20 @@
         "dependsOn": [],
         "optionalDeps": [],
         "runtime": [
-          "git for diff modes; gh authenticated for PR mode"
+          "git for diff modes; gh authenticated for PR mode; write access to the PR head branch for the default-on fix phase"
         ]
       },
       "compat": [
+        "claude-ai",
+        "cursor",
         "codex-cli",
         "gemini-cli",
         "opencode"
       ],
       "stats": {
-        "totalCommits": 1,
-        "commits8w": 1,
-        "commits7d": 0,
+        "totalCommits": 2,
+        "commits8w": 2,
+        "commits7d": 1,
         "weekly": [
           0,
           0,
@@ -623,10 +635,10 @@
           1,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-11-14",
-        "lastCommit": "2026-11-14",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -656,9 +668,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 4,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 5,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -667,10 +679,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-09",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -698,9 +710,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 3,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 4,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -709,10 +721,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-10-12",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -744,9 +756,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 7,
-        "commits8w": 4,
-        "commits7d": 0,
+        "totalCommits": 8,
+        "commits8w": 5,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -755,10 +767,10 @@
           1,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-06-19",
-        "lastCommit": "2026-11-11",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     },
@@ -787,9 +799,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 5,
-        "commits8w": 2,
-        "commits7d": 0,
+        "totalCommits": 6,
+        "commits8w": 3,
+        "commits7d": 1,
         "weekly": [
           1,
           0,
@@ -798,10 +810,10 @@
           0,
           0,
           0,
-          0
+          1
         ],
         "firstCommit": "2026-06-19",
-        "lastCommit": "2026-10-28",
+        "lastCommit": "2026-12-08",
         "contributors": 1
       }
     }
