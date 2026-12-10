@@ -39,6 +39,8 @@ def assert_eq(actual, expected, label: str, failures: list) -> None:
 
 # (fixture, judgement, merge_decision, issues_close, branch_delete, tag_name,
 #  extra_checks)
+# extra_checks may assert: "ignore" (issue numbers), "close_mode",
+# "branch_delete", or "mergeability_gate".
 CASES = [
     # Clean PR: proceeds to merge, closes only the closing references
     # (Fixes #39, Closes #7); bare #12 and cross-link /issues/54 are ignored.
@@ -68,6 +70,12 @@ CASES = [
     ("state-opt-out.json", "proceed", "merge",
      None, "keep", "v2.0.0",
      {"branch_delete": "keep", "close_mode": "none"}),
+    # Behind base: no merge, no tidy-up; the guard stops with
+    # stop_behind_merge — the head syncs with base via a plain merge commit
+    # (never rebase/squash) and the gates re-run.
+    ("state-behind.json", "proceed", "stop",
+     None, "stop_unmerged", None,
+     {"mergeability_gate": "stop_behind_merge"}),
 ]
 
 failures: list[str] = []
@@ -98,6 +106,9 @@ for fixture, judgement, merge_decision, close, branch, tag_name, extra in CASES:
                   f"{fixture} none-mode close list", failures)
         assert_eq(d["issues"].get("ask"), None,
                   f"{fixture} none-mode ask", failures)
+    if "mergeability_gate" in extra:
+        assert_eq(d.get("mergeability_gate"), extra["mergeability_gate"],
+                  f"{fixture} mergeability_gate", failures)
 
     print(f"ok {fixture}: judgement={judgement} merge={merge_decision} "
           f"branch={branch} tag={tag_name}")

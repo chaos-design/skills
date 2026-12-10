@@ -22,7 +22,7 @@ npx skills add https://github.com/chaos-design/skills --skill pr-merge
 | Judge | PR is open, not a draft, and a merge is actually wanted | `merge` (`judge`) |
 | Conflict gate | `mergeable` is `MERGEABLE`, not `CONFLICTING` | `check_conflicts` (`true`) |
 | Mergeability gate | CI checks pass, `mergeStateStatus` clean/behind handled | `verify_mergeable` (`true`) |
-| Merge | squash / rebase / merge the PR | `merge_strategy` (`squash`) |
+| Merge | merge commit (`gh pr merge --merge`); never squash/rebase | fixed invariant |
 | Close issues | only explicit closing references, open issues | `close_linked_issues` (`safe`) |
 | Delete branch | delete the head branch after merge | `delete_dev_branch` (`true`) |
 | Push tag | verify a tag is warranted, then push it | `push_tag` (`true`) |
@@ -37,8 +37,12 @@ pipeline.
 - **No step runs on a guess.** Each destructive step has its own check and
   default; an ambiguous check stops the pipeline and asks.
 - **Conflicts and CI are hard gates.** A `CONFLICTING` or blocked PR is never
-  merged. A `BEHIND` PR is brought up to date before a merge/rebase strategy
-  proceeds.
+  merged. A `BEHIND` PR is synced with base via a plain merge commit (never
+  rebase or force-push) before the merge proceeds.
+- **History always survives.** The merge kind is fixed to a merge commit:
+  squash and rebase merges are never used, so every original commit stays
+  reachable on the base branch after the merge. This is an invariant, not a
+  variable.
 - **Issues close only on closing keywords.** A bare `#N` reference is never a
   close; a `Fixes`/`Closes`/`Resolves` reference is auto-closed in the default
   `safe` mode, and uncertain candidates are listed for the user to decide
@@ -71,9 +75,11 @@ force merge #42, close linked issues    # merge=force, close_linked_issues=ask
 ## Defaults
 
 Out of the box the skill: judges before merging, refuses conflicts and failing
-checks, merges by **squash**, auto-closes only explicitly-closing linked
+checks, merges with a **merge commit** (full commit history preserved),
+auto-closes only explicitly-closing linked
 issues, **deletes the development branch**, and **pushes the next patch
-release tag**. Any of these can be overridden in the request.
+release tag**. Any of these can be overridden in the request, except the
+merge kind — history preservation is an invariant, not a variable.
 
 ## Requirements
 
@@ -95,7 +101,7 @@ python3 tests/pr-merge/test_guard.py
 
 `tests/pr-merge/state-*.json` are PR-state fixtures; `test_guard.py` asserts
 the guard's exact decision for each (clean, conflicting, pending-check,
-foreign-branch, draft, already-merged, opt-out). The CI `pr-merge` job in
+foreign-branch, behind-base, draft, already-merged, opt-out). The CI `pr-merge` job in
 `.github/workflows/validate-skills.yml` runs the same two steps.
 
 ## Non-goals

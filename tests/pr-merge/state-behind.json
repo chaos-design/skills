@@ -1,0 +1,21 @@
+{
+  "pr": {
+    "number": 47,
+    "state": "open",
+    "isDraft": false,
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "BEHIND",
+    "statusCheckRollup": [
+      {"conclusion": "success"}
+    ],
+    "body": "Closes #21"
+  },
+  "variables": {
+    "close_linked_issues": "safe",
+    "delete_dev_branch": true,
+    "push_tag": true,
+    "head_repo_owned": true,
+    "head_commit": "77c1e00"
+  },
+  "tags": ["v1.4.0"]
+}
