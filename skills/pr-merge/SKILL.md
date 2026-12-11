@@ -4,7 +4,8 @@ description: >
   Drives a GitHub pull request through a safe merge, using the GitHub CLI
   (gh). It first judges whether a merge is actually warranted, checks that the
   branch is conflict-free, verifies the PR is genuinely mergeable (checks,
-  branch up-to-date, no blocking state), merges it, then optionally closes
+  branch up-to-date, no blocking state), merges it with a merge commit so the
+  full commit history survives (never squash/rebase), then optionally closes
   linked issues (only explicit closing references — never guessing), deletes
   the development branch, and pushes a release tag. Every behavior is a
   configurable variable with a sensible default. Use when the user asks to
@@ -77,11 +78,9 @@ flowchart TD
   C -- MERGEABLE --> V{verify_mergeable: CI green, mergeStateStatus?}
   V -- failing check --> S5[Stop: report failing check]
   V -- pending check --> S6[Ask: wait or proceed]
-  V -- BEHIND --> B{merge_strategy in rebase/squash?}
-  B -- Yes --> B1[Rebase head onto base, resolve, push own branch]
-  B -- merge --> S7[Stop: bring PR up to date]
-  B1 --> C
-  V -- CLEAN --> M[gh pr merge]
+  V -- BEHIND --> B[Sync head with base: git merge origin/base, normal push — never force]
+  B --> C
+  V -- CLEAN --> M[gh pr merge --merge]
   M --> I{close_linked_issues?}
   I -- safe --> I1[Auto-close only open issues with a closing keyword]
   I -- ask --> I2[List candidates and ask which to close]
@@ -112,12 +111,14 @@ branch, no tag".
 | `target` | current branch's open PR | The PR to process: a URL, a number, or omitted (derive from the current branch) |
 | `merge` | judge | `judge` — decide from state whether a merge is warranted (the default); `force` — merge regardless of judgment once the hard gates pass; `skip` — run the tidy-up steps without merging |
 | `check_conflicts` | `true` | Hard gate: refuse to merge when `mergeable` is `CONFLICTING` |
-| `verify_mergeable` | `true` | Gate: confirm CI checks and `mergeStateStatus` allow a merge; rebase when the branch is behind base |
-| `merge_strategy` | `squash` | `squash`, `rebase`, or `merge` |
+| `verify_mergeable` | `true` | Gate: confirm CI checks and `mergeStateStatus` allow a merge; when the branch is behind base, sync head with base via a plain merge (never force-push) |
 | `close_linked_issues` | `safe` | `safe` — auto-close only issues referenced with a closing keyword (see §5); `none` — never close; `ask` — list candidates and ask before closing |
 | `delete_dev_branch` | `true` | Delete the head branch after a successful merge |
 | `push_tag` | `true` | Verify whether a tag should be pushed and, if so, push it (§7) |
 | `tag_name` | auto-derive | Explicit tag; when omitted, derive it (§7) and confirm the choice |
+
+The merge kind is **not** a variable: it is fixed to a merge commit (§5), so
+the full commit history always survives the merge.
 
 State the resolved variables back to the user in one line before the first
 destructive step, so the run is auditable.
@@ -146,7 +147,7 @@ CI `pr-merge` job exercise. Read its `judgement`, `merge_decision`,
 | --- | --- | --- |
 | `judgement` | §2 | `stop_draft` / `stop_merged` / `skip` — do not merge |
 | `conflict_gate` | §3 | `stop_conflict` / `stop_unknown` — do not merge |
-| `mergeability_gate` | §4 | `stop_failing_check`, `ask_pending`, `stop_behind_merge` |
+| `mergeability_gate` | §4 | `stop_failing_check`, `ask_pending`, `stop_behind_merge` — the last: head is behind base; sync head with base via a plain merge, then re-run the gates |
 | `issues.close` | §6 | auto-close these (re-check each is open); `issues.ignore` never closes |
 | `branch_delete` | §7 | `delete` / `keep` / `stop_foreign` / `stop_unmerged` |
 | `tag` | §8 | `action: push` with derived `name`, or `ask` / `none` |
@@ -189,7 +190,7 @@ gh pr view <n> --json mergeable,mergeCommitStatus,headRefOid
 ```
 
 - `mergeable: MERGEABLE` → pass.
-- `CONFLICTING` → stop. Report the conflict; the fix is to rebase/merge base
+- `CONFLICTING` → stop. Report the conflict; the fix is to merge base
   into the head branch and resolve, which is out of scope here. Do not merge.
 - `UNKNOWN` → refresh and re-read once; if still unknown, treat as a failure
   and stop rather than merging blind.
@@ -206,10 +207,11 @@ gh pr view <n> --json statusCheckRollup,mergeStateStatus
 - `mergeStateStatus`:
   - `CLEAN` → mergeable.
   - `DIRTY` → conflicts; stop (matches §3).
-  - `BEHIND` → the head is behind base. With `merge_strategy: rebase` or
-    `squash`, rebase the head onto base, resolve any conflicts, force-push the
-    head (non-bare repo, own branch only), then re-run §3. For `merge`, report
-    that the PR must be brought up to date and stop if it cannot be.
+  - `BEHIND` → the head is behind base. Sync it the history-preserving way:
+    `git fetch origin`, check out the head branch, `git merge
+    origin/<base>`, then a normal `git push origin <head>` — never a rebase,
+    never a force-push — then re-run §3. If that merge conflicts, stop and
+    report; do not resolve on a guess.
   - `UNSTABLE`/`BLOCKED` → report the blocking reason and stop.
 
 Only when both gates pass do you merge.
@@ -217,10 +219,15 @@ Only when both gates pass do you merge.
 ## 5. Merge
 
 ```bash
-gh pr merge <n> --<merge_strategy>
+gh pr merge <n> --merge
 ```
 
-Use the `merge_strategy` variable (`squash` default). After a successful merge,
+The merge kind is fixed: a merge commit (`--merge`). This skill never uses
+`--squash` or `--rebase` — squashing collapses the PR's commits into one and
+rebase-merge rewrites them, both of which lose the commit trail. With a merge
+commit, every original commit stays reachable on the base branch after the
+merge, so earlier work remains findable in history. After a successful
+merge,
 record the merge result; the tidy-up steps in §6–§8 only run on a successful
 merge, never on a stopped pipeline.
 
@@ -326,8 +333,15 @@ a variable override can never waive one of them.
 - Never delete or rewrite the **base/protected** branch. A cross-repo head
   branch requires explicit confirmation before deletion.
 - Never force-push a branch you do not own, and never force-push to `main` /
-  a protected branch. Rebasing + pushing is allowed only on the head's own
-  branch.
+  a protected branch. Bringing a `BEHIND` head up to date is done with a
+  plain `git merge` of base into head plus a normal push — never rebase +
+  force-push.
+
+**History preservation**
+- The merge kind is a merge commit (`gh pr merge <n> --merge`), always.
+  Squash and rebase merges are never used: they rewrite or collapse the PR's
+  commits, and past commit records would no longer be findable on the base
+  branch. This is an invariant, not a variable — no override waives it.
 
 **Tag hygiene**
 - Never move or delete an existing tag. Tags are forward-only; a collision
@@ -344,12 +358,13 @@ Request: "merge #42 and tag it, keep the branch"
 
 ```text
 variables: target=#42, merge=judge, check_conflicts=true, verify_mergeable=true,
-           merge_strategy=squash, close_linked_issues=safe, delete_dev_branch=false,
+           close_linked_issues=safe, delete_dev_branch=false,
            push_tag=true, tag_name=<auto>
 ```
 
 > #42 is open, not a draft. `mergeable: MERGEABLE`, all checks green,
-> `mergeStateStatus: CLEAN` → merged (squash). Body references `Fixes #39`
+> `mergeStateStatus: CLEAN` → merged with a merge commit (`--merge`), so all
+> commits stay in history. Body references `Fixes #39`
 > (open) → auto-closed #39. No other closing references. Branch `feat/x` kept
 > per your request. Latest tag `v1.4.0` → next patch `v1.4.1` on commit
 > `<sha>` → tag `v1.4.1` pushed.

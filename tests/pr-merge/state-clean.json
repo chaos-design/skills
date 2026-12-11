@@ -15,7 +15,6 @@
     "close_linked_issues": "safe",
     "delete_dev_branch": true,
     "push_tag": true,
-    "merge_strategy": "squash",
     "head_repo_owned": true,
     "head_commit": "9abf573"
   },
