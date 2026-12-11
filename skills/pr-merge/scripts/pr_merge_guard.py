@@ -23,7 +23,7 @@ The state JSON (see tests/pr-merge/state-*.json):
         "body": "Fixes #39\nCloses #7\nSee #12"
       },
       "variables": {"close_linked_issues": "safe", "delete_dev_branch": true,
-                     "push_tag": true, "merge_strategy": "squash",
+                     "push_tag": true,
                      "head_repo_owned": true, "head_commit": "<sha>"},
       "tags": ["v1.4.0"]
     }
@@ -127,20 +127,20 @@ def check_conflicts(mergeable: str) -> str:
     return "stop_unknown"
 
 
-def verify_mergeable(merge_state: str, rollup: list, strategy: str) -> str:
+def verify_mergeable(merge_state: str, rollup: list) -> str:
     """The verifiably-mergeable gate.
 
     A failing check conclusion blocks; pending checks are an ask; `BEHIND`
-    is handled by rebase (rebase/squash strategies) or a stop (merge
-    strategy). `CLEAN` passes.
+    stops the pipeline (stop_behind_merge) — the head must be synced with
+    base via a plain merge commit (never rebase, never force-push) and the
+    gates re-run, so the commit history always survives. `CLEAN` passes.
     """
     if merge_state == "DIRTY":
         return "stop_conflict"
     if merge_state in ("UNSTABLE", "BLOCKED"):
         return "stop_blocked"
     if merge_state == "BEHIND":
-        return "rebase_then_recheck" if strategy in ("rebase", "squash") \
-            else "stop_behind_merge"
+        return "stop_behind_merge"
     for check in rollup or []:
         conclusion = str(check.get("conclusion", "")).lower()
         if conclusion in ("action_required", "failure", "timed_out", "startup_failure"):
@@ -180,10 +180,8 @@ def decide(state: dict) -> dict:
     variables.setdefault("close_linked_issues", "safe")
     variables.setdefault("delete_dev_branch", True)
     variables.setdefault("push_tag", True)
-    variables.setdefault("merge_strategy", "squash")
     variables.setdefault("check_conflicts", True)
     variables.setdefault("verify_mergeable", True)
-    strategy = variables.get("merge_strategy", "squash")
 
     decision: dict = {
         "pr_number": pr.get("number"),
@@ -209,7 +207,7 @@ def decide(state: dict) -> dict:
     # Gate 2: verifiably mergeable.
     rollup = pr.get("statusCheckRollup") or []
     merge_state = str(pr.get("mergeStateStatus", "UNKNOWN")).upper()
-    mergeab = verify_mergeable(merge_state, rollup, strategy) \
+    mergeab = verify_mergeable(merge_state, rollup) \
         if variables.get("verify_mergeable") else "pass"
     decision["mergeability_gate"] = mergeab
 
