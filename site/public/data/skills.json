@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11 14:17:59",
+  "generatedAt": "2026-12-13 16:55:31",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
@@ -7,17 +7,17 @@
     {
       "id": "codex-cli",
       "name": "Codex CLI",
-      "skills": 18
+      "skills": 19
     },
     {
       "id": "gemini-cli",
       "name": "Gemini CLI",
-      "skills": 18
+      "skills": 19
     },
     {
       "id": "opencode",
       "name": "OpenCode",
-      "skills": 18
+      "skills": 19
     },
     {
       "id": "claude-ai",
@@ -374,6 +374,52 @@
       }
     },
     {
+      "name": "interview-quiz",
+      "version": "0.0.1",
+      "category": "Practice",
+      "description": "A senior-developer mock-interview drill, defaulting to the frontend-expert + agent-expert profile, that asks one question thread at a time against the current project: a multiple-choice or open question with options, a hint (exam point + solving approach, never the answer), then a one-question-one-answer exchange. After the user responds it reveals the reference answer, grades the response (correct / partial / wrong / skipped), gives suggestions grounded in what the user actually said, and asks a same-format derived question. The user can terminate at any time; every thread is written to a session record folder, and on termination the folder compiles with a zero-dependency Python builder into one self-contained comparison HTML report — side-by-side my-answer vs reference, verdict/topic filters, table view, a correction editor and a correction export that merges back into the records.",
+      "tags": [
+        "interview",
+        "frontend",
+        "agent",
+        "quiz",
+        "html-report",
+        "practice"
+      ],
+      "repo": "chaos-design/skills",
+      "homepage": "https://github.com/chaos-design/skills/tree/main/skills/interview-quiz",
+      "install": {
+        "dependsOn": [],
+        "optionalDeps": [],
+        "runtime": [
+          "Python 3.9+ standard library only, no pip packages"
+        ]
+      },
+      "compat": [
+        "codex-cli",
+        "gemini-cli",
+        "opencode"
+      ],
+      "stats": {
+        "totalCommits": 0,
+        "commits8w": 0,
+        "commits7d": 0,
+        "weekly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCommit": null,
+        "lastCommit": null,
+        "contributors": 0
+      }
+    },
+    {
       "name": "karpathy-guidelines",
       "version": "0.1.0",
       "category": "Workflow",
@@ -624,9 +670,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 2,
-        "commits8w": 2,
-        "commits7d": 1,
+        "totalCommits": 3,
+        "commits8w": 3,
+        "commits7d": 2,
         "weekly": [
           0,
           0,
@@ -635,10 +681,10 @@
           1,
           0,
           0,
-          1
+          2
         ],
         "firstCommit": "2026-11-14",
-        "lastCommit": "2026-12-08",
+        "lastCommit": "2026-12-10",
         "contributors": 1
       }
     },
