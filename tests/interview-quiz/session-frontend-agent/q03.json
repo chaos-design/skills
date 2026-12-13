@@ -1,0 +1,37 @@
+{
+  "id": "q03",
+  "seq": 3,
+  "type": "mcq",
+  "topic": "repo/workflow",
+  "difficulty": 3,
+  "project_tied": true,
+  "question": "本仓库的 AGENTS.md 规定：每个改动 `skills/` 的 PR 必须在同一分支上重新生成 site 数据并提交，否则 PR 上的「Skill data is in sync」检查会失败。你改完一个新 skill 的 manifest 后，正确做法是？",
+  "options": [
+    {"key": "A", "text": "直接手工编辑 site/public/data 下对应的 JSON，使其与新 skill 一致并提交"},
+    {"key": "B", "text": "在 site/ 下带 GITHUB_TOKEN 运行 npm run sync:skills，把重新生成的数据提交到同一分支后再推 PR"},
+    {"key": "C", "text": "不用处理，CI 失败后会自动把数据修好，重跑即可通过"},
+    {"key": "D", "text": "这个检查只在 main 分支的 push 上跑，PR 阶段可以不管"}
+  ],
+  "reference": {
+    "answer": "B",
+    "explanation": "site/public/data 与 llms.txt 是**生成物，禁止手改**（A 的手改会在下次 CI rebuild 时被覆盖，且会漏掉依赖 commit 统计与 README 拷贝的字段，检查会一直漂移失败）。检查只在 pull_request 事件上跑并对漂移 fail，push/schedule 事件则是重建而不是失败（C、D 都错）。B 里带 GITHUB_TOKEN 是因为每个 skill 的 commit 历史页会超出匿名 60 次/小时的 API 限额。"
+  },
+  "hint": {
+    "point": "生成物与手写物的边界；CI 检查的事件语义",
+    "approach": "先问：数据是谁生产的？（谁生成的东西就不要手改）再问：这个检查在哪个事件上跑、失败时是「自动修」还是「拦住你」？"
+  },
+  "user_answer": {
+    "answer": "A",
+    "text": "选 A。数据就是 JSON，直接改最省事，CI 过不了再重新生成也来得及。"
+  },
+  "verdict": "wrong",
+  "feedback": {
+    "summary": "答错。A 看似最快，实际违反了「generated, never hand-edited」规则：手改只会让 PR 检查失败，且每次 push 后都可能再次漂移，形成反复返工。",
+    "suggestions": [
+      "记住判断口诀：**凡是目录注释里写了 generated 的产物，一律走官方生成命令，不手改**。",
+      "把 GITHUB_TOKEN 这个细节记下来——它解释了为什么 sync 需要认证（commit 历史 API 限额），是这道题最容易漏的加分点。",
+      "PR 上如果 main 在评审期间前进，需要重跑 sync 并追加一个 commit，数据会再次变旧——这是 B 的后续动作。"
+    ]
+  },
+  "derived": []
+}

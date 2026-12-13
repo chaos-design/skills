@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面试对比报告</title>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--muted:#667085;--line:#d0d5dd;
+  --accent:#0b5fff;--accent-soft:#eaf1ff;--soft:#f8fafc;
+  --ok-ink:#12805a;--ok-bg:#e7f5ee;--warn-ink:#9a6700;--warn-bg:#fff4d6;
+  --bad-ink:#c0262d;--bad-bg:#fdecec;--skip-ink:#667085;--skip-bg:#eceef1;
+}
+[data-theme="dark"]{
+  --bg:#0f1216;--card:#171b21;--ink:#e8eaed;--muted:#9aa3af;--line:#2a3038;
+  --accent:#5b9dff;--accent-soft:#16233c;--soft:#1c2129;
+  --ok-ink:#4cc38f;--ok-bg:#0f2a1f;--warn-ink:#e8b33c;--warn-bg:#2b230d;
+  --bad-ink:#ff7b81;--bad-bg:#2d1215;--skip-ink:#9aa3af;--skip-bg:#22262d;
+}
+@media (prefers-color-scheme: dark){
+  [data-theme="auto"]{
+    --bg:#0f1216;--card:#171b21;--ink:#e8eaed;--muted:#9aa3af;--line:#2a3038;
+    --accent:#5b9dff;--accent-soft:#16233c;--soft:#1c2129;
+    --ok-ink:#4cc38f;--ok-bg:#0f2a1f;--warn-ink:#e8b33c;--warn-bg:#2b230d;
+    --bad-ink:#ff7b81;--bad-bg:#2d1215;--skip-ink:#9aa3af;--skip-bg:#22262d;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.65}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);
+  border-radius:8px;padding:5px 11px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:12px}
+.wrap{max-width:1060px;margin:0 auto;padding:26px 18px 70px}
+.masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.masthead h1{margin:0 0 4px;font-size:23px;line-height:1.25}
+.meta{color:var(--muted);font-size:12px;margin:0}
+.meta b{color:var(--ink);font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.summary{display:grid;grid-template-columns:auto 1fr;gap:18px;margin:18px 0;
+  padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.score b{font-size:34px;font-weight:800;letter-spacing:-0.02em;display:block}
+.score span{color:var(--muted);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.chip.ok{color:var(--ok-ink);background:var(--ok-bg);border-color:transparent}
+.chip.warn{color:var(--warn-ink);background:var(--warn-bg);border-color:transparent}
+.chip.bad{color:var(--bad-ink);background:var(--bad-bg);border-color:transparent}
+.chip.skip{color:var(--skip-ink);background:var(--skip-bg);border-color:transparent}
+.chip.topic{cursor:pointer;font-weight:600}
+.chip.topic.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip small{opacity:.7;font-weight:500}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.filterbar .gap{width:8px}
+#count{color:var(--muted);font-size:12px;margin-left:auto}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin-bottom:14px}
+.chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chead .no{font-weight:800;font-size:15px}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);
+  border:1px solid var(--line);color:var(--muted)}
+.tag.type-mcq{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.vbadge{margin-left:auto;font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px}
+.vbadge.correct{color:var(--ok-ink);background:var(--ok-bg)}
+.vbadge.partial{color:var(--warn-ink);background:var(--warn-bg)}
+.vbadge.wrong{color:var(--bad-ink);background:var(--bad-bg)}
+.vbadge.skipped{color:var(--skip-ink);background:var(--skip-bg)}
+.stem{font-size:15px;font-weight:600;margin:10px 0 8px}
+.hint{color:var(--muted);font-size:13px;margin:0 0 6px}
+.options{display:grid;gap:7px;margin:10px 0}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);
+  border-radius:10px;background:var(--card);font-size:13.5px}
+.opt .k{font-weight:800;min-width:20px;height:20px;border-radius:6px;background:var(--soft);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.opt.ok{border-color:var(--ok-ink);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok-ink);color:#fff}
+.opt.chosen{border-color:var(--accent);box-shadow:inset 2px 0 0 var(--accent)}
+.opt.chosen.ok{box-shadow:inset 2px 0 0 var(--ok-ink)}
+.opt.chosen.bad{border-color:var(--bad-ink);background:var(--bad-bg)}
+.opt .mark{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.opt.ok .mark{color:var(--ok-ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.cmp .col{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--soft)}
+.cmp .col.ref{background:var(--card)}
+.cmp h5{margin:0 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cmp .ans{font-weight:700;margin-bottom:4px}
+.empty{color:var(--muted);font-style:italic}
+.fb{border-left:3px solid var(--accent);padding:8px 12px;background:var(--accent-soft);
+  border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+.fb h5{margin:0 0 4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.fb ul{margin:5px 0 0;padding-left:18px}
+details.derived{margin:12px 0 2px;border-top:1px dashed var(--line);padding-top:10px}
+details.derived summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--accent)}
+.ditem{border-left:3px solid var(--line);margin:12px 0 0;padding:4px 0 4px 13px}
+.ditem h6{margin:0 0 5px;font-size:13px}
+.fixbar{display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--line)}
+.corr-note{font-size:12px;color:var(--warn-ink)}
+.corrections{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.corrections li{margin:2px 0}
+#tableview{display:none}
+#tableview.show{display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.derivedrow td{padding-left:26px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.55);display:none;align-items:center;
+  justify-content:center;z-index:50;padding:18px}
+.modal.show{display:flex}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  width:min(560px,100%);padding:18px 20px;max-height:86vh;overflow:auto}
+.mbox h3{margin:0 0 4px;font-size:15px}
+.mbox p.ctx{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.mbox label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.mbox textarea,.mbox select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);
+  border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}
+.mbtns{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
+.mbtns .primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+#export{margin:0 0 18px}
+.refa strong{font-weight:700}
+footer{margin-top:26px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);
+  padding-top:12px}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}.summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <h1>面试对比报告</h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="toolbar">
+      <button data-t="auto">自动</button>
+      <button data-t="light">浅色</button>
+      <button data-t="dark">深色</button>
+      <span class="gap"></span>
+      <button id="viewCards">卡片对比</button>
+      <button id="viewTable">全表对比</button>
+      <button id="export">导出纠错 JSON</button>
+    </div>
+  </header>
+
+  <section class="summary" id="summary"></section>
+  <div class="filterbar" id="filterbar"></div>
+
+  <main id="cards"></main>
+  <section id="tableview"></section>
+  <div id="countwrap"></div>
+
+  <footer>
+    生成于 2026-12-13 16:38:00（UTC+8）· 会话 <code>2026-12-13_1620</code> ·
+    报告由 <code>build_report.py build</code> 从会话记录生成；纠错请编辑后导出 JSON，
+    再用 <code>build_report.py apply-corrections &lt;会话目录&gt; corrections.json</code> 合并重建。
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h3 id="mtitle">纠错</h3>
+    <p class="ctx" id="mctx"></p>
+    <label>修正后的「我的回答」</label>
+    <textarea id="fAnswer" rows="4"></textarea>
+    <label>判定</label>
+    <select id="fVerdict">
+      <option value="correct">答对</option>
+      <option value="partial">部分正确</option>
+      <option value="wrong">答错</option>
+      <option value="skipped">跳过</option>
+    </select>
+    <label>纠错说明（可选）</label>
+    <textarea id="fNote" rows="2" placeholder="例如：当时混淆了宏任务与微任务的触发时机"></textarea>
+    <div class="mbtns">
+      <button id="mCancel">取消</button>
+      <button id="mSave" class="primary">保存纠错</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="payload">{"session": {"schema": 1, "id": "2026-12-13_1620", "created_at": "2026-12-13 16:20:00", "ended_at": "2026-12-13 16:38:00", "status": "completed", "focus": "frontend+agent", "project": "chaos-design/skills (Python stdlib scripts + Next.js site + GitHub Actions)", "language": "zh-CN", "count_planned": 3, "main_answered": 3, "derived_answered": 1, "verdict_counts": {"correct": 1, "partial": 1, "wrong": 1, "skipped": 0}, "derived_verdict_counts": {"correct": 0, "partial": 1, "wrong": 0, "skipped": 0}}, "records": [{"id": "q01", "seq": 1, "type": "mcq", "topic": "js/event-loop", "difficulty": 2, "project_tied": false, "question": "下面这段代码在浏览器里的输出顺序是什么？\n\n```js\nconsole.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('end');\n```", "options": [{"key": "A", "text": "start → end → timeout → promise"}, {"key": "B", "text": "start → end → promise → timeout"}, {"key": "C", "text": "start → promise → end → timeout"}, {"key": "D", "text": "start → timeout → promise → end"}], "reference": {"answer": "B", "explanation": "事件循环一次迭代：先清空调用栈（同步的 start/end），**再清空整个微任务队列**（promise），最后才取下一个宏任务（timeout）。微任务队列会在下一个宏任务之前被完全排空，因此 promise 先于 timeout 输出。"}, "hint": {"point": "事件循环中宏任务与微任务的执行顺序", "approach": "先把每一行归类：同步代码、宏任务（setTimeout）、微任务（Promise.then），再按「同步 → 微任务排空 → 宏任务」的顺序推演。"}, "user_answer": {"answer": "B", "text": "选 B。同步代码先执行完 start 和 end，然后微任务比宏任务先跑，所以 promise 在 timeout 前面。"}, "verdict": "correct", "feedback": {"summary": "答对。「微任务先于宏任务」的核心判断是准确的。", "suggestions": ["表述可以更精确：不是「promise 先跑」，而是**当前任务结束后、下一个宏任务开始前，微任务队列必须被完全排空**——中途新增的微任务同样插队。", "补充一句 setTimeout(0) 在浏览器有最小延迟钳制（嵌套层数相关），能展示对实现细节的了解。"]}, "derived": [{"type": "open", "topic": "js/event-loop", "difficulty": 3, "question": "如果那个 `promise.then` 的回调里又 `Promise.resolve().then(...)` 了一个新的微任务，新的微任务相对 `setTimeout` 的顺序怎么判断？", "reference": {"answer": "仍然在 timeout 之前。微任务队列是同一个 FIFO 队列：排空过程中新入队的微任务追加到队尾继续执行，直到队列为空才轮到宏任务。所以所有链式 .then 都会在 setTimeout 前执行完。", "explanation": "标准里的关键句子：current task 执行完后，反复取微任务队列头部的任务执行，直到队列为空。新入队不改变「排空后才进宏任务」的边界。"}, "hint": {"point": "微任务队列的 FIFO 语义", "approach": "问自己：排空过程中新来的任务，是进「当前批次」还是「下一批」？"}, "user_answer": {"text": "应该也在 timeout 前面，但我不确定它是进同一个队列还是新的队列。"}, "verdict": "partial", "feedback": {"summary": "方向正确但停在不确定上——这正是面试里最亏分的状态：结论对、依据没给出来。", "suggestions": ["记一句标准语义：**同一个 FIFO 队列，排空前必须清空，中途入队继续排队**。", "遇到不确定的微任务场景，用「当前任务 → 排空微任务 → 下一个宏任务」三拍框架推演，而不是靠感觉。"]}}]}, {"id": "q02", "seq": 2, "type": "open", "topic": "agent/context-management", "difficulty": 4, "project_tied": false, "question": "一个 coding agent 运行构建时拿到 1 万行的输出日志。你会用什么策略让上下文保持可用？至少说三条并说明各自的适用场景。", "options": null, "reference": {"answer": "五种常用策略（任答三条并说明适用场景即可）：\n\n1. 截断并保留头尾：日志通常「头部 = 配置/输入，尾部 = 错误与退出码」，只留头 200 行 + 尾 200 行，适用于快速定位构建失败。\n2. 关键字过滤：用 grep 提取 `error|fail|exit|undefined` 等行，适用于日志里目标信号稀疏。\n3. 落盘 + 路径引用：完整输出写到临时文件，上下文只留文件路径与摘要，需要时再分段 read，适用于后续可能反复回查的场景（本仓库的 read/bash 工具就是这个模式）。\n4. 子代理隔离：把「跑构建 + 修错」整段交给 subagent，父上下文只收最终结论，适用于可独立完成、上下文很大的子任务。\n5. 摘要化：让模型对日志做结论式摘要后丢弃原文，适用于一次性决策、之后不再需要原文。", "explanation": "考察点是把「上下文是稀缺资源」当成第一性约束：任何策略本质都是在「信息保真度」和「上下文成本」之间做取舍。只答『截断』一条说明只用过最浅层的策略。"}, "hint": {"point": "Agent 上下文工程的策略谱系", "approach": "从「信息在管线里的生命周期」出发：进上下文前能不能变小？进来了之后能不能外置？需要隔离的子任务能不能不进主上下文？"}, "user_answer": {"text": "主要是截断，保留最后几百行吧。子代理拆分还没实际用过。"}, "verdict": "partial", "feedback": {"summary": "答对了一条（截断），但「只留尾部」是个常见坑，且没有给出适用场景——题目明确要求三条并说明场景。", "suggestions": ["改成「头 + 尾」双端截断：构建日志的错误栈几乎总在尾部，但配置/版本信息在头部，单留尾部会丢掉「用了什么编译器/参数」这类根因线索。", "把「落盘 + 路径引用」作为默认动作：大输出先写文件，上下文只留路径和 3 行以内摘要，需要时再分段读。", "子代理不要求你「用过」才成立——能讲清它的适用边界（可独立完成、结果可结构化返回）就是合格的回答。"]}, "derived": []}, {"id": "q03", "seq": 3, "type": "mcq", "topic": "repo/workflow", "difficulty": 3, "project_tied": true, "question": "本仓库的 AGENTS.md 规定：每个改动 `skills/` 的 PR 必须在同一分支上重新生成 site 数据并提交，否则 PR 上的「Skill data is in sync」检查会失败。你改完一个新 skill 的 manifest 后，正确做法是？", "options": [{"key": "A", "text": "直接手工编辑 site/public/data 下对应的 JSON，使其与新 skill 一致并提交"}, {"key": "B", "text": "在 site/ 下带 GITHUB_TOKEN 运行 npm run sync:skills，把重新生成的数据提交到同一分支后再推 PR"}, {"key": "C", "text": "不用处理，CI 失败后会自动把数据修好，重跑即可通过"}, {"key": "D", "text": "这个检查只在 main 分支的 push 上跑，PR 阶段可以不管"}], "reference": {"answer": "B", "explanation": "site/public/data 与 llms.txt 是**生成物，禁止手改**（A 的手改会在下次 CI rebuild 时被覆盖，且会漏掉依赖 commit 统计与 README 拷贝的字段，检查会一直漂移失败）。检查只在 pull_request 事件上跑并对漂移 fail，push/schedule 事件则是重建而不是失败（C、D 都错）。B 里带 GITHUB_TOKEN 是因为每个 skill 的 commit 历史页会超出匿名 60 次/小时的 API 限额。"}, "hint": {"point": "生成物与手写物的边界；CI 检查的事件语义", "approach": "先问：数据是谁生产的？（谁生成的东西就不要手改）再问：这个检查在哪个事件上跑、失败时是「自动修」还是「拦住你」？"}, "user_answer": {"answer": "A", "text": "选 A。数据就是 JSON，直接改最省事，CI 过不了再重新生成也来得及。"}, "verdict": "wrong", "feedback": {"summary": "答错。A 看似最快，实际违反了「generated, never hand-edited」规则：手改只会让 PR 检查失败，且每次 push 后都可能再次漂移，形成反复返工。", "suggestions": ["记住判断口诀：**凡是目录注释里写了 generated 的产物，一律走官方生成命令，不手改**。", "把 GITHUB_TOKEN 这个细节记下来——它解释了为什么 sync 需要认证（commit 历史 API 限额），是这道题最容易漏的加分点。", "PR 上如果 main 在评审期间前进，需要重跑 sync 并追加一个 commit，数据会再次变旧——这是 B 的后续动作。"]}, "derived": []}], "corrections": []}</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("payload").textContent);
+const S = DATA.session, QS = DATA.records;
+const CORR = (DATA.corrections || []).map(c => ({...c, key: c.id + (c.derived_index === null || c.derived_index === undefined ? "" : "#" + c.derived_index)}));
+const LS = "izq." + S.id;
+let fixes = {};
+try { fixes = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { fixes = {}; }
+function corrOf(key){ return CORR.filter(c => c.key === key); }
+
+const V_LABEL = {correct:"答对", partial:"部分正确", wrong:"答错", skipped:"跳过"};
+const V_CLS = {correct:"ok", partial:"warn", wrong:"bad", skipped:"skip"};
+function points(v){ return v==="correct"?1 : v==="partial"?0.5 : 0; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function md(src){
+  if (src==null || String(src).trim()==="") return '<p class="empty">（未作答）</p>';
+  let t = esc(src);
+  t = t.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  return t.split(/\n{2,}/).map(b=>{
+    b=b.trim(); if(!b) return "";
+    if(/^#{1,4}\s/.test(b)) return "<h4>"+b.replace(/^#{1,4}\s*/,"")+"</h4>";
+    if(/^[-*]\s/.test(b)) return "<ul>"+b.split("\n").filter(l=>/^[-*]\s/.test(l)).map(l=>"<li>"+l.replace(/^[-*]\s*/,"")+"</li>").join("")+"</ul>";
+    return "<p>"+b.replace(/\n/g,"<br>")+"</p>";
+  }).filter(Boolean).join("");
+}
+function flatItems(){
+  const out = [];
+  for (const q of QS){
+    out.push({...q, key:q.id, kind:"main"});
+    (q.derived||[]).forEach((d,i)=>out.push({...d, key:q.id+"#"+i, kind:"derived", qid:q.id}));
+  }
+  return out;
+}
+const ITEMS = flatItems();
+function fixOf(key){ const f = fixes[key]; if (f) return f; const p = corrOf(key); return p.length ? p[p.length-1] : null; }
+function effVerdict(item){ const f = fixOf(item.key); return f && f.verdict ? f.verdict : item.verdict; }
+function effAnswer(item){ const f = fixOf(item.key); return f && "text" in f ? (f.text==null?"":f.text) : ((item.user_answer||{}).text || null); }
+
+const state = { theme:"auto", view:"cards", vf:"all", tf:null, ty:"all" };
+try {
+  const st = JSON.parse(localStorage.getItem(LS+".state") || "{}");
+  if (st.theme) state.theme = st.theme;
+} catch (e) {}
+function saveState(){ localStorage.setItem(LS+".state", JSON.stringify(state)); }
+
+/* ---------- header + summary ---------- */
+function renderMeta(){
+  const st = S.status==="completed" ? "已完成" : "已终止";
+  document.getElementById("meta").innerHTML =
+    "<b>"+esc(S.focus)+"</b> · 会话 "+esc(S.id)+" · "+esc(S.status_text||st)+" · "+esc(S.project||"未关联项目")+
+    "<br>计划 "+S.count_planned+" 题 · 已答 "+S.main_answered+" 主题 / "+S.derived_answered+" 衍生题 · 记录时间 "+esc(S.created_at)+" ~ "+esc(S.ended_at)+"（UTC+8）";
+}
+function renderSummary(){
+  let got=0, total=ITEMS.length;
+  const counts={correct:0,partial:0,wrong:0,skipped:0};
+  const topics={};
+  for (const it of ITEMS){
+    const v=effVerdict(it); counts[v]++; got+=points(v);
+    (topics[it.topic] = topics[it.topic] || {total:0, got:0});
+    topics[it.topic].total++; topics[it.topic].got+=points(v);
+  }
+  const pct = total ? Math.round(100*got/total) : 0;
+  const chip=(cls,label,n)=>'<span class="chip '+cls+'">'+label+" "+n+"</span>";
+  let topicsHtml = Object.entries(topics).map(([t,v]) =>
+    '<button class="chip topic'+(state.tf===t?" on":"")+'" data-topic="'+esc(t)+'">'+esc(t)+" <small>"+Math.round(100*v.got/v.total)+"%</small></button>").join("");
+  document.getElementById("summary").innerHTML =
+    '<div class="score"><b>'+pct+'%</b><span>'+Math.round(got*10)/10+" / "+total+" 分（答对 1 · 部分 0.5 · 答错/跳过 0）</span></div>"+
+    '<div class="chips">'+chip("ok","答对",counts.correct)+chip("warn","部分",counts.partial)+chip("bad","答错",counts.wrong)+chip("skip","跳过",counts.skipped)+"<span class='gap' style='width:8px'></span>"+topicsHtml+"</div>";
+}
+function renderFilterbar(){
+  const bar=document.getElementById("filterbar");
+  const verdicts=[["all","全部"],["correct","答对"],["partial","部分"],["wrong","答错"],["skipped","跳过"]];
+  const types=[["all","全部题型"],["mcq","选择题"],["open","问答题"]];
+  bar.innerHTML =
+    verdicts.map(([v,l])=>'<button class="vf'+(state.vf===v?" on":"")+'" data-vf="'+v+'">'+l+"</button>").join("")+
+    '<span class="gap"></span>'+types.map(([t,l])=>'<button class="ty'+(state.ty===t?" on":"")+'" data-ty="'+t+'">'+l+"</button>").join("")+
+    (state.tf?'<button class="ty on" data-ty="all" id="clearTf">✕ 主题：'+esc(state.tf)+"</button>":"")+
+    '<span class="gap"></span>';
+  bar.querySelectorAll(".vf").forEach(b=>b.onclick=()=>{state.vf=b.dataset.vf;render();});
+  bar.querySelectorAll(".ty").forEach(b=>b.onclick=()=>{
+    if (b.id==="clearTf"){ state.tf=null; } else { state.ty=b.dataset.ty; }
+    render();
+  });
+  document.querySelector(".summary").querySelectorAll(".chip.topic").forEach(c=>{
+    c.onclick=()=>{ state.tf = state.tf===c.dataset.topic ? null : c.dataset.topic; render(); };
+  });
+}
+function visibleMains(){
+  return QS.filter(q=>{
+    const v=effVerdict(q);
+    if (state.vf!=="all" && v!==state.vf) return false;
+    if (state.ty!=="all" && q.type!==state.ty) return false;
+    if (state.tf && q.topic!==state.tf) return false;
+    return true;
+  });
+}
+
+/* ---------- cards ---------- */
+function optionsHtml(item){
+  if (!item.options) return "";
+  const ua = (item.user_answer||{}).answer;
+  const correct = item.reference.answer;
+  let h = "<div class='options'>";
+  for (const o of item.options){
+    const isOk = o.key===correct, isChosen = o.key===ua;
+    let cls="opt"+(isOk?" ok":"")+(isChosen?" chosen":"")+(!isOk&&isChosen?" bad":"");
+    let mark = isOk ? "参考答案" : (isChosen ? "我的选择" : "");
+    h += '<div class="'+cls+'"><span class="k">'+esc(o.key)+"</span><span>"+esc(o.text)+"</span>"+(mark?'<span class="mark">'+mark+"</span>":"")+"</div>";
+  }
+  return h+"</div>";
+}
+function itemBlock(it, prefix){
+  const v=effVerdict(it);
+  const ua=(it.user_answer||{}).answer;
+  let h = "<div class='cmp'><div class='col'><h5>"+prefix+"我的回答</h5>";
+  if (it.type==="mcq") h += ua ? "<div class='ans'>我选 <strong>"+esc(ua)+"</strong></div>" : "";
+  h += md(effAnswer(it))+"</div><div class='col ref'><h5>参考答案</h5>";
+  if (it.type==="mcq" && it.reference.answer){
+    const opt=(it.options||[]).find(o=>o.key===it.reference.answer);
+    h += "<div class='ans'><strong>"+esc(it.reference.answer)+"</strong>"+(opt?" · "+esc(opt.text):"")+"</div>";
+  } else { h += "<div class='ans refa'>"+md(it.reference.answer)+"</div>"; }
+  h += md(it.reference.explanation)+"</div></div>";
+  const fb = it.feedback||{};
+  if (fb.summary || (fb.suggestions||[]).length){
+    h += "<div class='fb'><h5>点评与建议</h5>"+md(fb.summary);
+    if ((fb.suggestions||[]).length) h += "<ul>"+fb.suggestions.map(s=>"<li>"+md(s)+"</li>").join("")+"</ul>";
+    h += "</div>";
+  }
+  const persisted = corrOf(it.key);
+  if (persisted.length){
+    h += "<div class='corrections'><ul>"+persisted.map(c=>
+      "<li>✓ "+(c.at?"<code>"+esc(c.at)+"</code> · ":"")+"判定改为 <b>"+V_LABEL[c.verdict||""]+"</b>"+(c.note?" · "+esc(c.note):"")+"</li>").join("")+"</ul></div>";
+  }
+  return h;
+}
+function renderCards(){
+  const mains = visibleMains();
+  const host = document.getElementById("cards");
+  host.innerHTML = mains.map(q=>{
+    const v=effVerdict(q);
+    let h = '<article class="qcard" data-key="'+q.id+'"><div class="chead">'+
+      "<span class='no'>Q"+q.seq+"</span>"+
+      "<span class='tag type-'+q.type'>"+(q.type==="mcq"?"选择题":"问答题")+"</span>"+
+      "<span class='tag'>"+esc(q.topic)+"</span>"+
+      "<span class='tag'>难度 "+q.difficulty+"/5</span>"+
+      (q.project_tied?"<span class='tag'>项目相关</span>":"")+
+      "<span class='vbadge "+V_CLS[v]+"'>"+V_LABEL[v]+"</span></div>"+
+      '<p class="stem">'+md(q.question)+"</p>"+
+      "<p class='hint'>考点："+md((q.hint||{}).point||"")+" ｜ 思路："+md((q.hint||{}).approach||"")+"</p>"+
+      optionsHtml(q)+ itemBlock(q, "")+
+      (q.derived&&q.derived.length ?
+        "<details class='derived'><summary>衍生问题 "+q.derived.length+" 道</summary>"+
+        q.derived.map((d,i)=>{
+          const item={...d, key:q.id+"#"+i};
+          return "<div class='ditem'><h6>"+(i+1)+". "+md(d.question)+
+            "<span class='vbadge "+V_CLS[effVerdict(item)]+"' style='margin-left:8px'>"+V_LABEL[effVerdict(item)]+"</span></h6>"+
+            optionsHtml(item)+ itemBlock(item, "衍生")+"</div>";
+        }).join("")+"</details>":"")+
+      '<div class="fixbar"><button class="fixbtn" data-key="'+q.id+'">✎ 纠错</button><button class="fixbtn" data-key="'+q.id+'" data-orig="1">还原原始</button>'+
+      ((fixes[q.key]||corrOf(q.key).length)?"<span class='corr-note'>含纠错</span>":"")+
+      "</div></article>";
+  }).join("");
+  host.querySelectorAll(".fixbtn").forEach(b=>b.onclick=()=>{
+    if (b.dataset.orig){ delete fixes[b.dataset.key]; persist(); render(); }
+    else openFix(b.dataset.key);
+  });
+  document.getElementById("countwrap").innerHTML =
+    '<div id="count">显示 '+mains.length+" / "+QS.length+" 题</div>";
+}
+
+/* ---------- table ---------- */
+function renderTable(){
+  const mains = visibleMains();
+  const cell = s => { s=String(s||""); return s.length>90 ? esc(s.slice(0,90))+"…" : esc(s); };
+  let rows = mains.map(q=>{
+    const v=effVerdict(q);
+    let r = "<tr><td>Q"+q.seq+"</td><td>"+(q.type==="mcq"?"选择":"问答")+"</td><td>"+esc(q.topic)+"</td><td>"+cell(q.question)+
+      "</td><td>"+cell(effAnswer(q))+"</td><td>"+cell(q.type==="mcq"?(q.reference.answer):( (q.reference||{}).answer ))+
+      "</td><td><span class='vbadge "+V_CLS[v]+"' style='font-size:11px'>"+V_LABEL[v]+"</span></td></tr>";
+    for (let i=0;i<(q.derived||[]).length;i++){
+      const d=q.derived[i], dv=effVerdict({...d,key:q.id+"#"+i});
+      r += "<tr class='derivedrow'><td></td><td>衍生</td><td>"+esc(d.topic)+"</td><td>"+cell(d.question)+
+        "</td><td>"+cell(effAnswer({...d,key:q.id+"#"+i}))+"</td><td>"+cell(d.type==="mcq"?d.reference.answer:(d.reference||{}).answer)+
+        "</td><td><span class='vbadge "+V_CLS[dv]+"' style='font-size:11px'>"+V_LABEL[dv]+"</span></td></tr>";
+    }
+    return r;
+  }).join("");
+  document.getElementById("tableview").innerHTML =
+    "<table><thead><tr><th>#</th><th>题型</th><th>主题</th><th>题目</th><th>我的回答</th><th>参考答案</th><th>判定</th></tr></thead><tbody>"+(rows||"<tr><td colspan='7' style='text-align:center'>无匹配题目</td></tr>")+"</tbody></table>";
+}
+function renderViews(){
+  const cards = state.view==="cards";
+  document.getElementById("cards").style.display = cards ? "block" : "none";
+  document.getElementById("tableview").classList.toggle("show", !cards);
+  (cards ? renderCards : renderTable)();
+}
+
+/* ---------- correction modal ---------- */
+let curFix = null;
+function openFix(key){
+  const it = ITEMS.find(x=>x.key===key); if (!it) return;
+  curFix = key;
+  const f = fixOf(key);
+  document.getElementById("mtitle").textContent = "纠错 · " + key + (it.kind==="derived" ? "（衍生）" : "");
+  document.getElementById("mctx").textContent = it.question;
+  document.getElementById("fAnswer").value = effAnswer(it) || "";
+  document.getElementById("fVerdict").value = effVerdict(it);
+  document.getElementById("fNote").value = f && f.note ? f.note : "";
+  document.getElementById("modal").classList.add("show");
+}
+function closeFix(){ document.getElementById("modal").classList.remove("show"); curFix=null; }
+function persist(){ localStorage.setItem(LS, JSON.stringify(fixes)); }
+function render(){
+  renderMeta(); renderSummary(); renderFilterbar(); renderViews(); saveState();
+}
+document.getElementById("mCancel").onclick = closeFix;
+document.getElementById("modal").onclick = e=>{ if (e.target.id==="modal") closeFix(); };
+document.getElementById("mSave").onclick = ()=>{
+  if (!curFix) return;
+  fixes[curFix] = { text: document.getElementById("fAnswer").value,
+    verdict: document.getElementById("fVerdict").value,
+    note: document.getElementById("fNote").value };
+  persist(); closeFix(); render();
+};
+document.querySelectorAll(".toolbar [data-t]").forEach(b=>{
+  b.onclick = ()=>{
+    state.theme=b.dataset.t;
+    document.documentElement.dataset.theme=b.dataset.t;
+    document.querySelectorAll(".toolbar [data-t]").forEach(x=>x.classList.toggle("on",x===b));
+    saveState();
+  };
+});
+document.getElementById("viewCards").onclick = ()=>{ state.view="cards"; render(); };
+document.getElementById("viewTable").onclick = ()=>{ state.view="table"; render(); };
+document.getElementById("export").onclick = ()=>{
+  const items = Object.entries(fixes).map(([key,f])=>{
+    const m = key.split("#");
+    const base = {id:m[0]};
+    if (m[1]!==undefined) base.derived_index = Number(m[1]); else base.derived_index = null;
+    base.answer = f.text; base.verdict = f.verdict; base.note = f.note;
+    base.original = null;
+    const it = ITEMS.find(x=>x.key===key);
+    if (it) base.original = {answer:(it.user_answer||{}).text, verdict:it.verdict};
+    return base;
+  });
+  const out = {session:S.id, exported_at:new Date().toISOString(), items};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));
+  a.download = "corrections-"+S.id+".json"; a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* init */
+document.documentElement.dataset.theme = state.theme;
+document.querySelectorAll(".toolbar [data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t===state.theme));
+render();
+</script>
+</body>
+</html>
