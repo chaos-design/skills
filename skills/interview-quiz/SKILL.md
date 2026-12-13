@@ -101,18 +101,20 @@ python3 $G apply-corrections <dir> corrections.json [--no-rebuild]
 - `check` validates the whole folder (schema, sequences, counts consistency)
   and is the gate before building; `build` refuses on problems.
 - `build` writes one self-contained `report.html` (no CDN, no web font, no
-  remote image, no runtime fetch). `--date` makes the stamp deterministic
-  (default: now, UTC+8).
+  remote image, no runtime fetch) with a sticky header and a left question
+  index (jump-to-question, verdict dots, scroll-spy). `--date` makes the
+  stamp deterministic (default: now, UTC+8).
 - **Corrections loop.** The report has a per-question 纠错 editor (my
   answer / verdict / note) persisted in `localStorage`, and 导出纠错 JSON.
   Fold an export back into the records with `apply-corrections`, which
   updates `user_answer` / `verdict`, appends an audited `corrections` entry,
   recomputes the session counts, and rebuilds the report.
 
-Report contents: score summary, verdict/topic filters, card view with
-side-by-side 我的回答 vs 参考答案 (correct option and user's pick marked on
-MCQs), collapsible derived questions, table comparison view, light/dark/auto
-theme, correction editor + export.
+Report contents: sticky header + left question index (verdict dots, derived
+  counts, click-to-jump with scroll-spy), score summary, verdict/topic
+  filters, card view with side-by-side 我的回答 vs 参考答案 (correct option
+  and user's pick marked on MCQs), collapsible derived questions, table
+  comparison view, light/dark/auto theme, correction editor + export.
 
 ## 3. Record schema (fixed JSON contract)
 

@@ -48,6 +48,9 @@ The user may say 结束 / stop at any time — the session is marked
 
 ## Report features
 
+- Layout: sticky header (title + toolbar) and a left question index
+  (verdict dots, derived counts, click-to-jump with scroll-spy); on narrow
+  screens the index collapses to a horizontal strip
 - Score header (correct 1 · partial 0.5 · wrong/skipped 0) with
   per-verdict and per-topic breakdowns
 - Verdict / topic / type filters

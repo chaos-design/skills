@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13 17:04:23",
+  "generatedAt": "2026-12-13 17:08:00",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",

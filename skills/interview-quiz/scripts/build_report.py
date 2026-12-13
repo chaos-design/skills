@@ -363,9 +363,21 @@ button{font:inherit;color:inherit;background:none;border:1px solid var(--line);
 button:hover{border-color:var(--accent);color:var(--accent)}
 button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:12px}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 18px 70px}
-.masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
-  flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:248px minmax(0,1fr);padding:0 14px}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px 18px 4px;border-right:1px solid var(--line)}
+.side-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;padding:0 10px}
+#menu{display:flex;flex-direction:column;gap:2px}
+.mi{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px}
+.mi:hover{background:var(--soft)}
+.mi.active{background:var(--accent-soft);color:var(--accent);font-weight:700;box-shadow:inset 2px 0 0 var(--accent)}
+.mi .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.dot.correct{background:var(--ok-ink)}.dot.partial{background:var(--warn-ink)}.dot.wrong{background:var(--bad-ink)}.dot.skipped{background:var(--skip-ink)}
+.mi .mt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi .md{margin-left:auto;font-size:10px;color:var(--muted)}
+.menu-empty{padding:8px 10px;color:var(--muted);font-size:12px;font-style:italic}
+.content{padding:16px 14px 70px 20px;min-width:0}
+.masthead{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  flex-wrap:wrap;padding:4px 0 14px;border-bottom:2px solid var(--ink)}
 .masthead h1{margin:0 0 4px;font-size:23px;line-height:1.25}
 .meta{color:var(--muted);font-size:12px;margin:0}
 .meta b{color:var(--ink);font-weight:600}
@@ -456,10 +468,25 @@ tr.derivedrow td{padding-left:26px;color:var(--muted)}
 footer{margin-top:26px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);
   padding-top:12px}
 @media (max-width:760px){.cmp{grid-template-columns:1fr}.summary{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;padding:0 10px}
+  .side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:12px 2px}
+  #menu{flex-direction:row;overflow-x:auto;gap:6px}
+  .mi{flex:0 0 auto;border:1px solid var(--line)}
+  .mi.active{box-shadow:none;background:var(--accent-soft)}
+  .md{display:none}
+  .content{padding:12px 4px 60px}
+  .masthead{top:0;z-index:25}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="layout">
+  <nav class="side">
+    <div class="side-title">题目索引</div>
+    <div id="menu"></div>
+  </nav>
+  <div class="content">
   <header class="masthead">
     <div>
       <h1>面试对比报告</h1>
@@ -488,6 +515,7 @@ footer{margin-top:26px;color:var(--muted);font-size:11.5px;border-top:1px solid 
     报告由 <code>build_report.py build</code> 从会话记录生成；纠错请编辑后导出 JSON，
     再用 <code>build_report.py apply-corrections &lt;会话目录&gt; corrections.json</code> 合并重建。
   </footer>
+  </div>
 </div>
 
 <div class="modal" id="modal">
@@ -600,14 +628,15 @@ function renderFilterbar(){
     c.onclick=()=>{ state.tf = state.tf===c.dataset.topic ? null : c.dataset.topic; render(); };
   });
 }
+function mainVisible(q){
+  const v=effVerdict(q);
+  if (state.vf!=="all" && v!==state.vf) return false;
+  if (state.ty!=="all" && q.type!==state.ty) return false;
+  if (state.tf && q.topic!==state.tf) return false;
+  return true;
+}
 function visibleMains(){
-  return QS.filter(q=>{
-    const v=effVerdict(q);
-    if (state.vf!=="all" && v!==state.vf) return false;
-    if (state.ty!=="all" && q.type!==state.ty) return false;
-    if (state.tf && q.topic!==state.tf) return false;
-    return true;
-  });
+  return QS.filter(mainVisible);
 }
 
 /* ---------- cards ---------- */
@@ -653,7 +682,7 @@ function renderCards(){
   const host = document.getElementById("cards");
   host.innerHTML = mains.map(q=>{
     const v=effVerdict(q);
-    let h = '<article class="qcard" data-key="'+q.id+'"><div class="chead">'+
+    let h = '<article class="qcard" id="qcard-'+q.id+'" data-key="'+q.id+'"><div class="chead">'+
       "<span class='no'>Q"+q.seq+"</span>"+
       "<span class='tag type-'+q.type'>"+(q.type==="mcq"?"选择题":"问答题")+"</span>"+
       "<span class='tag'>"+esc(q.topic)+"</span>"+
@@ -710,6 +739,37 @@ function renderViews(){
   (cards ? renderCards : renderTable)();
 }
 
+/* ---------- left menu + scroll spy ---------- */
+let spy=null;
+function renderMenu(){
+  const host=document.getElementById("menu");
+  host.innerHTML = QS.filter(mainVisible).map(q=>{
+    const v=effVerdict(q), n=(q.derived||[]).length;
+    return '<a class="mi" href="#qcard-'+q.id+'" data-key="'+q.id+'"><span class="dot '+V_CLS[v]+'"></span>'+
+      '<span class="mt">Q'+q.seq+' · '+esc(q.topic)+'</span>'+(n?'<span class="md">衍生'+n+'</span>':'')+'</a>';
+  }).join("") || '<div class="menu-empty">无匹配题目</div>';
+  host.querySelectorAll(".mi").forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    if (state.view!=="cards"){ state.view="cards"; renderViews(); }
+    requestAnimationFrame(()=>{
+      const el=document.getElementById("qcard-"+a.dataset.key);
+      if (el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  observeSpy();
+}
+function observeSpy(){
+  if (spy) spy.disconnect();
+  spy=new IntersectionObserver(entries=>{
+    for (const en of entries){
+      if (!en.isIntersecting) continue;
+      const key=en.target.dataset.key;
+      document.querySelectorAll(".mi").forEach(a=>a.classList.toggle("active",a.dataset.key===key));
+    }
+  },{rootMargin:"0px 0px -72% 0px",threshold:0});
+  document.querySelectorAll(".qcard").forEach(c=>spy.observe(c));
+}
+
 /* ---------- correction modal ---------- */
 let curFix = null;
 function openFix(key){
@@ -726,7 +786,7 @@ function openFix(key){
 function closeFix(){ document.getElementById("modal").classList.remove("show"); curFix=null; }
 function persist(){ localStorage.setItem(LS, JSON.stringify(fixes)); }
 function render(){
-  renderMeta(); renderSummary(); renderFilterbar(); renderViews(); saveState();
+  renderMeta(); renderSummary(); renderFilterbar(); renderViews(); renderMenu(); saveState();
 }
 document.getElementById("mCancel").onclick = closeFix;
 document.getElementById("modal").onclick = e=>{ if (e.target.id==="modal") closeFix(); };
