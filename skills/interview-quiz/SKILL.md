@@ -48,9 +48,10 @@ the resolved set in one line before the first question.
 | `mix` | mixed | `mcq` / `open` / mixed. MCQs carry 2–5 options with one correct; distractors are realistic common mistakes, never "obviously wrong" fillers. |
 | `depth` | senior | junior / senior / staff. |
 | `language` | zh-CN | Question and answer language. |
-| `out` | `./interview-records/<UTC+8 YYYY-MM-DD_HHMM>/` | Session folder. Lowercase-hyphen names, UTC+8 stamps. |
+| `out` | `<execution root>/interview-records/<UTC+8 YYYY-MM-DD_HHMM>/` | Session folder. The **execution root** — the project directory where the skill was invoked (the repo/cwd root at session start) — is where the folder is created, and it stays there even when work happens in subdirectories. Lowercase-hyphen names, UTC+8 stamps. |
 
-Create the folder, write `session.json` (see `references/record-schema.md`),
+Create the folder under the execution root (`<root>/interview-records/<UTC+8 stamp>/`),
+write `session.json` (see `references/record-schema.md`),
 then start asking.
 
 ## 1. One question thread (repeat, never overlap)

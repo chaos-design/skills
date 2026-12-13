@@ -25,7 +25,7 @@ npx skills add https://github.com/chaos-design/skills --skill interview-quiz
 | 揭晓 | 参考答案 + 解析，与我的回答并排对比；判定 答对/部分/答错/跳过 | — |
 | 点评 | 建议基于用户实际说出的话，不空谈 | — |
 | 衍生 | 0–1 道同格式追问，独立判定 | — |
-| 记录 | 每个线程关闭时写 `qNN.json` 到会话文件夹 | `out`（`./interview-records/<UTC+8 时间戳>/`） |
+| 记录 | 每个线程关闭时写 `qNN.json` 到会话文件夹 | `out`（`<执行根>/interview-records/<UTC+8 时间戳>/`） |
 | 构建 | 生成自包含 `report.html` | `build_report.py build` |
 | 纠错 | 逐题纠错编辑器 + 导出 JSON → `apply-corrections` → 重建 | — |
 
@@ -83,8 +83,9 @@ python3 $G apply-corrections <会话目录> corrections.json [--no-rebuild]
 
 开箱即用：以 `frontend+agent` 人设为高级面试官，自动探测当前项目并至少
 出一题项目相关题，计划 5 道混合题，`zh-CN` 作答，记录写入
-`./interview-records/<UTC+8 时间戳>/`，终止时构建报告。所有默认值都可
-在请求中覆盖。
+`<执行根>/interview-records/<UTC+8 时间戳>/`（执行根 = 技能被调用时所在的
+项目根目录；后续在子目录里工作不会改变记录位置），终止时构建报告。
+所有默认值都可在请求中覆盖。
 
 ## 依赖
 

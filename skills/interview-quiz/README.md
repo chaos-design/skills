@@ -25,7 +25,7 @@ npx skills add https://github.com/chaos-design/skills --skill interview-quiz
 | Reveal | reference answer + explanation side by side; verdict 答对/部分/答错/跳过 | — |
 | Feedback | suggestions grounded in the user's own words | — |
 | Derived | 0–1 same-format follow-up, graded on its own | — |
-| Record | `qNN.json` written to the session folder per closed thread | `out` (`./interview-records/<UTC+8 stamp>/`) |
+| Record | `qNN.json` written to the session folder per closed thread | `out` (`<execution root>/interview-records/<UTC+8 stamp>/`) |
 | Build | one self-contained `report.html` | `build_report.py build` |
 | Correct | per-question 纠错 editor + JSON export → `apply-corrections` → rebuild | — |
 
@@ -88,8 +88,10 @@ The record folder layout and the JSON contract are in
 Out of the box the skill: acts as a senior interviewer with the
 `frontend+agent` profile, auto-detects the current project and ties at
 least one question to it, plans 5 mixed threads, answers in `zh-CN`,
-writes records to `./interview-records/<UTC+8 stamp>/`, and builds the
-report on termination. Every default is overridable in the request.
+writes records to `<execution root>/interview-records/<UTC+8 stamp>/`
+(the root of the directory the skill was invoked in, unchanged by later
+subdirectory work), and builds the report on termination. Every default
+is overridable in the request.
 
 ## Requirements
 
