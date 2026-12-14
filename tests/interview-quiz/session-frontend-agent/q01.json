@@ -1,0 +1,62 @@
+{
+  "id": "q01",
+  "seq": 1,
+  "type": "mcq",
+  "topic": "js/event-loop",
+  "difficulty": 2,
+  "project_tied": false,
+  "question": "下面这段代码在浏览器里的输出顺序是什么？\n\n```js\nconsole.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('end');\n```",
+  "options": [
+    {"key": "A", "text": "start → end → timeout → promise"},
+    {"key": "B", "text": "start → end → promise → timeout"},
+    {"key": "C", "text": "start → promise → end → timeout"},
+    {"key": "D", "text": "start → timeout → promise → end"}
+  ],
+  "reference": {
+    "answer": "B",
+    "explanation": "事件循环一次迭代：先清空调用栈（同步的 start/end），**再清空整个微任务队列**（promise），最后才取下一个宏任务（timeout）。微任务队列会在下一个宏任务之前被完全排空，因此 promise 先于 timeout 输出。"
+  },
+  "hint": {
+    "point": "事件循环中宏任务与微任务的执行顺序",
+    "approach": "先把每一行归类：同步代码、宏任务（setTimeout）、微任务（Promise.then），再按「同步 → 微任务排空 → 宏任务」的顺序推演。"
+  },
+  "user_answer": {
+    "answer": "B",
+    "text": "选 B。同步代码先执行完 start 和 end，然后微任务比宏任务先跑，所以 promise 在 timeout 前面。"
+  },
+  "verdict": "correct",
+  "feedback": {
+    "summary": "答对。「微任务先于宏任务」的核心判断是准确的。",
+    "suggestions": [
+      "表述可以更精确：不是「promise 先跑」，而是**当前任务结束后、下一个宏任务开始前，微任务队列必须被完全排空**——中途新增的微任务同样插队。",
+      "补充一句 setTimeout(0) 在浏览器有最小延迟钳制（嵌套层数相关），能展示对实现细节的了解。"
+    ]
+  },
+  "derived": [
+    {
+      "type": "open",
+      "topic": "js/event-loop",
+      "difficulty": 3,
+      "question": "如果那个 `promise.then` 的回调里又 `Promise.resolve().then(...)` 了一个新的微任务，新的微任务相对 `setTimeout` 的顺序怎么判断？",
+      "reference": {
+        "answer": "仍然在 timeout 之前。微任务队列是同一个 FIFO 队列：排空过程中新入队的微任务追加到队尾继续执行，直到队列为空才轮到宏任务。所以所有链式 .then 都会在 setTimeout 前执行完。",
+        "explanation": "标准里的关键句子：current task 执行完后，反复取微任务队列头部的任务执行，直到队列为空。新入队不改变「排空后才进宏任务」的边界。"
+      },
+      "hint": {
+        "point": "微任务队列的 FIFO 语义",
+        "approach": "问自己：排空过程中新来的任务，是进「当前批次」还是「下一批」？"
+      },
+      "user_answer": {
+        "text": "应该也在 timeout 前面，但我不确定它是进同一个队列还是新的队列。"
+      },
+      "verdict": "partial",
+      "feedback": {
+        "summary": "方向正确但停在不确定上——这正是面试里最亏分的状态：结论对、依据没给出来。",
+        "suggestions": [
+          "记一句标准语义：**同一个 FIFO 队列，排空前必须清空，中途入队继续排队**。",
+          "遇到不确定的微任务场景，用「当前任务 → 排空微任务 → 下一个宏任务」三拍框架推演，而不是靠感觉。"
+        ]
+      }
+    }
+  ]
+}

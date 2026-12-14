@@ -561,6 +561,59 @@ jobs:
       - name: Guard gates on real branch/PR-state fixtures
         run: python3 tests/pr-create/test_guard.py
 
+  interview-quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile scripts
+        run: python3 -m py_compile skills/interview-quiz/scripts/*.py
+
+      - name: Validate the real session records
+        run: |
+          python3 skills/interview-quiz/scripts/build_report.py \
+            check tests/interview-quiz/session-frontend-agent
+
+      - name: Build is self-contained and deterministic
+        run: |
+          D=tests/interview-quiz/session-frontend-agent
+          python3 skills/interview-quiz/scripts/build_report.py build $D \
+            --date "2026-12-13 16:38:00" --out /tmp/izq-report.html
+          ! grep -qE '(src|href)="https?:' /tmp/izq-report.html
+          cmp $D/report.html /tmp/izq-report.html
+          echo "self-contained and deterministic"
+
+      - name: Corrections merge back into the records
+        run: |
+          root=$(mktemp -d)
+          cp -r tests/interview-quiz/session-frontend-agent/. "$root/"
+          cat > "$root/corrections.json" <<'EOF'
+          {
+            "session": "2026-12-13_1620",
+            "items": [
+              {"id": "q03", "derived_index": null,
+               "original": {"answer": "", "verdict": "wrong"},
+               "answer": "选 B。site 数据是生成物，必须走 sync:skills 重新生成并提交到同一分支。",
+               "choice": "B",
+               "verdict": "correct",
+               "note": "补答"}
+            ]
+          }
+          EOF
+          python3 skills/interview-quiz/scripts/build_report.py \
+            apply-corrections "$root" "$root/corrections.json" \
+            --date "2026-12-13 16:52:00" --out "$root/report2.html"
+          grep -q '"verdict": "correct"' "$root/q03.json"
+          grep -q '"choice": "B"' "$root/q03.json"
+          grep -A2 '"user_answer"' "$root/q03.json" | grep -q '"answer": "B"'
+          grep -q '"correct": 2' "$root/session.json"
+          grep -q '选 B。site 数据是生成物' "$root/report2.html"
+          echo "corrections merged and re-built"
+
   static:
     runs-on: ubuntu-latest
     steps:
