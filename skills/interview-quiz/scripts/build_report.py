@@ -190,6 +190,7 @@ def flatten_corrections(dir_path: Path) -> List[Dict[str, Any]]:
                     "id": rec.get("id"),
                     "derived_index": derived_index,
                     "verdict": c.get("verdict"),
+                    "choice": c.get("choice"),
                     "note": c.get("note"),
                     "original": c.get("original"),
                     "at": c.get("at"),
@@ -270,10 +271,15 @@ def cmd_apply_corrections(args: argparse.Namespace) -> int:
                 rec["user_answer"]["text"] = item["answer"]
         if item.get("verdict") in VERDICTS:
             rec["verdict"] = item["verdict"]
+        if item.get("choice") is not None:
+            rec.setdefault("user_answer", {})
+            if isinstance(rec["user_answer"], dict):
+                rec["user_answer"]["answer"] = item["choice"]
         rec.setdefault("corrections", []).append({
             "original": item.get("original"),
             "verdict": item.get("verdict"),
             "answer": item.get("answer"),
+            "choice": item.get("choice"),
             "note": item.get("note"),
             "at": now,
         })
@@ -288,13 +294,21 @@ def cmd_apply_corrections(args: argparse.Namespace) -> int:
         path, rec = records[qid]
         idx = entry.get("derived_index")
         if idx is None:
-            apply_item(rec, entry, f"{qid} main")
+            target = rec
         else:
             derived = rec.get("derived") or []
             if idx >= len(derived):
                 unknown.append(f"{qid} derived[{idx}]")
                 continue
-            apply_item(derived[idx], entry, f"{qid} derived[{idx}]")
+            target = derived[idx]
+        choice = entry.get("choice")
+        if choice is not None:
+            keys = [o.get("key") for o in target.get("options") or []]
+            if target.get("type") != "mcq" or choice not in keys:
+                unknown.append(f"{qid}" + (f" derived[{idx}]" if idx is not None else "")
+                               + f": choice {choice!r} is not an option key")
+                continue
+        apply_item(target, entry, f"{qid} main" if idx is None else f"{qid} derived[{idx}]")
         touched[qid] = path
     if unknown:
         print(f"unknown correction target(s): {', '.join(unknown)} — nothing written", file=sys.stderr)

@@ -78,6 +78,7 @@ Markdown-lite is used in all free-text fields: fenced ``` code, `**bold**`,
       "derived_index": null,
       "original": {"answer": "…", "verdict": "wrong"},
       "answer": "选 B。…",
+      "choice": "B",
       "verdict": "correct",
       "note": "补答：…",
       "at": "2026-12-13 16:52:00"
@@ -88,7 +89,12 @@ Markdown-lite is used in all free-text fields: fenced ``` code, `**bold**`,
 
 - `derived_index` is `null` for main items; the derived position for
   sub-items.
-- `apply-corrections` updates `user_answer.text`, sets `verdict`, appends to
+- `choice` (optional, MCQ only) is the corrected option key; it must match
+  one of the item's option keys, otherwise the whole apply fails — nothing
+  is half-written. Without it the options panel would keep showing the
+  stale original pick next to the corrected verdict.
+- `apply-corrections` updates `user_answer` (`text`, and the chosen option
+  key via `choice` for MCQs), sets `verdict`, appends to
   `corrections`, recomputes `session.json` counts, and (unless
   `--no-rebuild`) rebuilds `report.html`. Unknown targets fail the whole
   apply — nothing is half-written.

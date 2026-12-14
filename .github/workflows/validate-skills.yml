@@ -598,6 +598,7 @@ jobs:
               {"id": "q03", "derived_index": null,
                "original": {"answer": "", "verdict": "wrong"},
                "answer": "选 B。site 数据是生成物，必须走 sync:skills 重新生成并提交到同一分支。",
+               "choice": "B",
                "verdict": "correct",
                "note": "补答"}
             ]
@@ -607,6 +608,8 @@ jobs:
             apply-corrections "$root" "$root/corrections.json" \
             --date "2026-12-13 16:52:00" --out "$root/report2.html"
           grep -q '"verdict": "correct"' "$root/q03.json"
+          grep -q '"choice": "B"' "$root/q03.json"
+          grep -A2 '"user_answer"' "$root/q03.json" | grep -q '"answer": "B"'
           grep -q '"correct": 2' "$root/session.json"
           grep -q '选 B。site 数据是生成物' "$root/report2.html"
           echo "corrections merged and re-built"
