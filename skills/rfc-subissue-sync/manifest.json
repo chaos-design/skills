@@ -1,0 +1,29 @@
+{
+  "name": "rfc-subissue-sync",
+  "version": "0.1.0",
+  "category": "Workflow · audit + local render of RFC body mirror sections against native sub-issues",
+  "tags": [
+    "github-cli",
+    "issues",
+    "rfc",
+    "tracking",
+    "workflow"
+  ],
+  "description": "Keeps an RFC umbrella issue's body in sync with its native GitHub sub-issues. Audits drift between the live sub-issue list and the body's append-only mirror sections (meta count line, capability map, tracking table, tickable task blocks, numbering table), assigns the next free [NNN] number, and renders a patched body plus a review plan locally. It never writes to GitHub; the human reviews the plan and runs `gh issue edit`.",
+  "homepage": "https://github.com/chaos-design/skills/tree/main/skills/rfc-subissue-sync",
+  "install": {
+    "dependsOn": [],
+    "optionalDeps": [
+      "change-intake"
+    ],
+    "runtime": [
+      "Python 3.9+ standard library only, no pip packages",
+      "gh CLI authenticated with read access to the target repository"
+    ]
+  },
+  "compat": [
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

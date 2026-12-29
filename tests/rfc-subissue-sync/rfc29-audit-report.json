@@ -1,0 +1,130 @@
+{
+  "body_only_issues": [
+    33,
+    34,
+    35
+  ],
+  "counts": {
+    "declared": 10,
+    "expected": 13,
+    "in_body": 10,
+    "mismatch": true,
+    "native": 10
+  },
+  "drift": {
+    "missing_from_body": [
+      40,
+      42,
+      43
+    ],
+    "next_free_number": "011",
+    "present": true,
+    "sections_not_found": [],
+    "shared_numbers": {
+      "007": [
+        33,
+        36
+      ]
+    },
+    "unnumbered": [
+      40,
+      42,
+      43
+    ]
+  },
+  "generated_at": "2026-12-29 17:04:08",
+  "issue": 29,
+  "native_sub_issues": [
+    {
+      "assigned_number": "003",
+      "html_url": "https://github.com/chaos-design/astro/issues/26",
+      "in_body": true,
+      "number": 26,
+      "numbered": true,
+      "state": "open",
+      "title": "[003/设计] Flow 布局布线修复"
+    },
+    {
+      "assigned_number": "002",
+      "html_url": "https://github.com/chaos-design/astro/issues/27",
+      "in_body": true,
+      "number": 27,
+      "numbered": true,
+      "state": "closed",
+      "title": "[002/设计] 原子数据渲染为真实 Agent 数据形态"
+    },
+    {
+      "assigned_number": "004",
+      "html_url": "https://github.com/chaos-design/astro/issues/28",
+      "in_body": true,
+      "number": 28,
+      "numbered": true,
+      "state": "open",
+      "title": "[004/设计] Context Compaction 独立原子"
+    },
+    {
+      "assigned_number": "005",
+      "html_url": "https://github.com/chaos-design/astro/issues/31",
+      "in_body": true,
+      "number": 31,
+      "numbered": true,
+      "state": "open",
+      "title": "[005/设计] 本地会话读取与消息发送"
+    },
+    {
+      "assigned_number": "006",
+      "html_url": "https://github.com/chaos-design/astro/issues/32",
+      "in_body": true,
+      "number": 32,
+      "numbered": true,
+      "state": "open",
+      "title": "[006/设计] 配置 API 接口读取消息并标注来源"
+    },
+    {
+      "assigned_number": "007",
+      "html_url": "https://github.com/chaos-design/astro/issues/36",
+      "in_body": true,
+      "number": 36,
+      "numbered": true,
+      "state": "open",
+      "title": "[007/设计] 主子 Agent 身份归因：采集侧统一 attribution 与视图标记"
+    },
+    {
+      "assigned_number": "010",
+      "html_url": "https://github.com/chaos-design/astro/issues/37",
+      "in_body": true,
+      "number": 37,
+      "numbered": true,
+      "state": "closed",
+      "title": "[010/设计] AGENT RECORD 一级功能化：画布首屏视图与投影链解耦"
+    },
+    {
+      "assigned_number": "011",
+      "html_url": "https://github.com/chaos-design/astro/issues/40",
+      "in_body": false,
+      "number": 40,
+      "numbered": true,
+      "state": "open",
+      "title": "原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义"
+    },
+    {
+      "assigned_number": "012",
+      "html_url": "https://github.com/chaos-design/astro/issues/42",
+      "in_body": false,
+      "number": 42,
+      "numbered": true,
+      "state": "open",
+      "title": "子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现"
+    },
+    {
+      "assigned_number": "013",
+      "html_url": "https://github.com/chaos-design/astro/issues/43",
+      "in_body": false,
+      "number": 43,
+      "numbered": true,
+      "state": "open",
+      "title": "完整 Prompt 捕获与呈现：每轮大模型实际读取的完整输入"
+    }
+  ],
+  "repo": "chaos-design/astro"
+}
