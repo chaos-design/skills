@@ -1,0 +1,1113 @@
+{
+  "generated_at": "2026-12-30 09:17:40",
+  "issues": {
+    "26": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [003]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [003]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：设计完成 · 待实施",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": false
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": false
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": false
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": false
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": false
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": false
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "6 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=设计完成 (rank 1), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[003/设计] Flow 布局布线修复' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 26,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "设计完成"
+    },
+    "27": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [002]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [002]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：已关闭（PR #30 已合并）",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": false
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": true
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "7 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=已关闭 (rank 4), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[002/设计] 原子数据渲染为真实 Agent 数据形态' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 27,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "已关闭"
+    },
+    "28": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [004]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [004]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：设计完成 · 待实施",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": false
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": false
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": false
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": false
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": false
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": false
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": false
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": false
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": false
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": false
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "6 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=设计完成 (rank 1), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[004/设计] Context Compaction 独立原子' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 28,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "设计完成"
+    },
+    "31": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [005]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [005]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：设计完成 · 待实施（Q1–Q3 待拍板）",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": false
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": true
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "9 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=设计完成 (rank 1), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[005/设计] 本地会话读取与消息发送' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 31,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "设计完成"
+    },
+    "32": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [006]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [006]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：设计完成 · 待实施（Q1–Q3 待拍板）",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": false
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": true
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "6 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=设计完成 (rank 1), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[006/设计] 配置 API 接口读取消息并标注来源' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 32,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "设计完成"
+    },
+    "36": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [007]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [007]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：🟡 设计完成 · 待实施",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": true
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": false
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": false
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": false
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "5 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=设计完成 (rank 1), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[007/设计] 主子 Agent 身份归因：采集侧统一 attribution 与视图标记' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 36,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "设计完成"
+    },
+    "37": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [010]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [010]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：已实现（待合并）",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": true
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": false
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "6 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=已实现 (rank 3), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '[010/设计] AGENT RECORD 一级功能化：画布首屏视图与投影链解耦' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "id": "title-convention",
+          "ok": false
+        }
+      ],
+      "issue": 37,
+      "kind": "sub",
+      "ok": false,
+      "placeholders": 0,
+      "state": "已实现"
+    },
+    "40": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [011]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [011]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：设计完成 · 待决 Q1–Q5",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": true
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": true
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "8 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=设计完成 (rank 1), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义' has no [NNN] prefix",
+          "id": "title-convention",
+          "ok": true
+        }
+      ],
+      "issue": 40,
+      "kind": "sub",
+      "ok": true,
+      "placeholders": 0,
+      "state": "设计完成"
+    },
+    "42": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [012]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [012]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：⚪ 规划",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": true
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": true
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "7 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=规划 (rank 0), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现' has no [NNN] prefix",
+          "id": "title-convention",
+          "ok": true
+        }
+      ],
+      "issue": 42,
+      "kind": "sub",
+      "ok": true,
+      "placeholders": 0,
+      "state": "规划"
+    },
+    "43": {
+      "checks": [
+        {
+          "detail": "RFC #29 子议题 [013]",
+          "id": "meta-block",
+          "ok": true
+        },
+        {
+          "detail": "meta number [013]",
+          "id": "number-match",
+          "ok": true
+        },
+        {
+          "detail": "状态：⚪ 规划",
+          "id": "state-valid",
+          "ok": true
+        },
+        {
+          "detail": "元信息",
+          "id": "label:meta-section",
+          "ok": true
+        },
+        {
+          "detail": "背景",
+          "id": "label:background",
+          "ok": true
+        },
+        {
+          "detail": "目标",
+          "id": "label:goals",
+          "ok": true
+        },
+        {
+          "detail": "非目标",
+          "id": "label:non-goals",
+          "ok": true
+        },
+        {
+          "detail": "场景",
+          "id": "label:scenarios",
+          "ok": true
+        },
+        {
+          "detail": "架构",
+          "id": "label:architecture",
+          "ok": true
+        },
+        {
+          "detail": "接口 / 算法",
+          "id": "label:interface-algorithm",
+          "ok": true
+        },
+        {
+          "detail": "实现计划 / WBS",
+          "id": "label:wbs",
+          "ok": true
+        },
+        {
+          "detail": "测试",
+          "id": "label:testing",
+          "ok": true
+        },
+        {
+          "detail": "风险",
+          "id": "label:risk",
+          "ok": true
+        },
+        {
+          "detail": "文档同步",
+          "id": "label:docs-sync",
+          "ok": true
+        },
+        {
+          "detail": "决策",
+          "id": "label:decisions",
+          "ok": true
+        },
+        {
+          "detail": "任务清单",
+          "id": "label:task-list",
+          "ok": true
+        },
+        {
+          "detail": "DoD / 验收",
+          "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "6 checkbox lines under 任务清单",
+          "id": "task-checkbox",
+          "ok": true
+        },
+        {
+          "detail": "state=规划 (rank 0), placeholders=0",
+          "id": "completeness-gate",
+          "ok": true
+        },
+        {
+          "detail": "title '完整 Prompt 变更序列：System Prompt / 工具 / 历史 / 记忆变更的捕获、呈现与版本对比' has no [NNN] prefix",
+          "id": "title-convention",
+          "ok": true
+        }
+      ],
+      "issue": 43,
+      "kind": "sub",
+      "ok": true,
+      "placeholders": 0,
+      "state": "规划"
+    }
+  },
+  "repo": "chaos-design/astro",
+  "rfc": 29,
+  "summary": {
+    "fail": [
+      26,
+      27,
+      28,
+      31,
+      32,
+      36,
+      37
+    ],
+    "pass": [
+      40,
+      42,
+      43
+    ]
+  }
+}

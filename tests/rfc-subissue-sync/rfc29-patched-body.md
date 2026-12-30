@@ -1,4 +1,4 @@
-> RFC · 原生 issue [#29](https://github.com/chaos-design/astro/issues/29) · 状态：**Open for comments** · 最后更新：2026-12-29
+> RFC · 原生 issue [#29](https://github.com/chaos-design/astro/issues/29) · 状态：**Open for comments** · 最后更新：2026-12-30
 
 # RFC · ASTRO 功能演进：观测呈现、交互通道与外部数据源
 
@@ -9,9 +9,9 @@
 | RFC | [#29](https://github.com/chaos-design/astro/issues/29)（主 RFC，无序号） |
 | 状态 | Open for comments；子 issue 逐个推进 |
 | 角色 | 唯一父 issue（umbrella → RFC），统一功能地图、编号、决策与验收 |
-| 子议题 | 13 项：原生 Sub-issues 6 项（[#26](https://github.com/chaos-design/astro/issues/26) / [#27](https://github.com/chaos-design/astro/issues/27) / [#28](https://github.com/chaos-design/astro/issues/28) / [#31](https://github.com/chaos-design/astro/issues/31) / [#32](https://github.com/chaos-design/astro/issues/32) / [#36](https://github.com/chaos-design/astro/issues/36)）+ PR #30 同期派生议题 3 项（[#33](https://github.com/chaos-design/astro/issues/33) / [#34](https://github.com/chaos-design/astro/issues/34) / [#35](https://github.com/chaos-design/astro/issues/35)，均已关闭）+ 规划议题 1 项（[#37](https://github.com/chaos-design/astro/issues/37)，`[010]`） |
+| 子议题 | 13 项：原生 Sub-issues 10 项（[#26](https://github.com/chaos-design/astro/issues/26) / [#27](https://github.com/chaos-design/astro/issues/27) / [#28](https://github.com/chaos-design/astro/issues/28) / [#31](https://github.com/chaos-design/astro/issues/31) / [#32](https://github.com/chaos-design/astro/issues/32) / [#36](https://github.com/chaos-design/astro/issues/36) / [#37](https://github.com/chaos-design/astro/issues/37) / [#40](https://github.com/chaos-design/astro/issues/40) / [#42](https://github.com/chaos-design/astro/issues/42) / [#43](https://github.com/chaos-design/astro/issues/43)）+ PR #30 同期派生议题 3 项（[#33](https://github.com/chaos-design/astro/issues/33) / [#34](https://github.com/chaos-design/astro/issues/34) / [#35](https://github.com/chaos-design/astro/issues/35)，均已关闭） |
 | 关联 PR | [#30](https://github.com/chaos-design/astro/pull/30)（已合并；实现 #27，并同期实现 #33 / #34 / #35） |
-| 完成条件 | 十个子 issue 全部关闭，决策回写，文档与 catalog 同步 |
+| 完成条件 | 十三个子 issue 全部关闭，决策回写，文档与 catalog 同步 |
 
 ## 1. 摘要
 
@@ -63,9 +63,9 @@ ASTRO 原本是只读的本地观测台：把各宿主 hook 事件写成 `TraceE
 | 观测呈现 | 消息时长语义与异常原因可读化 | [#34](https://github.com/chaos-design/astro/issues/34) | ✅ 已关闭（PR #30） | #27 Agent 数据视图 |
 | 数据接入 | 捕获历史自动清理（默认 15 天） | [#35](https://github.com/chaos-design/astro/issues/35) | ✅ 已关闭（PR #30） | 无 |
 | 观测呈现 | CAPTURED PAYLOAD 一级功能化（50/50 双区 + 投影链解耦） | [#37](https://github.com/chaos-design/astro/issues/37) | ⚪ 规划中（设计完成） | #27 / PR #30 投影链 |
-| 待补充 | 完整 Prompt 捕获与呈现：每轮大模型实际读取的完整输入 | [#43](https://github.com/chaos-design/astro/issues/43) | ⚪ 规划中 | 待补充 |
-| 待补充 | 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现 | [#42](https://github.com/chaos-design/astro/issues/42) | ⚪ 规划中 | 待补充 |
-| 待补充 | 原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义 | [#40](https://github.com/chaos-design/astro/issues/40) | ⚪ 规划中 | 待补充 |
+| 观测呈现 | 原子化映射规则页面（Hook → Atom 两段规则可视化 + 本地 / 远程可加载自定义） | [#40](https://github.com/chaos-design/astro/issues/40) | 🔵 设计完成 · 待决 Q1–Q5 | 无硬依赖；与 #26 / #28 / #37 共用文件需串行合并 |
+| 采集覆盖 | 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现 | [#42](https://github.com/chaos-design/astro/issues/42) | ⚪ 规划 | #36（[007]）归因契约 + #27 投影链 |
+| 采集覆盖 | 完整 Prompt 变更序列：System Prompt / 工具 / 历史 / 记忆变更的捕获、呈现与版本对比 | [#43](https://github.com/chaos-design/astro/issues/43) | ⚪ 规划 | 逐宿主能力矩阵（Q1 待决）；#36 标记 |
 
 > 状态图例：✅ 已关闭 · 🟡 设计完成待实施 · 🔵 设计完成待决事项 · ⚪ 规划中
 
@@ -114,7 +114,7 @@ flowchart TB
 
 ## 6. 子 issue 跟踪（GitHub Sub-issues 镜像）
 
-> 状态以子 issue 元信息块为准；本表是镜像，不另存状态。前六项为 GitHub 原生 Sub-issues；#33 / #34 / #35 是 PR #30 同期实现并已关闭的派生议题，#37 是规划议题（正文状态行为准）。
+> 状态以子 issue 元信息块为准；本表是镜像，不另存状态。表中 13 项里 10 项为 GitHub 原生 Sub-issues；#33 / #34 / #35 是 PR #30 同期实现并已关闭的派生议题；#37 / #40 / #42 / #43 为规划 / 待决议题（正文状态行为准）。
 
 | 序号 | 议题 | 状态 | 前置 | 任务 |
 | --- | --- | --- | --- | --- |
@@ -128,11 +128,11 @@ flowchart TB
 | [008] | [#34](https://github.com/chaos-design/astro/issues/34) 消息时长语义与异常原因可读化 | ✅ 已关闭（PR #30） | #27 | [清单](#61-任务清单可勾选) |
 | [009] | [#35](https://github.com/chaos-design/astro/issues/35) 捕获历史自动清理 | ✅ 已关闭（PR #30） | 无 | [清单](#61-任务清单可勾选) |
 | [010] | [#37](https://github.com/chaos-design/astro/issues/37) CAPTURED PAYLOAD 一级功能化 | ⚪ 规划中（设计完成） | #27 / PR #30 投影链 | [清单](#61-任务清单可勾选) |
-| [013] | [#43](https://github.com/chaos-design/astro/issues/43) 完整 Prompt 捕获与呈现：每轮大模型实际读取的完整输入 | ⚪ 规划中 | 待补充 | [清单](#61-任务清单可勾选) |
-| [012] | [#42](https://github.com/chaos-design/astro/issues/42) 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现 | ⚪ 规划中 | 待补充 | [清单](#61-任务清单可勾选) |
-| [011] | [#40](https://github.com/chaos-design/astro/issues/40) 原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义 | ⚪ 规划中 | 待补充 | [清单](#61-任务清单可勾选) |
+| [011] | [#40](https://github.com/chaos-design/astro/issues/40) 原子化映射规则页面（Hook → Atom 可视化 + 本地 / 远程可加载自定义） | 🔵 设计完成 · 待决 Q1–Q5 | 无硬依赖；与 #26 / #28 / #37 共用文件串行合并 | [清单](#61-任务清单可勾选) |
+| [012] | [#42](https://github.com/chaos-design/astro/issues/42) 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现 | ⚪ 规划 | #36（[007]）归因契约 + #27 投影链 | [清单](#61-任务清单可勾选) |
+| [013] | [#43](https://github.com/chaos-design/astro/issues/43) 完整 Prompt 变更序列：System Prompt / 工具 / 历史 / 记忆变更的捕获、呈现与版本对比 | ⚪ 规划 | 逐宿主能力矩阵（Q1 待决）；#36 标记 | [清单](#61-任务清单可勾选) |
 
-> 编号说明：`[007]` 由 #33 与 #36 双占（沿用各自正文元信息块，见 #37 的编号说明）；`[010]` 归 #37（因 `[007]` 双占、`[008]`/`[009]` 已用）。表格按关闭状态排列，不代表 GitHub 原生 Sub-issues 关系。
+> 编号说明：`[007]` 由 #33 与 #36 双占（沿用各自正文元信息块，见 #37 的编号说明）；`[010]` 归 #37（因 `[007]` 双占、`[008]`/`[009]` 已用）。`[011]`–`[013]` 紧接 `[010]`（#40 起标题不带序号，2026-12-12 owner 决定）。表格按关闭状态排列，不代表 GitHub 原生 Sub-issues 关系。
 
 ### 6.1 任务清单（可勾选）
 
@@ -206,19 +206,31 @@ flowchart TB
 - [ ] P4 · 状态切换矩阵、持久化与展开/定位联动
 - [ ] P5 · 真实捕获验收、全量门禁与文档同步
 
-**[#40] 原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义**
-- [ ] 待补充
-- [ ] DoD 验收
+**[#40](https://github.com/chaos-design/astro/issues/40) 原子化映射规则页面（Hook → Atom 可视化 + 本地 / 远程可加载自定义）**
+- [ ] P0 · v1 schema + 引擎 API + fixture 规则文档 + Q1–Q5 决策回写
+- [ ] P1 · `shared/mapping-rules` 引擎与内置导出（差分门禁）
+- [ ] P2 · L1 本地文件读写与 `POST /api/mapping-rules`
+- [ ] P3 · L2 远程加载（allowlist / TLS / 体积上限 / 来源标注 / 默认关闭）
+- [ ] P4 · 「原子化规则」第四画布视图（表 / 图 / 编辑器 / 示例 / 来源 / 设置）
+- [ ] P5 · 采集段应用（opt-in，5 s 预算，fail-open）〔Q1〕
+- [ ] P6 · 真实捕获验收（隔离 ASTRO_HOME + 本地 / 远程两套规则）与七处文档同步
 
-**[#42] 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现**
-- [ ] 待补充
-- [ ] DoD 验收
+**[#42](https://github.com/chaos-design/astro/issues/42) 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现**
+- [ ] P0 · 逐宿主 spawn 证据调研 + 夹具与决策回写（Q1–Q4）
+- [ ] P1 · adapter 捕获（首个覆盖宿主；六份镜像一致性）
+- [ ] P2 · RUN HISTORY 子运行 + `SUB AGENT` 消息类型标记 + 父链接 + live 语义对齐
+- [ ] P3 · 消息列表主子 Agent 消息切换（只写既有选择状态；Q4 控件形态）
+- [ ] P4 · 拓扑子域与 Agent 视图消费
+- [ ] P5 · 真实捕获验收与七处文档同步
 
-**[#43] 完整 Prompt 捕获与呈现：每轮大模型实际读取的完整输入**
-- [ ] 待补充
-- [ ] DoD 验收
+**[#43](https://github.com/chaos-design/astro/issues/43) 完整 Prompt 变更序列：System Prompt / 工具 / 历史 / 记忆变更的捕获、呈现与版本对比**
+- [ ] P0 · 逐宿主能力矩阵 + 夹具与 schema 定案（Q1–Q5 回写，含 `change` / 执行时间 / diff 控件形态）
+- [ ] P1 · adapter 捕获（首个覆盖宿主；版本序列 + 变更类型 + 执行时间 + 压缩后内容）
+- [ ] P2 · 呈现管线（版本序列浏览 + git-diff 风格版本对比 + 主子 Agent 序列预览 + payload 预览 + inspector + Agent 视图）
+- [ ] P3 · 子 Agent 标记接入（[012] / #36）
+- [ ] P4 · 真实捕获验收与七处文档同步
 
-**进度**：10 个子 issue 中 4 个已关闭（#27 / #33 / #34 / #35）、5 个待实施或待决（#26 / #28 / #31 / #32 / #36）、1 个规划中（#37）；RFC 完成度以「子 issue 全部关闭」为准，不以设计完成度计。
+**进度**：13 个子 issue 中 4 个已关闭（#27 / #33 / #34 / #35）、5 个待实施或待决（#26 / #28 / #31 / #32 / #36）、1 个规划中（#37）、1 个待决 Q1–Q5（#40）、2 个规划（#42 / #43）；RFC 完成度以「子 issue 全部关闭」为准，不以设计完成度计。
 
 ## 7. 依赖与推进顺序
 
@@ -242,6 +254,9 @@ flowchart LR
 | M5 | #32 API 接口与来源标注 | #31 `LocalMessage` 契约 |
 | M6 | #33 / #34 / #35 随 PR #30 交付并关闭 | ✅ 已完成（2026-12-01） |
 | M7 | #37 CAPTURED PAYLOAD 一级功能化 | ⚪ 规划中；与 #33–#35 改同两文件，串行 |
+| M8 | #40 原子化映射规则页面（Q1–Q5 决策回写） | 🔵 待决；无硬依赖，共用文件与 #26 / #28 / #37 串行 |
+| M9 | #42 子 Agent 会话监控 | ⚪ 规划；#36（[007]）归因契约 + 逐宿主 spawn 证据表 |
+| M10 | #43 完整 Prompt 变更序列 | ⚪ 规划；逐宿主能力矩阵（Q1）；#36 标记 |
 
 ## 8. 跨 issue 决策记录
 
@@ -268,7 +283,7 @@ flowchart LR
 
 ## 10. 验收标准（RFC 完成定义）
 
-- [ ] 五个子 issue 全部关闭（GitHub Sub-issues 计数 5/5）；
+- [ ] 十三个子 issue 全部关闭（GitHub 原生 Sub-issues 计数 10/10，含 3 个已关闭派生议题）；
 - [ ] 每个子 issue 的 DoD 逐项满足，结论与决策理由已回写；
 - [ ] 功能全景与代码实现一致：无平行渲染器、无平行事件分类、无第二份执行状态；
 - [ ] 所有非捕获数据带可见来源标注；默认关闭与外部安全边界经测试验证；
@@ -317,9 +332,13 @@ flowchart LR
 | [008] | [#34](https://github.com/chaos-design/astro/issues/34) | 消息时长语义与异常原因 |
 | [009] | [#35](https://github.com/chaos-design/astro/issues/35) | 捕获历史自动清理 |
 | [010] | [#37](https://github.com/chaos-design/astro/issues/37) | CAPTURED PAYLOAD 一级功能化（50/50 双区） |
-| [013] | [#43](https://github.com/chaos-design/astro/issues/43) | 完整 Prompt 捕获与呈现：每轮大模型实际读取的完整输入 |
-| [012] | [#42](https://github.com/chaos-design/astro/issues/42) | 子 Agent 会话监控：主 Agent 派生的子 Agent 捕获与呈现 |
-| [011] | [#40](https://github.com/chaos-design/astro/issues/40) | 原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义 |
+| [011] | [#40](https://github.com/chaos-design/astro/issues/40) | 原子化映射规则页面（Hook → Atom 可视化 + 本地 / 远程可加载自定义） |
+| [012] | [#42](https://github.com/chaos-design/astro/issues/42) | 子 Agent 会话监控（主 Agent 派生的子 Agent 捕获与呈现） |
+| [013] | [#43](https://github.com/chaos-design/astro/issues/43) | 完整 Prompt 变更序列（System Prompt / 工具 / 历史 / 记忆变更 + 版本 diff 对比） |
+
+
+
+
 
 
 

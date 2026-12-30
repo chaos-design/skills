@@ -5,20 +5,16 @@
     35
   ],
   "counts": {
-    "declared": 10,
+    "declared": 13,
     "expected": 13,
-    "in_body": 10,
-    "mismatch": true,
+    "in_body": 13,
+    "mismatch": false,
     "native": 10
   },
   "drift": {
-    "missing_from_body": [
-      40,
-      42,
-      43
-    ],
-    "next_free_number": "011",
-    "present": true,
+    "missing_from_body": [],
+    "next_free_number": "014",
+    "present": false,
     "sections_not_found": [],
     "shared_numbers": {
       "007": [
@@ -26,13 +22,9 @@
         36
       ]
     },
-    "unnumbered": [
-      40,
-      42,
-      43
-    ]
+    "unnumbered": []
   },
-  "generated_at": "2026-12-29 17:04:08",
+  "generated_at": "2026-12-30 09:17:02",
   "issue": 29,
   "native_sub_issues": [
     {
@@ -101,7 +93,7 @@
     {
       "assigned_number": "011",
       "html_url": "https://github.com/chaos-design/astro/issues/40",
-      "in_body": false,
+      "in_body": true,
       "number": 40,
       "numbered": true,
       "state": "open",
@@ -110,7 +102,7 @@
     {
       "assigned_number": "012",
       "html_url": "https://github.com/chaos-design/astro/issues/42",
-      "in_body": false,
+      "in_body": true,
       "number": 42,
       "numbered": true,
       "state": "open",
@@ -119,11 +111,11 @@
     {
       "assigned_number": "013",
       "html_url": "https://github.com/chaos-design/astro/issues/43",
-      "in_body": false,
+      "in_body": true,
       "number": 43,
       "numbered": true,
       "state": "open",
-      "title": "完整 Prompt 捕获与呈现：每轮大模型实际读取的完整输入"
+      "title": "完整 Prompt 变更序列：System Prompt / 工具 / 历史 / 记忆变更的捕获、呈现与版本对比"
     }
   ],
   "repo": "chaos-design/astro"

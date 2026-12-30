@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "detail": "元信息",
+      "id": "label:meta",
+      "ok": true
+    },
+    {
+      "detail": "摘要",
+      "id": "label:abstract",
+      "ok": true
+    },
+    {
+      "detail": "动机",
+      "id": "label:motivation",
+      "ok": true
+    },
+    {
+      "detail": "目标",
+      "id": "label:goals",
+      "ok": true
+    },
+    {
+      "detail": "非目标",
+      "id": "label:non-goals",
+      "ok": true
+    },
+    {
+      "detail": "能力地图",
+      "id": "label:capability-map",
+      "ok": true
+    },
+    {
+      "detail": "架构",
+      "id": "label:architecture",
+      "ok": true
+    },
+    {
+      "detail": "设计原则",
+      "id": "label:principles",
+      "ok": true
+    },
+    {
+      "detail": "跟踪",
+      "id": "label:tracking",
+      "ok": true
+    },
+    {
+      "detail": "任务清单",
+      "id": "label:task-list",
+      "ok": true
+    },
+    {
+      "detail": "依赖",
+      "id": "label:dependencies",
+      "ok": true
+    },
+    {
+      "detail": "决策",
+      "id": "label:decisions",
+      "ok": true
+    },
+    {
+      "detail": "风险",
+      "id": "label:risk",
+      "ok": true
+    },
+    {
+      "detail": "验收",
+      "id": "label:acceptance",
+      "ok": true
+    },
+    {
+      "detail": "规范化",
+      "id": "label:convention",
+      "ok": true
+    },
+    {
+      "detail": "文档",
+      "id": "label:docs-sync",
+      "ok": true
+    },
+    {
+      "detail": "编号对照",
+      "id": "label:numbering",
+      "ok": true
+    },
+    {
+      "detail": "declared 0 项",
+      "id": "count-line",
+      "ok": true
+    },
+    {
+      "detail": "date present on the header line",
+      "id": "last-updated",
+      "ok": true
+    },
+    {
+      "detail": "state machine defined in the convention section",
+      "id": "state-machine",
+      "ok": true
+    },
+    {
+      "detail": "0 [NNN] table row(s) without an issue reference",
+      "id": "numbering-rows",
+      "ok": true
+    }
+  ],
+  "issue": null,
+  "kind": "main",
+  "ok": true
+}
