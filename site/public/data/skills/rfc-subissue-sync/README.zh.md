@@ -41,6 +41,9 @@ npx skills add https://github.com/chaos-design/skills --skill rfc-subissue-sync
 - **契约来自团队历史。** 元信息块、十三个子 issue 小节、标题不带序号、
   编号只追加，是新代子 issue 的既有规范；旧代正文报「不符合」是信息，
   不是缺陷，回填由人工决定。
+- **按需加载的内容是明确的。** 完整契约、骨架结构与 check 项对照放在
+  `references/rfc-convention.md`，只在 draft/check 或人工改正文时加载；
+  纯 audit/render 不需要读它。完整流程是 SKILL.md 里一张 Pipeline 流程图。
 
 ## 用法
 

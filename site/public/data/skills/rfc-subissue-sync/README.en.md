@@ -50,6 +50,11 @@ npx skills add https://github.com/chaos-design/skills --skill rfc-subissue-sync
   sub-issue sections, number-free titles and the append-only numbering are
   the convention the new-generation sub-issues follow; old-generation
   bodies report as non-conforming, and that is information, not a bug.
+- **On-demand content is explicit.** The full contract, the draft
+  structure and the check-item mapping live in
+  `references/rfc-convention.md` and load only at the draft/check step or
+  during a hand edit. A plain `audit` / `render` run stays self-contained.
+  The whole flow is one pipeline diagram in `SKILL.md`.
 
 ## Usage
 
