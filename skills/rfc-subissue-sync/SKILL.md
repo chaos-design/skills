@@ -26,31 +26,50 @@ about it; the sub-issue's own body is not enough.
 | Task list | `6.1 任务清单` | One tickable block |
 | Numbering table | `13. 附录：编号对照` | One `[NNN]` ↔ issue row |
 
+## Pipeline
+
+```mermaid
+flowchart TD
+  S{RFC exists?} -- no --> M1[draft --kind main] --> M2[gh issue create] --> M3[check --kind main] --> A
+  S -- yes --> A[audit: live sub-issues vs body mirrors]
+  A --> B{drift present?}
+  B -- none --> Z[in sync, exit 0]
+  B -- sub-issue missing --> P[load references/rfc-convention.md]
+  P --> C[draft --kind sub, next-free number]
+  C --> D[gh issue create --parent N, verify sub_issues]
+  D --> E[check the created sub-issue body]
+  E -- fails --> C
+  B -- body sections stale --> R[render: patched body + sync plan]
+  E -- passes --> R
+  R --> G{placeholders and manual items reviewed?}
+  G -- fix them --> R
+  G -- yes --> H[gh issue edit with patched body]
+  H --> I[re-audit with --body-file, expect exit 0]
+  I --> Z
+```
+
 ## Conventions (from RFC history)
 
-The sub-issue contract of the new generation (owner decision, 2026-12-12):
+The sub-issue contract in one line: a meta block on line one, a
+number-free title, thirteen sections in the house order, the state
+machine `规划 → 设计完成 → 待实施 → 已实现 → 已关闭`, and zero
+placeholders from `设计完成` on. The main RFC body is the header quote
+line plus §0–§13, with §11 embedding the sub-issue contract. The full
+tables, the check-item mapping and the draft structure live in
+`references/rfc-convention.md`; read it before drafting, when a check
+report fails, or when hand-editing a body.
 
-- **Meta block first.** Line one of the body is
-  `> RFC #N · 子议题 [NNN] · 状态：<状态机> · 依赖：<无 / #N>`; some
-  issues wrap it in a `[!INFO]` callout with bold fields. Both forms are
-  valid.
-- **Titles carry no number.** `[NNN]` appears only in the meta block and
-  the RFC tracking table, never as a `[NNN/设计]` title prefix.
-- **Thirteen sections, in order**: `0. 元信息`, `1. 背景与问题陈述`,
-  `2. 目标 / 非目标`, `3. 用户场景`, `4. 总体架构与数据模型`,
-  `5. 接口 / 核心算法`, `6. 实现计划（WBS）与质量门禁`,
-  `7. 测试策略（含负向用例）`, `8. 风险与缓解`, `9. 文档同步清单`,
-  `10. 决策记录（含开放问题）`, `11. 任务清单（可勾选，与 RFC §6.1 对齐）`,
-  `12. 验收标准（DoD）`.
-- **State machine**: `规划 → 设计完成 → 待实施 → 已实现 → 已关闭`.
-  State changes update the sub-issue meta block first, then the RFC §6 row.
-  Comments never carry a third copy of the state.
-- **Completeness gate**: at `设计完成` or later, the body carries zero
-  `待补充` / `待拆解` placeholders.
+## Progressive Disclosure
 
-The main RFC body is the header quote line plus sections §0–§13 listed in
-the mirror table above; §11 embeds this convention so sub-issues have a
-contract to conform to.
+Load on-demand content only when the current step needs it:
+
+| Step | Load | Purpose |
+| --- | --- | --- |
+| `audit`, `render` | nothing beyond this file | the script enforces the mirror rules |
+| `draft` (main or sub) | `references/rfc-convention.md` | the section order and meta-block format to fill |
+| `check` (reading a failing report) | `references/rfc-convention.md` | map each failing check id to the house rule it encodes |
+| hand-editing a body (state change, numbering fix) | `references/rfc-convention.md` | keep the append-only and meta-block-first discipline |
+| adapting labels or the contract to another RFC layout | `scripts/rfc_subissue_sync.py` | the section-label flags and the contract lists |
 
 ## Script
 
@@ -78,6 +97,10 @@ emits a convention-valid body skeleton (`--kind main|sub`; `sub` requires
 a body against the contract, from a local file or a live issue
 (`--all-subs` checks every native sub-issue of the RFC). None of the
 commands write to GitHub.
+
+Before running `draft`, or when a `check` report fails, read
+`references/rfc-convention.md` for the full contract, the draft structure
+and the check-item mapping.
 
 Section labels are configurable for other RFC layouts: `--meta-label`,
 `--count-line`, `--count-unit`, `--map-label`, `--track-label`,
