@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30 11:35:40",
+  "generatedAt": "2026-12-31 23:20:55",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
@@ -690,9 +690,9 @@
     },
     {
       "name": "rfc-subissue-sync",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "Workflow",
-      "description": "Keeps an RFC umbrella issue's body in sync with its native GitHub sub-issues. Audits drift between the live sub-issue list and the body's append-only mirror sections (meta count line, capability map, tracking table, tickable task blocks, numbering table), assigns the next free [NNN] number, drafts convention-valid main and sub-issue bodies from the house contract (meta block, thirteen sections, state machine), validates any body against that contract with a completeness gate, and renders a patched body plus a review plan locally. It never writes to GitHub; the human reviews the plan and runs `gh issue edit`.",
+      "description": "Keeps an RFC umbrella issue's body in sync with its native GitHub sub-issues. Audits drift between the live sub-issue list and every body mirror section (meta count line, capability map, tracking table, tickable task blocks, numbering table), flags mirror status cells that contradict the live open/closed state, assigns the next free [NNN] number, drafts convention-valid main and sub-issue bodies from the house contract (meta block, thirteen ordered sections, state machine), validates any body against that contract with a completeness gate and RFC/number cross-checks, and renders a patched body plus a review plan locally. It never writes to GitHub; the human reviews the plan and runs `gh issue edit`.",
       "tags": [
         "github-cli",
         "issues",
@@ -700,6 +700,7 @@
         "tracking",
         "template",
         "validation",
+        "drift",
         "workflow"
       ],
       "repo": "chaos-design/skills",
