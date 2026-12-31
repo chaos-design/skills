@@ -39,9 +39,9 @@ flowchart TD
   C --> D[gh issue create --parent N, verify sub_issues]
   D --> E[check the created sub-issue body]
   E -- fails --> C
-  B -- body sections stale --> R[render: patched body + sync plan]
+  B -- rows stale or status mismatch --> R[render: patched body + sync plan]
   E -- passes --> R
-  R --> G{placeholders and manual items reviewed?}
+  R --> G{placeholders, status mismatches and manual items reviewed?}
   G -- fix them --> R
   G -- yes --> H[gh issue edit with patched body]
   H --> I[re-audit with --body-file, expect exit 0]
@@ -53,11 +53,13 @@ flowchart TD
 The sub-issue contract in one line: a meta block on line one, a
 number-free title, thirteen sections in the house order, the state
 machine `规划 → 设计完成 → 待实施 → 已实现 → 已关闭`, and zero
-placeholders from `设计完成` on. The main RFC body is the header quote
-line plus §0–§13, with §11 embedding the sub-issue contract. The full
-tables, the check-item mapping and the draft structure live in
-`references/rfc-convention.md`; read it before drafting, when a check
-report fails, or when hand-editing a body.
+placeholders from `设计完成` on. `check` also cross-checks the meta
+RFC number and `[NNN]` against the RFC when they are supplied (live
+`--all-subs` reads both from the RFC), and verifies section order. The
+main RFC body is the header quote line plus §0–§13, with §11 embedding
+the sub-issue contract. The full tables, the check-item mapping and the
+draft structure live in `references/rfc-convention.md`; read it before
+drafting, when a check report fails, or when hand-editing a body.
 
 ## Progressive Disclosure
 
@@ -85,18 +87,27 @@ python3 $S render --repo acme/console --issue 29 \
   --out patched-body.md --plan-out sync-plan.md --report-out report.json
 python3 $S audit --repo acme/console --issue 29 --body-file patched-body.md
 python3 $S draft --kind sub --rfc 29 --number 014 --title "简短功能名" --out sub.md
-python3 $S check --kind sub --body-file sub.md            # gate: --state 设计完成 fails on placeholders
+python3 $S draft --kind sub --repo acme/console --rfc 29 --title "简短功能名"  # resolves next free [NNN]
+python3 $S check --kind sub --body-file sub.md --rfc 29 --number 014
+python3 $S check --kind sub --body-file sub.md --state 设计完成  # completeness gate: fails on placeholders
 python3 $S check --kind sub --repo acme/console --issue 29 --all-subs
 python3 $S check --kind main --repo acme/console --issue 29
 ```
 
-`audit` exits 0 when in sync, 1 on drift, 2 on error. `render` writes the
-patched body, the markdown sync plan and the JSON report locally. `draft`
-emits a convention-valid body skeleton (`--kind main|sub`; `sub` requires
-`--rfc` and `--number`, the next free one from `audit`). `check` validates
-a body against the contract, from a local file or a live issue
-(`--all-subs` checks every native sub-issue of the RFC). None of the
-commands write to GitHub.
+`audit` exits 0 when in sync, 1 on drift, 2 on error. Drift covers a
+native sub-issue missing from the body or from any single mirror section,
+unnumbered sub-issues, count-line mismatch or absence, a missing mirror
+section, and mirror status cells that contradict the live open/closed
+state. `render` writes the patched body, the markdown sync plan and the
+JSON report locally; it fails fast when a required mirror section is
+absent, and re-running on an already-rendered body is a no-op. `draft`
+emits a convention-valid body skeleton (`--kind main|sub`; `sub` needs
+`--rfc` and either `--number` or `--repo` to resolve the next free number
+live; numbered title prefixes are rejected). `check` validates a body
+against the contract, from a local file or a live issue (`--all-subs`
+checks every native sub-issue of the RFC, comparing each meta block with
+the RFC number and tracking `[NNN]`). None of the commands write to
+GitHub.
 
 Before running `draft`, or when a `check` report fails, read
 `references/rfc-convention.md` for the full contract, the draft structure
@@ -104,21 +115,26 @@ and the check-item mapping.
 
 Section labels are configurable for other RFC layouts: `--meta-label`,
 `--count-line`, `--count-unit`, `--map-label`, `--track-label`,
-`--tasks-label`, `--numbering-label`, `--updated-line`, `--progress-label`.
-Rehearse without network with `--body-file` plus `--sub-issues-file`.
+`--tasks-label`, `--numbering-label`, `--updated-line`, `--progress-label`,
+`--status-label`. Rehearse without network with `--body-file` plus
+`--sub-issues-file` (no `--repo` needed).
 
 ## Rules
 
 - **Numbers append, never reuse.** The next free `[NNN]` is `max(used)+1`,
-  zero-padded to three digits. Gaps stay open; backfilling would break
-  existing references. A shared number (two issues under one `[NNN]`) is
-  flagged, never resolved by the script.
+  zero-padded to three digits, plus any numbers queued for currently
+  unnumbered sub-issues. Gaps stay open; backfilling would break existing
+  references. A shared number (two issues under one `[NNN]`) is flagged,
+  never resolved by the script.
 - **Append-only edits.** Existing rows are never rewritten. Only the count
   line and the last-updated date change in place; everything else is an
-  append.
-- **The sub-issue list is the source of truth.** `body_only` issues that are
-  not native sub-issues (derived or closed topics) are reported, not
-  removed.
+  append, and a date that is already current is left untouched.
+- **The sub-issue list is the source of truth.** Every mirror section must
+  reference every native sub-issue; drift is reported per section as well
+  as body-wide. `body_only` issues that are not native sub-issues (derived
+  or closed topics) are reported, not removed. Mirror status cells that
+  contradict the live open/closed state are flagged with their exact row,
+  but are never rewritten by the script.
 - **No invented content.** Every issue number, title and link comes from
   `gh` output. New cells carry the placeholder `待补充` and the plan names
   each manual-review item.
@@ -129,10 +145,12 @@ Rehearse without network with `--body-file` plus `--sub-issues-file`.
 
 ## Workflow
 
-1. **Audit first.** Run `audit` and report the drift: missing sub-issues,
-   unnumbered ones, the count mismatch. An in-sync body exits 0.
+1. **Audit first.** Run `audit` and report the drift: missing sub-issues
+   (body-wide and per mirror section), unnumbered ones, the count
+   mismatch, and stale status cells. An in-sync body exits 0.
 2. **Draft and create** when a sub-issue is missing:
-   `python3 $S draft --kind sub --rfc 29 --number 014 --title "简短功能名"`,
+   `python3 $S draft --kind sub --repo acme/console --rfc 29 --title "简短功能名"`
+   resolves the next free number live (or pass `--number 014` from `audit`),
    then `gh issue create --repo acme/console --parent 29 --title "简短功能名"
    --body-file sub.md`. Verify the native attachment:
    `gh api repos/acme/console/issues/29/sub_issues`. For a new RFC, draft
@@ -142,7 +160,8 @@ Rehearse without network with `--body-file` plus `--sub-issues-file`.
    the state change.
 4. **Render.** Run `render`. Read the plan: appended rows and blocks, the
    count fix, the date bump, and every manual-review item (progress line,
-   status markers, `待补充` cells).
+   status-mismatch rows, `待补充` cells). Fix the listed status cells in the
+   patched body before applying.
 5. **Apply after review:** `gh issue edit 29 --repo acme/console --body-file patched-body.md`.
 6. **Re-audit** the new body with `--body-file` and expect exit 0. Verify
    the native list again with the `sub_issues` API.
@@ -153,6 +172,7 @@ Rehearse without network with `--body-file` plus `--sub-issues-file`.
   routing a change into the right tracker is `change-intake`'s job.
 - It does not apply edits to the remote body; the human reviews the plan
   and runs `gh issue edit`.
-- It does not reword status prose or the progress line. It flags them.
+- It does not reword status prose or the progress line. It flags the exact
+  mismatched status rows and the live open/closed counts for the human.
 - It does not backfill old-generation sub-issues (pre-convention bodies)
   onto the new contract. `check` reports them; migration is a manual edit.

@@ -1,4 +1,4 @@
-> RFC · 原生 issue #29 · 状态：**Open for comments** · 最后更新：2026-12-30
+> RFC · 原生 issue #29 · 状态：**Open for comments** · 最后更新：2026-12-31
 
 # RFC · 示例功能演进
 

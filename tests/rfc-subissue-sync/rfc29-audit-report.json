@@ -9,12 +9,21 @@
     "expected": 13,
     "in_body": 13,
     "mismatch": false,
-    "native": 10
+    "native": 10,
+    "native_closed": 3,
+    "native_open": 7
   },
   "drift": {
+    "count_line_missing": false,
     "missing_from_body": [],
+    "missing_from_sections": {
+      "map": [],
+      "numbering": [],
+      "tasks": [],
+      "track": []
+    },
     "next_free_number": "014",
-    "present": false,
+    "present": true,
     "sections_not_found": [],
     "shared_numbers": {
       "007": [
@@ -22,9 +31,39 @@
         36
       ]
     },
+    "status_mismatches": [
+      {
+        "issue": 37,
+        "problem": "closed sub-issue is not marked closed in the mirror",
+        "state": "closed",
+        "status_cell": "⚪ 规划中（设计完成）",
+        "where": "map"
+      },
+      {
+        "issue": 37,
+        "problem": "closed sub-issue is not marked closed in the mirror",
+        "state": "closed",
+        "status_cell": "⚪ 规划中（设计完成）",
+        "where": "track"
+      },
+      {
+        "issue": 40,
+        "problem": "closed sub-issue is not marked closed in the mirror",
+        "state": "closed",
+        "status_cell": "🔵 设计完成 · 待决 Q1–Q5",
+        "where": "map"
+      },
+      {
+        "issue": 40,
+        "problem": "closed sub-issue is not marked closed in the mirror",
+        "state": "closed",
+        "status_cell": "🔵 设计完成 · 待决 Q1–Q5",
+        "where": "track"
+      }
+    ],
     "unnumbered": []
   },
-  "generated_at": "2026-12-30 09:17:02",
+  "generated_at": "2026-12-31 23:18:53",
   "issue": 29,
   "native_sub_issues": [
     {
@@ -96,7 +135,7 @@
       "in_body": true,
       "number": 40,
       "numbered": true,
-      "state": "open",
+      "state": "closed",
       "title": "原子化映射规则页面：Hook → Atom 规则可视化与本地 / 远程可加载自定义"
     },
     {

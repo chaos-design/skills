@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 09:17:40",
+  "generated_at": "2026-12-31 23:19:51",
   "issues": {
     "26": {
       "checks": [
@@ -9,7 +9,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [003]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [003] matches",
           "id": "number-match",
           "ok": true
         },
@@ -89,6 +94,11 @@
           "ok": true
         },
         {
+          "detail": "decisions after testing",
+          "id": "section-order",
+          "ok": false
+        },
+        {
           "detail": "6 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -99,7 +109,7 @@
           "ok": true
         },
         {
-          "detail": "title '[003/设计] Flow 布局布线修复' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[003/设计] Flow 布局布线修复' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -118,7 +128,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [002]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [002] matches",
           "id": "number-match",
           "ok": true
         },
@@ -198,6 +213,11 @@
           "ok": true
         },
         {
+          "detail": "docs-sync after risk; dod after task-list",
+          "id": "section-order",
+          "ok": false
+        },
+        {
           "detail": "7 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -208,7 +228,7 @@
           "ok": true
         },
         {
-          "detail": "title '[002/设计] 原子数据渲染为真实 Agent 数据形态' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[002/设计] 原子数据渲染为真实 Agent 数据形态' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -227,7 +247,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [004]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [004] matches",
           "id": "number-match",
           "ok": true
         },
@@ -307,6 +332,11 @@
           "ok": true
         },
         {
+          "detail": "decisions after wbs",
+          "id": "section-order",
+          "ok": false
+        },
+        {
           "detail": "6 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -317,7 +347,7 @@
           "ok": true
         },
         {
-          "detail": "title '[004/设计] Context Compaction 独立原子' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[004/设计] Context Compaction 独立原子' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -336,7 +366,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [005]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [005] matches",
           "id": "number-match",
           "ok": true
         },
@@ -416,6 +451,11 @@
           "ok": true
         },
         {
+          "detail": "decisions after docs-sync; dod after task-list",
+          "id": "section-order",
+          "ok": false
+        },
+        {
           "detail": "9 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -426,7 +466,7 @@
           "ok": true
         },
         {
-          "detail": "title '[005/设计] 本地会话读取与消息发送' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[005/设计] 本地会话读取与消息发送' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -445,7 +485,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [006]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [006] matches",
           "id": "number-match",
           "ok": true
         },
@@ -525,6 +570,11 @@
           "ok": true
         },
         {
+          "detail": "interface-algorithm after architecture; docs-sync after risk",
+          "id": "section-order",
+          "ok": false
+        },
+        {
           "detail": "6 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -535,7 +585,7 @@
           "ok": true
         },
         {
-          "detail": "title '[006/设计] 配置 API 接口读取消息并标注来源' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[006/设计] 配置 API 接口读取消息并标注来源' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -554,7 +604,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [007]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [007] matches",
           "id": "number-match",
           "ok": true
         },
@@ -634,6 +689,11 @@
           "ok": true
         },
         {
+          "detail": "docs-sync after risk",
+          "id": "section-order",
+          "ok": false
+        },
+        {
           "detail": "5 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -644,7 +704,7 @@
           "ok": true
         },
         {
-          "detail": "title '[007/设计] 主子 Agent 身份归因：采集侧统一 attribution 与视图标记' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[007/设计] 主子 Agent 身份归因：采集侧统一 attribution 与视图标记' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -663,7 +723,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [010]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [010] matches",
           "id": "number-match",
           "ok": true
         },
@@ -743,6 +808,11 @@
           "ok": true
         },
         {
+          "detail": "sections follow the house order",
+          "id": "section-order",
+          "ok": true
+        },
+        {
           "detail": "6 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -753,7 +823,7 @@
           "ok": true
         },
         {
-          "detail": "title '[010/设计] AGENT RECORD 一级功能化：画布首屏视图与投影链解耦' carries an [NNN/…] prefix; numbering belongs to the meta block and the tracking table only",
+          "detail": "title '[010/设计] AGENT RECORD 一级功能化：画布首屏视图与投影链解耦' carries a [NNN…] prefix; numbering belongs to the meta block and the tracking table only",
           "id": "title-convention",
           "ok": false
         }
@@ -772,7 +842,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [011]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [011] matches",
           "id": "number-match",
           "ok": true
         },
@@ -852,6 +927,11 @@
           "ok": true
         },
         {
+          "detail": "sections follow the house order",
+          "id": "section-order",
+          "ok": true
+        },
+        {
           "detail": "8 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
@@ -881,12 +961,17 @@
           "ok": true
         },
         {
-          "detail": "meta number [012]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [012] matches",
           "id": "number-match",
           "ok": true
         },
         {
-          "detail": "状态：⚪ 规划",
+          "detail": "状态：🟢 已实现（PR #46）",
           "id": "state-valid",
           "ok": true
         },
@@ -961,12 +1046,17 @@
           "ok": true
         },
         {
+          "detail": "sections follow the house order",
+          "id": "section-order",
+          "ok": true
+        },
+        {
           "detail": "7 checkbox lines under 任务清单",
           "id": "task-checkbox",
           "ok": true
         },
         {
-          "detail": "state=规划 (rank 0), placeholders=0",
+          "detail": "state=已实现 (rank 3), placeholders=0",
           "id": "completeness-gate",
           "ok": true
         },
@@ -980,7 +1070,7 @@
       "kind": "sub",
       "ok": true,
       "placeholders": 0,
-      "state": "规划"
+      "state": "已实现"
     },
     "43": {
       "checks": [
@@ -990,7 +1080,12 @@
           "ok": true
         },
         {
-          "detail": "meta number [013]",
+          "detail": "meta RFC #29 matches",
+          "id": "rfc-match",
+          "ok": true
+        },
+        {
+          "detail": "meta [013] matches",
           "id": "number-match",
           "ok": true
         },
@@ -1067,6 +1162,11 @@
         {
           "detail": "DoD / 验收",
           "id": "label:dod",
+          "ok": true
+        },
+        {
+          "detail": "sections follow the house order",
+          "id": "section-order",
           "ok": true
         },
         {

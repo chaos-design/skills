@@ -86,7 +86,12 @@
       "ok": true
     },
     {
-      "detail": "declared 13 项",
+      "detail": "sections follow the house order",
+      "id": "section-order",
+      "ok": true
+    },
+    {
+      "detail": "declared 13 项 in 元信息",
       "id": "count-line",
       "ok": true
     },

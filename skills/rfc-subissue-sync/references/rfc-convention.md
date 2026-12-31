@@ -52,13 +52,27 @@ contract's section key.
 | id | validates |
 | --- | --- |
 | `meta-block` | a parseable `RFC #N · 子议题 [NNN] · 状态 · 依赖` block in the first five lines |
-| `number-match` | the `[NNN]` in the meta block equals the expected number |
-| `state-valid` | the parsed state is a state-machine value |
+| `rfc-match` | the meta block's `RFC #N` equals the expected RFC (`--rfc`, or the umbrella in `--all-subs`) |
+| `number-match` | the `[NNN]` in the meta block equals the expected number (`--number`, or the RFC tracking table in `--all-subs`) |
+| `state-valid` | the parsed state (or `--state` override) is a state-machine value |
 | `label:meta-section` … `label:dod` | one per sub-issue section, matched as heading substrings: 元信息 / 背景 / 目标 / 非目标 / 场景 / 架构 / 接口 or 算法 / 实现计划 or WBS / 测试 / 风险 / 文档同步 / 决策 / 任务清单 / DoD or 验收 |
+| `section-order` | the present contract sections appear in the house order |
 | `task-checkbox` | at least one `- [ ]` / `- [x]` line under 任务清单 |
-| `completeness-gate` | no `待补充` / `待拆解` while the state is `设计完成` or later |
-| `title-convention` | the issue title carries no `[NNN/…]` prefix |
+| `completeness-gate` | no `待补充` / `待拆解` while the state is `设计完成` or later (or the `--state` override) |
+| `title-convention` | the issue title carries no `[NNN]` / `[NNN/…]` / `[NNN・…]` prefix |
+| `section-order` (main) | §0–§13 and the embedded contract appear in the house order |
 | `count-line` (main) | the 元信息 section declares a `N 项` count |
 | `last-updated` (main) | the header line carries a `YYYY-MM-DD` date |
 | `state-machine` (main) | the convention section defines the machine |
 | `numbering-rows` (main) | every `[NNN]` table row references an issue |
+
+## Mirror drift checks (`audit` / `render`)
+
+| condition | reported as |
+| --- | --- |
+| Native sub-issue absent from the body-wide issue references | `drift.missing_from_body` |
+| Native sub-issue absent from one mirror section (capability map / tracking table / numbering table / task list) | `drift.missing_from_sections.<section>` |
+| No `[NNN]` row or old `[NNN/…]` title prefix for a native sub-issue | `drift.unnumbered` (assigned next free numbers in `render`) |
+| Count line missing or not equal to the expected number of tracked issues | `drift.count_line_missing` / `counts.mismatch` |
+| Required mirror section heading not found | `drift.sections_not_found` (`render` stops) |
+| Live sub-issue `closed` but mirror status cell has no closed marker, or the reverse | `drift.status_mismatches` (row-level manual fix) |
