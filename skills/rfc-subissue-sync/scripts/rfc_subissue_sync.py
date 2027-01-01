@@ -53,6 +53,12 @@ def now_stamp() -> str:
     return datetime.now(UTC8).strftime("%Y-%m-%d %H:%M:%S")
 
 
+def fail(msg: str) -> "NoReturn":
+    """Print an error and exit 2 (0=in-sync/pass, 1=drift/fail, 2=error)."""
+    print(f"error: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
 def gh_json(api_path: str, attempts: int = 3):
     last_error = ""
     for attempt in range(attempts):
@@ -61,7 +67,7 @@ def gh_json(api_path: str, attempts: int = 3):
                 ["gh", "api", api_path], capture_output=True, text=True, check=False
             )
         except FileNotFoundError:
-            sys.exit(
+            fail(
                 "gh CLI not found; install it from https://cli.github.com/ "
                 "and authenticate with `gh auth login`"
             )
@@ -69,11 +75,11 @@ def gh_json(api_path: str, attempts: int = 3):
             try:
                 return json.loads(out.stdout)
             except json.JSONDecodeError as exc:
-                sys.exit(f"gh api {api_path} returned non-JSON output: {exc}")
+                fail(f"gh api {api_path} returned non-JSON output: {exc}")
         last_error = out.stderr.strip() or out.stdout.strip()
         if attempt < attempts - 1:
             time.sleep(1.5 * (attempt + 1))
-    sys.exit(f"gh api {api_path} failed: {last_error}")
+    fail(f"gh api {api_path} failed: {last_error}")
 
 
 def gh_paginated(api_path: str) -> list:
@@ -105,16 +111,29 @@ def offline_args(repo, issue) -> argparse.Namespace:
 def fetch(repo: str, issue: int, args: argparse.Namespace):
     """Return (body, subs). Sub-items are dicts with number/title/state/html_url."""
     if args.body_file:
-        body = Path(args.body_file).read_text(encoding="utf-8")
+        try:
+            body = Path(args.body_file).read_text(encoding="utf-8")
+        except OSError as exc:
+            fail(f"--body-file: {exc.strerror or exc}: {args.body_file}")
     else:
-        body = gh_json(f"repos/{repo}/issues/{issue}")["body"]
+        body = gh_json(f"repos/{repo}/issues/{issue}").get("body")
+        if body is None:
+            fail(f"{repo}#{issue} has an empty body; nothing to audit or render")
     if args.sub_issues_file:
-        raw = json.loads(Path(args.sub_issues_file).read_text(encoding="utf-8"))
+        try:
+            raw = json.loads(Path(args.sub_issues_file).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            fail(f"--sub-issues-file: {exc}")
     else:
         raw = gh_paginated(f"repos/{repo}/issues/{issue}/sub_issues")
     subs = []
-    for s in raw:
-        number = int(s["number"])
+    for i, s in enumerate(raw):
+        try:
+            number = int(s["number"])
+        except (KeyError, TypeError, ValueError):
+            fail(
+                f"--sub-issues-file entry {i} has no usable 'number' field: {s!r}"
+            )
         fallback = (
             f"https://github.com/{repo}/issues/{number}" if repo else f"#{number}"
         )
@@ -597,8 +616,8 @@ def state_token(raw: str):
 
 def check_draft_title(title):
     if title and TITLE_PREFIX.match(title):
-        sys.exit(
-            "draft: title must be a short capability name without a [NNN] prefix; "
+        fail(
+            "title must be a short capability name without a [NNN] prefix; "
             "numbering belongs to the meta block and the RFC tracking table"
         )
 
@@ -754,20 +773,20 @@ def draft_main(args) -> str:
 
 def draft_sub(args) -> str:
     if args.rfc is None:
-        sys.exit("draft --kind sub requires --rfc <RFC issue number>")
+        fail("draft --kind sub requires --rfc <RFC issue number>")
     check_draft_title(args.title)
     if state_token(args.status) is None:
-        sys.exit(
-            "draft: --status must name a state-machine value: "
+        fail(
+            "--status must name a state-machine value: "
             + " → ".join(STATE_MACHINE)
         )
     if args.number:
         try:
             number_value = int(args.number)
         except ValueError:
-            sys.exit(f"draft: --number must be an integer, got {args.number!r}")
+            fail(f"--number must be an integer, got {args.number!r}")
         if number_value <= 0:
-            sys.exit("draft: --number must be positive")
+            fail("--number must be positive")
     elif args.repo:
         offline = offline_args(args.repo, args.rfc)
         body, subs = fetch(args.repo, args.rfc, offline)
@@ -778,7 +797,7 @@ def draft_sub(args) -> str:
             file=sys.stderr,
         )
     else:
-        sys.exit(
+        fail(
             "draft --kind sub requires --number <NNN> (take the next free number "
             "from `audit`), or --repo + --rfc to resolve it live"
         )
@@ -1209,9 +1228,9 @@ def main(argv=None) -> int:
         reports = []
         if args.all_subs:
             if args.kind != "sub":
-                sys.exit("--all-subs is only valid with --kind sub")
+                fail("--all-subs is only valid with --kind sub")
             if not (args.repo and args.issue):
-                sys.exit("--all-subs requires --repo and --issue (the RFC umbrella number)")
+                fail("--all-subs requires --repo and --issue (the RFC umbrella number)")
             rfc_body = gh_json(f"repos/{args.repo}/issues/{args.issue}")["body"]
             numbers = rfc_issue_numbers(rfc_body)
             raw = gh_paginated(f"repos/{args.repo}/issues/{args.issue}/sub_issues")
@@ -1245,7 +1264,7 @@ def main(argv=None) -> int:
                 title, issue = args.title, args.issue
             else:
                 if not (args.repo and args.issue):
-                    sys.exit("check requires --body-file or --repo + --issue")
+                    fail("check requires --body-file or --repo + --issue")
                 meta = gh_json(f"repos/{args.repo}/issues/{args.issue}")
                 body, title, issue = meta["body"], args.title or meta.get("title"), args.issue
             if args.kind == "main":
@@ -1271,7 +1290,7 @@ def main(argv=None) -> int:
         return 1 if failed else 0
 
     if not args.repo and not (args.body_file and args.sub_issues_file):
-        sys.exit(
+        fail(
             f"{args.cmd} requires --repo for live reads, or both --body-file and "
             "--sub-issues-file for an offline rehearsal"
         )
@@ -1301,8 +1320,8 @@ def main(argv=None) -> int:
         return 1 if drift["present"] else 0
 
     if plan["sections_missing"]:
-        sys.exit(
-            "render: mirror sections not found: "
+        fail(
+            f"{args.cmd}: mirror sections not found: "
             + ", ".join(plan["sections_missing"])
             + "; pass matching --*-label flags or inspect `audit` first"
         )
