@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "detail": "RFC #29 子议题 [014]",
+      "id": "meta-block",
+      "ok": true
+    },
+    {
+      "detail": "meta RFC #29 matches",
+      "id": "rfc-match",
+      "ok": true
+    },
+    {
+      "detail": "meta [014] matches",
+      "id": "number-match",
+      "ok": true
+    },
+    {
+      "detail": "状态：⚪ 规划",
+      "id": "state-valid",
+      "ok": true
+    },
+    {
+      "detail": "元信息",
+      "id": "label:meta-section",
+      "ok": true
+    },
+    {
+      "detail": "背景",
+      "id": "label:background",
+      "ok": true
+    },
+    {
+      "detail": "目标",
+      "id": "label:goals",
+      "ok": true
+    },
+    {
+      "detail": "非目标",
+      "id": "label:non-goals",
+      "ok": true
+    },
+    {
+      "detail": "场景",
+      "id": "label:scenarios",
+      "ok": true
+    },
+    {
+      "detail": "架构",
+      "id": "label:architecture",
+      "ok": true
+    },
+    {
+      "detail": "接口 / 算法",
+      "id": "label:interface-algorithm",
+      "ok": true
+    },
+    {
+      "detail": "实现计划 / WBS",
+      "id": "label:wbs",
+      "ok": true
+    },
+    {
+      "detail": "测试",
+      "id": "label:testing",
+      "ok": true
+    },
+    {
+      "detail": "风险",
+      "id": "label:risk",
+      "ok": true
+    },
+    {
+      "detail": "文档同步",
+      "id": "label:docs-sync",
+      "ok": true
+    },
+    {
+      "detail": "决策",
+      "id": "label:decisions",
+      "ok": true
+    },
+    {
+      "detail": "任务清单",
+      "id": "label:task-list",
+      "ok": true
+    },
+    {
+      "detail": "DoD / 验收",
+      "id": "label:dod",
+      "ok": true
+    },
+    {
+      "detail": "sections follow the house order",
+      "id": "section-order",
+      "ok": true
+    },
+    {
+      "detail": "2 checkbox lines under 任务清单",
+      "id": "task-checkbox",
+      "ok": true
+    },
+    {
+      "detail": "state=规划 (rank 0), placeholders=12",
+      "id": "completeness-gate",
+      "ok": true
+    }
+  ],
+  "issue": null,
+  "kind": "sub",
+  "ok": true,
+  "placeholders": 12,
+  "state": "规划"
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13 17:08:00",
+  "generatedAt": "2027-01-02 01:56:06",
   "repo": "chaos-design/skills",
   "repoUrl": "https://github.com/chaos-design/skills",
   "installPrefix": "npx skills add https://github.com/chaos-design/skills --skill",
@@ -7,17 +7,17 @@
     {
       "id": "codex-cli",
       "name": "Codex CLI",
-      "skills": 19
+      "skills": 20
     },
     {
       "id": "gemini-cli",
       "name": "Gemini CLI",
-      "skills": 19
+      "skills": 20
     },
     {
       "id": "opencode",
       "name": "OpenCode",
-      "skills": 19
+      "skills": 20
     },
     {
       "id": "claude-ai",
@@ -110,8 +110,8 @@
           0,
           0,
           0,
-          2,
-          6,
+          8,
+          0,
           1
         ],
         "firstCommit": "2026-11-26",
@@ -197,8 +197,8 @@
           4,
           0,
           0,
-          5,
-          8,
+          13,
+          0,
           0,
           1
         ],
@@ -401,9 +401,9 @@
         "opencode"
       ],
       "stats": {
-        "totalCommits": 0,
-        "commits8w": 0,
-        "commits7d": 0,
+        "totalCommits": 4,
+        "commits8w": 4,
+        "commits7d": 4,
         "weekly": [
           0,
           0,
@@ -412,11 +412,11 @@
           0,
           0,
           0,
-          0
+          4
         ],
-        "firstCommit": null,
-        "lastCommit": null,
-        "contributors": 0
+        "firstCommit": "2026-12-13",
+        "lastCommit": "2026-12-14",
+        "contributors": 1
       }
     },
     {
@@ -677,8 +677,8 @@
           0,
           0,
           0,
-          0,
           1,
+          0,
           0,
           0,
           2
@@ -686,6 +686,57 @@
         "firstCommit": "2026-11-14",
         "lastCommit": "2026-12-10",
         "contributors": 1
+      }
+    },
+    {
+      "name": "rfc-subissue-sync",
+      "version": "0.2.0",
+      "category": "Workflow",
+      "description": "Keeps an RFC umbrella issue's body in sync with its native GitHub sub-issues. Audits drift between the live sub-issue list and every body mirror section (meta count line, capability map, tracking table, tickable task blocks, numbering table), flags mirror status cells that contradict the live open/closed state, assigns the next free [NNN] number, drafts convention-valid main and sub-issue bodies from the house contract (meta block, thirteen ordered sections, state machine), validates any body against that contract with a completeness gate and RFC/number cross-checks, and renders a patched body plus a review plan locally. It never writes to GitHub; the human reviews the plan and runs `gh issue edit`.",
+      "tags": [
+        "github-cli",
+        "issues",
+        "rfc",
+        "tracking",
+        "template",
+        "validation",
+        "drift",
+        "workflow"
+      ],
+      "repo": "chaos-design/skills",
+      "homepage": "https://github.com/chaos-design/skills/tree/main/skills/rfc-subissue-sync",
+      "install": {
+        "dependsOn": [],
+        "optionalDeps": [
+          "change-intake"
+        ],
+        "runtime": [
+          "Python 3.9+ standard library only, no pip packages",
+          "gh CLI authenticated with read access to the target repository"
+        ]
+      },
+      "compat": [
+        "codex-cli",
+        "gemini-cli",
+        "opencode"
+      ],
+      "stats": {
+        "totalCommits": 0,
+        "commits8w": 0,
+        "commits7d": 0,
+        "weekly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCommit": null,
+        "lastCommit": null,
+        "contributors": 0
       }
     },
     {
